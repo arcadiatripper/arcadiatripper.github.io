@@ -30,8 +30,8 @@
 
 <link rel="stylesheet" href="../assets/css/brand.css?v=20261218c">
 <link rel="stylesheet" href="../assets/css/manager-mark.css?v=20261218c">
-<link rel="stylesheet" href="../assets/css/edition.css?v=20261218c">
-<link rel="stylesheet" href="../assets/css/stage.css?v=20261219a">
+<link rel="stylesheet" href="../assets/css/edition.css?v=20261219b">
+<link rel="stylesheet" href="../assets/css/stage.css?v=20261219b">
 <noscript><style>.homeStage .stage{--travel:0px}.homeStage .catsec,.homeStage .steps{display:none}</style></noscript>
 </head>
 <body class="edition homeStage" id="content">
@@ -69,7 +69,6 @@ a{color:inherit}
 .row .k .gh{display:block;transform:translateY(2px)}
 /* links read as links: coloured and underlined */
 a.row .t{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.sitefoot .fmail{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 /* support: real donate buttons in each service's own colour */
 .row.support{align-items:center}
 .row.support .dn{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
@@ -89,12 +88,8 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
 #catgl:active{cursor:grabbing}
 .catlooks{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:18px}
 .cathint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);pointer-events:none}
-.sitefoot{position:relative;background:var(--surface);border-top:1px solid var(--line)}
-.sitefoot .foot{max-width:1160px;margin:0 auto;padding:22px max(20px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));border-top:0}
 .lang button{font:inherit;color:var(--muted);background:none;border:0;padding:2px 2px;cursor:pointer}
 .lang button[aria-pressed="true"]{color:var(--ink);font-weight:700}
-.sitefoot .foot .fr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.fmail{color:var(--ink);text-decoration:none}.fmail:hover{text-decoration:underline}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:24px;border-top:1px solid var(--line)}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal);margin-left:6px;vertical-align:middle}
 /* Backlit project index */
 :root[data-glow] .index{background:linear-gradient(180deg,#edf4fa,#f8fafd 45%,#edf4fa)}
@@ -120,7 +115,6 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
 :root[data-theme="night"][data-glow] .row{border-bottom-color:rgb(54 180 255 / 16%)}
 :root[data-theme="night"][data-glow] a.row::after{background:linear-gradient(90deg,#1f5fd6,#36b4ff);box-shadow:0 0 22px rgb(54 180 255 / 38%)}
 :root[data-theme="night"][data-glow] .catsec{background:radial-gradient(42% 38% at 50% 46%,rgba(54,180,255,.22),rgba(54,180,255,0) 70%),radial-gradient(70% 55% at 50% 100%,rgba(31,95,214,.20),transparent 70%),var(--sbg)}
-:root[data-theme="night"] .sitefoot{background:#0a1732;border-top-color:rgb(54 180 255 / 18%)}
 @media (max-width:760px){
   .intro{grid-template-columns:1fr}
   .steps{display:none}   /* on phones the scroll pips fell under the caption and read as stray dots */
@@ -185,7 +179,7 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
   </div>
   <section class="catsec" aria-label="tripper"><canvas id="catgl" aria-label="우주복을 입은 고양이 캐릭터를 복셀로 만든 3D 모형. 작은 점 행성 위에 서서 천천히 돌고, 끌어서 돌릴 수 있어요." data-en-label="A voxel model of the cat in a space suit, standing on a small planet of dots. It turns slowly; drag to turn it."></canvas><div class="cathint">drag to turn</div></section>
 </main>
-<footer class="sitefoot"><div class="foot"><span class="brandPair tripperMark" role="img" aria-label="tripper"></span><span class="fr"><a class="fmail" href="mailto:contact@arcadiatripper.com">contact@arcadiatripper.com</a><span>© tripper / <i>@arcadiatripper</i></span></span></div></footer>
+<footer class="rFoot"><div><div class="signature"><a aria-label="tripper" href="../ko/index.html"><span class="brandPair tripperMark" role="img" aria-label="tripper"></span></a><small>© tripper / <i>@arcadiatripper</i></small></div><span class="makerLinks"><a href="https://www.youtube.com/@arcadiatripper" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.instagram.com/arcadiatripper" target="_blank" rel="noopener noreferrer">Instagram ↗</a></span><a href="mailto:contact@arcadiatripper.com">contact@arcadiatripper.com</a><a href="#content">맨 위로 ↑</a></div></footer>
 
 <script defer src="../assets/js/three-local.min.js?v=20261218c"></script>
 <script defer src="../assets/js/stage-art.js"></script>

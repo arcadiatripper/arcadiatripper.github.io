@@ -1,10 +1,11 @@
-@import url("./navigation.css");
-/* tripper — reading and product pages */
+@import url("./navigation.css?v=20261219b");
+/* tripper — shared navigation, footer, reading and product pages */
 /* Newly typed Korean text can still fall back to the full original font. */
 @font-face{font-family:Seed;src:url(../fonts/LINESeedKR-Rg.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-display:swap}
 @font-face{font-family:Seed;src:url(../fonts/LINESeedKR-Bd.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-weight:700 1000;font-display:swap}
 @font-face{font-family:Seed;src:url(../fonts/site-regular.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Seed;src:url(../fonts/site-bold.woff2) format("woff2");font-weight:700 1000;font-display:swap}
+/* Keep menu and footer metrics if WebKit rejects a local font preload. */
+@font-face{font-family:Seed;src:url(../fonts/site-bold.woff2) format("woff2"),url(../fonts/LINESeedKR-Bd.woff2) format("woff2");font-weight:700 1000;font-display:swap}
 :root{--sheet:#fff;--pen:#152952;--rule:#d5e0ee;--blue:#1d419c;--hot:#ff4737;--cut:clamp(20px,5.5vw,104px);--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
 :root:is([data-theme=night],[data-theme=dark]){--sheet:#111024;--pen:#f6f4ff;--rule:#434159;--blue:#a7b5ff;--hot:#ff695d;color-scheme:dark}
 html{scroll-padding-top:95px}
@@ -14,10 +15,10 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .edition :focus-visible{outline:3px solid #ed6034;outline-offset:4px}
 .edition :is(.rail,.rFoot,.prod,.rHero,.rIndex,.rFirst,.rTail,.rSearch) :is(a,button){text-decoration:none;color:inherit;font:inherit;cursor:pointer}
 .edition .rail,.edition .rFoot{display:block;width:100%;position:relative;z-index:80;color:var(--pen);background:var(--sheet);font:700 15px/1.25 Seed,sans-serif;text-align:left}
-.edition .rail{position:sticky;top:0;border-bottom:1px solid var(--rule)}
+.edition .rail{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);letter-spacing:-.018em}
 .rail>div,.rFoot>div,.prod,.rTail{max-width:1660px;margin:auto;padding-inline:var(--cut)}
 .rail>div,.rail nav,.utils,.rFoot>div,.support,.matrix{display:flex;align-items:center;gap:clamp(16px,2.6vw,52px)}
-.rail>div{height:74px}
+.rail>div{height:64px}
 .rail nav{margin-left:auto}
 .rail a:hover,.rail [aria-current=page],.rFoot a:hover,.support a:hover{color:var(--blue);text-decoration:underline!important;text-underline-offset:6px}
 .rail .utils{gap:13px;border-left:1px solid var(--rule);padding-left:2.3vw;font-size:13px}
@@ -26,7 +27,7 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .rail .utils button:hover{background:var(--rule)}
 .rSkip{position:fixed;z-index:200;top:-100px;padding:12px;color:#fff;background:#18204d}
 .rSkip:focus{top:5px}
-.rFoot{border-top:1px solid var(--rule)}
+.rFoot{letter-spacing:-.018rem;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
 .rFoot>div{min-height:110px;font-size:14px;flex-wrap:wrap;padding-block:26px}
 .rFoot small{margin-left:9px;font:11px var(--mono);letter-spacing:0}
 .edition .tiny{font:600 clamp(10px,.87vw,14px)/1.5 var(--mono);letter-spacing:.055em}
@@ -125,11 +126,9 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 @media(max-width:760px){
  :root{--cut:6vw}
  html{scroll-padding-top:116px}
- .rail>div{height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:7px}
- .rail .utils{border:none;gap:10px}
- .rail nav{grid-row:2;grid-column:1/-1;width:100%;justify-content:space-between;font-size:14px;height:45px}
  .prod,.rHero,.guide .rHero{display:flex;flex-direction:column;align-items:stretch;gap:32px;min-height:0;padding-block:38px}
- .support,.rFoot>div{font-size:12px;gap:19px}
+ .support{font-size:12px;gap:19px}
+ .rFoot>div{font-size:12px}
 
 
 
@@ -171,19 +170,30 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
  --glint:#afdeff4d;--edge:#6caaf966;--glass:linear-gradient(170deg,#203d66cb,#0c1b39bf);
  --glow:0 15px 32px -18px #0009,0 0 22px #46baff0d;--dots:radial-gradient(circle,#a4dbff2b .9px,transparent 1.1px) 0 0/9px 9px
 }
-.edition .rail,
-.edition :is(.rFoot,.rSearch,.waveArt,.preview,.rSkins button[aria-pressed=true]){
+.edition .rail,.edition .rFoot,
+.edition :is(.rSearch,.waveArt,.preview,.rSkins button[aria-pressed=true]){
  background:var(--glass);border:1px solid var(--glint);box-shadow:inset 0 1px var(--glint),0 0 0 1px var(--edge),var(--glow)
 }
-/* Keep the gradient over an opaque base when WebKit flattens the sticky header. */
-.edition .rail{border-inline:none;background-color:var(--sheet)}
-.edition .rFoot{border-inline:none;background-color:color-mix(in srgb,var(--ice) 42%,transparent);backdrop-filter:blur(20px) saturate(1.55);-webkit-backdrop-filter:blur(20px) saturate(1.55)}
-.edition .rail>div{height:64px}
+/* Use the same base behind the glass on the stage and the reading pages. */
+.edition .rail,.edition .rFoot{background-color:var(--sheet)}
+.edition .rail{border-inline:none}
 .rail .utils button{border-radius:50%;width:32px;height:32px;background:var(--glass);box-shadow:0 1px 0 var(--edge),inset 0 1px var(--glint)}
 .rail nav a{padding-block:7px}
 .edition .rail [aria-current=page]{text-decoration-color:var(--blue)!important;text-decoration-thickness:2px!important}
 .signature{margin-right:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .signature small{color:var(--soft)}
+.rFoot .makerLinks{display:flex;gap:18px;flex-wrap:wrap}
+/* Give the signature its own line before the links start wrapping individually. */
+@media(max-width:960px){
+ .edition .rFoot>div{justify-content:center;text-align:center;gap:19px}
+ .edition .rFoot .signature{width:100%;margin:0;justify-content:center}
+ .edition .rFoot .signature small{margin:0}
+}
+@media(max-width:660px){
+ .edition .rFoot>div{flex-direction:column;gap:14px}
+ .edition .rFoot .signature{flex-direction:column}
+ .edition .rFoot .signature .tripperMark{width:128px}
+}
 .edition :is(.prod,.rHero){isolation:isolate;position:relative}
 .edition :is(.prod,.rHero)::before,.edition :is(.prod,.rHero)::after{
  content:"";z-index:-1;position:absolute;inset:0 calc(50% - 50vw);pointer-events:none;background:var(--lens)
@@ -233,7 +243,6 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
  .edition .rSkins button{justify-content:center}
 }
 @media(max-width:760px){
- .edition .rail>div{height:auto;padding-top:9px}
  .edition .rHero h1{font-size:9.2vw}
  .edition.guide .rHero h1{font-size:13vw}
  .edition.guide .rHero{gap:28px;padding:34px 0}
@@ -246,8 +255,6 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
  .edition .preview{padding:8px;border-radius:18px}
  .edition .rSkins{margin-top:8px}
  .edition .pitch h1{margin:7px 0 10px}
- .edition .signature{width:100%}
- .edition .signature small{margin:0}
 }
 @media print{.edition :is(.prod,.rHero)::before,.edition :is(.prod,.rHero)::after{display:none}}
 html[lang=en] .edition :is(.pitch,.heading,.reader .ch) :is(h1,h2),
@@ -311,8 +318,6 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
 .product .support__keys{margin-top:24px;gap:14px}
 .product .rTail .donate{min-height:48px;color:white;font:700 15px Seed,sans-serif;border:1px solid #164aa4;background:linear-gradient(#4d92ee,#2a65c8 48%,#174ab2 51%,#2866ce);box-shadow:inset 0 1px 1px #fff9,0 4px 10px -5px #1954ac99}
 .product .rTail .donate--kofi{background:linear-gradient(#5979ed,#355ac9 48%,#2341a0 51%,#325bc2)}
-.product .makerLinks{display:flex;gap:18px;flex-wrap:wrap}
-.product .makerLinks a:hover{text-decoration:underline}
 @media(max-width:660px){
  .product .rTail h2{font-size:26px}
  .product .pitch .actions{gap:8px}
@@ -320,9 +325,6 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
  .product .rTail #docs{justify-items:center;gap:4px}
  .product .rTail .donate{justify-content:center;min-width:min(218px,100%)}
  .product .release{font-size:13px}
- .product .rFoot>div{justify-content:center;text-align:center;flex-direction:column;gap:14px}
- .product .rFoot .signature{display:grid;grid-template-columns:1fr;justify-items:center;margin:0}
- .product .rFoot .signature>a,.product .rFoot .signature .tripperMark{width:128px;display:block;margin-inline:auto}
 }
 
 /* Public download links for flipper and the optional manager. */

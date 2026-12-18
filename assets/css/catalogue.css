@@ -104,7 +104,9 @@
 .about-grid article p+p{font:400 clamp(17px,1.35vw,21px)/1.85 Seed,sans-serif;margin-top:14px;text-wrap:pretty}
 .rSignature{margin:clamp(60px,8vw,120px) 0 0;display:flex;gap:4vw;align-items:center;font:italic clamp(26px,4.1vw,69px)/1.15 Georgia,serif;letter-spacing:-.045em}
 .rSignature img{width:17%;border-radius:50%}
-.artist .rFoot .artCredit{font:12px/1.6 Seed,sans-serif;color:var(--soft);margin:0;text-wrap:balance}
+.artist .signedArt{margin:0}
+.artist .artCredit{font:12px/1.6 Seed,sans-serif;color:var(--soft);margin-top:18px;letter-spacing:normal;text-wrap:balance}
+.artist .artCredit span{white-space:nowrap}
 .articles .rHero{width:min(87%,1340px);grid-template-columns:1fr;padding:clamp(45px,6vw,90px) 0}
 .articles .rHero h1{font-size:clamp(45px,6vw,90px);margin:12px 0 0}
 .articles main .readingList{list-style:none;margin:0 auto 7vw;padding:0}
