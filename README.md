@@ -14,7 +14,7 @@
 - [flipper 소스](https://github.com/arcadiatripper/flipper-sampler) · [tripper plugin manager 소스](https://github.com/arcadiatripper/tripper-plugin-manager)
 
 - Windows용 매니저는 ZIP 전체를 풀고 `tripper plugin manager.exe`를 실행합니다.
-- 다운로드 버튼의 [Apple](https://icons.getbootstrap.com/icons/apple/) 및 [Windows](https://icons.getbootstrap.com/icons/windows/) 표시는 Bootstrap Icons 1.13.1을 사용합니다. [라이선스](assets/icons/Bootstrap-Icons-LICENSE.txt)
+- 다운로드 버튼의 [Apple 실루엣](https://icons.getbootstrap.com/icons/apple/)은 [Bootstrap Icons 1.13.1](assets/icons/Bootstrap-Icons-LICENSE.txt)을 사용합니다. [Windows 깃발](assets/icons/windows.svg)은 이 사이트용으로 그렸습니다.
 
 ## 로컬 확인
 

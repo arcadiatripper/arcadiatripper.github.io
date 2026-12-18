@@ -27,9 +27,6 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .rail .utils button:hover{background:var(--rule)}
 .rSkip{position:fixed;z-index:200;top:-100px;padding:12px;color:#fff;background:#18204d}
 .rSkip:focus{top:5px}
-.rFoot{letter-spacing:-.018rem;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
-.rFoot>div{min-height:110px;font-size:14px;flex-wrap:wrap;padding-block:26px}
-.rFoot small{margin-left:9px;font:11px var(--mono);letter-spacing:0}
 .edition .tiny{font:600 clamp(10px,.87vw,14px)/1.5 var(--mono);letter-spacing:.055em}
 .lamp{vertical-align:middle;display:inline-block;background:var(--hot);border-radius:50%;width:9px;height:9px;margin-right:7px}
 /* Instrument */
@@ -128,7 +125,6 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
  html{scroll-padding-top:116px}
  .prod,.rHero,.guide .rHero{display:flex;flex-direction:column;align-items:stretch;gap:32px;min-height:0;padding-block:38px}
  .support{font-size:12px;gap:19px}
- .rFoot>div{font-size:12px}
 
 
 
@@ -180,19 +176,31 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
 .rail .utils button{border-radius:50%;width:32px;height:32px;background:var(--glass);box-shadow:0 1px 0 var(--edge),inset 0 1px var(--glint)}
 .rail nav a{padding-block:7px}
 .edition .rail [aria-current=page]{text-decoration-color:var(--blue)!important;text-decoration-thickness:2px!important}
-.signature{margin-right:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.signature small{color:var(--soft)}
-.rFoot .makerLinks{display:flex;gap:18px;flex-wrap:wrap}
-/* Give the signature its own line before the links start wrapping individually. */
+/* The two social links share the same spacing as email and back to top. */
+.rFoot{--link-gap:clamp(20px,2.1vw,34px);letter-spacing:0;font-synthesis:none}
+.rFoot>div{min-height:110px;font-size:14px;flex-wrap:wrap;padding-block:24px;gap:8px var(--link-gap)}
+.rFoot .signature{margin-right:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.rFoot small{font:400 14px/1.5 Seed,"Segoe UI",system-ui,sans-serif;color:var(--soft)}
+.rFoot .makerLinks{display:flex;gap:var(--link-gap);align-items:center}
+.rFoot a{display:inline-flex;align-items:center;gap:7px;min-height:44px}
+.edition .rFoot a:is(:hover,:focus-visible){color:var(--blue)}
+@supports (mask-image:url("")) or (-webkit-mask-image:url("")){
+ .makerLinks .youtube{--mark:var(--youtube-art);--size:21px}
+ .makerLinks .instagram{--mark:var(--instagram-art);--size:17px}
+ .makerLinks a::before{
+  content:"";width:var(--size);height:var(--size);flex:none;background:currentColor;
+  -webkit-mask:var(--mark) center / contain no-repeat;mask:var(--mark) center / contain no-repeat
+ }
+ @media(forced-colors:active){.makerLinks a::before{forced-color-adjust:none;background:LinkText}}
+}
 @media(max-width:960px){
- .edition .rFoot>div{justify-content:center;text-align:center;gap:19px}
- .edition .rFoot .signature{width:100%;margin:0;justify-content:center}
- .edition .rFoot .signature small{margin:0}
+ .rFoot>div{justify-content:center;text-align:center}
+ .rFoot .signature{width:100%;margin:0;justify-content:center}
 }
 @media(max-width:660px){
- .edition .rFoot>div{flex-direction:column;gap:14px}
- .edition .rFoot .signature{flex-direction:column}
- .edition .rFoot .signature .tripperMark{width:128px}
+ .rFoot>div{flex-direction:column;row-gap:0;padding-block:20px}
+ .rFoot .signature{flex-direction:column;gap:2px;margin-bottom:10px}
+ .rFoot .signature .tripperMark{width:128px}
 }
 .edition :is(.prod,.rHero){isolation:isolate;position:relative}
 .edition :is(.prod,.rHero)::before,.edition :is(.prod,.rHero)::after{
@@ -342,12 +350,9 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
 .product .getHead>span { color:var(--blue); font:600 14px/1.4 var(--mono); white-space:nowrap; letter-spacing:-.02em }
 .product .rTail #install .getItem p { text-align:left; text-wrap:pretty; margin:13px 0 23px; font:400 clamp(15px,1.2vw,17px)/1.63 Seed,sans-serif; color:var(--soft); max-width:none }
 .product .getFiles { display:grid; gap:10px; margin-top:auto }
-.product .rTail a.getFile { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:16px 20px; color:var(--sheet); background:var(--pen); border-radius:10px; text-decoration:none; min-width:0; transition:background .14s ease }
-.product .rTail #updater a.getFile { color:var(--pen); background:var(--sheet); border:1px solid var(--pen); padding:15px 19px }
-.product .rTail a.getFile:is(:hover,:focus-visible), .product .rTail #updater a.getFile:is(:hover,:focus-visible) { background:var(--blue); color:var(--sheet); border-color:var(--blue) }
+.product .rTail a.getFile { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:14px; padding:15px 19px; border-radius:14px; text-decoration:none; min-width:0 }
 .product .getFile b { display:block; font:700 18px/1.38 Seed,sans-serif; letter-spacing:-.025em }
-.product .getFile small { display:block; font:400 13px/1.48 Seed,sans-serif; margin-top:3px; letter-spacing:0; color:inherit }
-.product .getArrow { font:400 27px/1 Seed,sans-serif }
+.product .getFile small { display:block; font:400 13px/1.48 Seed,sans-serif; margin-top:5px; letter-spacing:0 }
 .product .getMore { display:flex; flex-flow:row wrap; gap:0 20px; align-items:center; margin-top:9px }
 .product .rTail .getMore a { display:flex; align-items:center; color:var(--blue); min-height:44px; font:700 14px/1.3 Seed,sans-serif; text-underline-offset:.22em }
 .product .rTail .getMore a:is(:hover,:focus-visible) { text-decoration:underline }
@@ -368,7 +373,10 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
   .product .pitch .releaseActions a { font-size:14px }
   .product .getMore { gap:0 13px }
   .product .rTail .getMore a { font-size:13px }
+  .product .rTail a.getFile { column-gap:10px; padding:12px 14px }
+  .product .getFile>span { display:contents }
+  .product .getFile .getArrow { grid-area:1 / 3 }
   .product .getFile b { font-size:17px }
-  .product .getFile small { font-size:12.5px }
+  .product .getFile small { font-size:12.5px; grid-area:2 / 1 / 3 / -1 }
   .product .getHead h3 { font-size:22px }
 }

@@ -29,16 +29,11 @@ html[lang=en] .updater main :is(h2,h3),.updater .upPlatforms h3 { font-family:Se
 .updater .upFile {
   display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 1fr; row-gap:11px;
   align-items:center; padding:16px clamp(14px,1.4vw,24px); border-radius:16px; text-decoration:none;
-  color:#fff; background:linear-gradient(158deg,#315fda,#193fac); line-height:1.32;
-  box-shadow:0 7px 14px -7px #152d7b70,inset 0 1px 1px #ffffff75,inset 0 0 0 1px #18258242
+  line-height:1.32
 }
 .upFile>span { grid-area:2 / 1 / 3 / 3 }
 .upFile>svg { grid-area:1 / 2; opacity:.92 }
-.updater .upFile:nth-child(2) { background:linear-gradient(158deg,#284884,#112855) }
-:root[data-theme=night] .upFile:nth-child(2) { background:linear-gradient(158deg,#344c83,#21355c); box-shadow:inset 0 0 0 1px #95c5ff73 }
-
-.upFile small { display:block; font:400 clamp(12px,.9vw,15px)/1.38 Seed,sans-serif; margin-top:4px; color:#e9f1ff; letter-spacing:0 }
-.upFile:hover { filter:brightness(1.13) }
+.upFile small { display:block; font:400 clamp(12px,.9vw,15px)/1.38 Seed,sans-serif; margin-top:4px; letter-spacing:0 }
 .upLinks,.upResources { display:flex; flex-wrap:wrap; gap:0 clamp(18px,2vw,34px); margin-top:8px; font-size:.9em; font-weight:700 }
 .updater main :is(.upLinks a,.upResources a,.upDirect) {
   display:inline-flex; align-items:center; min-height:44px; text-decoration:none
@@ -105,7 +100,6 @@ html:has(#upViewer[open]) { overflow:hidden }
 .upFaq details p { padding:0 26px 20px 0; color:var(--soft) }
 @media(max-width:1100px) {
   .upFiles { gap:9px }
-  .upFile small { font-size:11px }
   .upHero .upBound { gap:3vw }
   .upLinks { font-size:14px }
 }
@@ -139,7 +133,7 @@ html:has(#upViewer[open]) { overflow:hidden }
 }
 @media(max-width:420px) {
   .updater .upFile { font-size:14px; padding-inline:12px }
-  .upFile small { font-size:11px; letter-spacing:-.02em }
+  .upFile small { font-size:clamp(11px,3.4vw,12px); letter-spacing:-.02em }
   .upLinks a { font-size:13px }
 }
 @media(max-width:379px) {
@@ -153,10 +147,6 @@ html:has(#upViewer[open]) { overflow:hidden }
 @media(max-width:315px) {
   .upFiles { grid-template-columns:minmax(0,1fr) }
   .upChooser { flex-wrap:wrap }
-}
-@media(prefers-reduced-motion:no-preference) {
-  html:not(.still) .upFile { transition:filter .16s ease,transform .16s ease }
-  html:not(.still) .upFile:hover { transform:translateY(-2px) }
 }
 /* Only the reading surface needs clearance below the sticky navigation.
    Giving the navigation itself this offset makes focus scroll away from the section. */

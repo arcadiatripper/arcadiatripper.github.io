@@ -1,22 +1,81 @@
-/* Platform marks from Bootstrap Icons v1.13.1. See ../icons/Bootstrap-Icons-LICENSE.txt. */
+/* Embedded by tools/brand_artwork.py. The Apple silhouette is from Bootstrap
+   Icons 1.13.1 (../icons/Bootstrap-Icons-LICENSE.txt). See also windows.svg. */
 [data-os="mac"] { --os-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iY3VycmVudENvbG9yIiBjbGFzcz0iYmkgYmktYXBwbGUiIHZpZXdCb3g9IjAgMCAxNiAxNiI+CiAgPHBhdGggZD0iTTExLjE4Mi4wMDhDMTEuMTQ4LS4wMyA5LjkyMy4wMjMgOC44NTcgMS4xOGMtMS4wNjYgMS4xNTYtLjkwMiAyLjQ4Mi0uODc4IDIuNTE2czEuNTIuMDg3IDIuNDc1LTEuMjU4Ljc2Mi0yLjM5MS43MjgtMi40M20zLjMxNCAxMS43MzNjLS4wNDgtLjA5Ni0yLjMyNS0xLjIzNC0yLjExMy0zLjQyMnMxLjY3NS0yLjc4OSAxLjY5OC0yLjg1NC0uNTk3LS43OS0xLjI1NC0xLjE1N2EzLjcgMy43IDAgMCAwLTEuNTYzLS40MzRjLS4xMDgtLjAwMy0uNDgzLS4wOTUtMS4yNTQuMTE2LS41MDguMTM5LTEuNjUzLjU4OS0xLjk2OC42MDctLjMxNi4wMTgtMS4yNTYtLjUyMi0yLjI2Ny0uNjY1LS42NDctLjEyNS0xLjMzMy4xMzEtMS44MjQuMzI4LS40OS4xOTYtMS40MjIuNzU0LTIuMDc0IDIuMjM3LS42NTIgMS40ODItLjMxMSAzLjgzLS4wNjcgNC41NnMuNjI1IDEuOTI0IDEuMjczIDIuNzk2Yy41NzYuOTg0IDEuMzQgMS42NjcgMS42NTkgMS44OTlzMS4yMTkuMzg2IDEuODQzLjA2N2MuNTAyLS4zMDggMS40MDgtLjQ4NSAxLjc2Ni0uNDcyLjM1Ny4wMTMgMS4wNjEuMTU0IDEuNzgyLjUzOS41NzEuMTk3IDEuMTExLjExNSAxLjY1Mi0uMTA1LjU0MS0uMjIxIDEuMzI0LTEuMDU5IDIuMjM4LTIuNzU4cS41Mi0xLjE4NS40NzMtMS4yODIiLz4KICA8cGF0aCBkPSJNMTEuMTgyLjAwOEMxMS4xNDgtLjAzIDkuOTIzLjAyMyA4Ljg1NyAxLjE4Yy0xLjA2NiAxLjE1Ni0uOTAyIDIuNDgyLS44NzggMi41MTZzMS41Mi4wODcgMi40NzUtMS4yNTguNzYyLTIuMzkxLjcyOC0yLjQzbTMuMzE0IDExLjczM2MtLjA0OC0uMDk2LTIuMzI1LTEuMjM0LTIuMTEzLTMuNDIyczEuNjc1LTIuNzg5IDEuNjk4LTIuODU0LS41OTctLjc5LTEuMjU0LTEuMTU3YTMuNyAzLjcgMCAwIDAtMS41NjMtLjQzNGMtLjEwOC0uMDAzLS40ODMtLjA5NS0xLjI1NC4xMTYtLjUwOC4xMzktMS42NTMuNTg5LTEuOTY4LjYwNy0uMzE2LjAxOC0xLjI1Ni0uNTIyLTIuMjY3LS42NjUtLjY0Ny0uMTI1LTEuMzMzLjEzMS0xLjgyNC4zMjgtLjQ5LjE5Ni0xLjQyMi43NTQtMi4wNzQgMi4yMzctLjY1MiAxLjQ4Mi0uMzExIDMuODMtLjA2NyA0LjU2cy42MjUgMS45MjQgMS4yNzMgMi43OTZjLjU3Ni45ODQgMS4zNCAxLjY2NyAxLjY1OSAxLjg5OXMxLjIxOS4zODYgMS44NDMuMDY3Yy41MDItLjMwOCAxLjQwOC0uNDg1IDEuNzY2LS40NzIuMzU3LjAxMyAxLjA2MS4xNTQgMS43ODIuNTM5LjU3MS4xOTcgMS4xMTEuMTE1IDEuNjUyLS4xMDUuNTQxLS4yMjEgMS4zMjQtMS4wNTkgMi4yMzgtMi43NThxLjUyLTEuMTg1LjQ3My0xLjI4MiIvPgo8L3N2Zz4=") }
-[data-os="windows"] { --os-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iY3VycmVudENvbG9yIiBjbGFzcz0iYmkgYmktd2luZG93cyIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBkPSJNNi41NTUgMS4zNzUgMCAyLjIzN3Y1LjQ1aDYuNTU1ek0wIDEzLjc5NWw2LjU1NS45MzNWOC4zMTNIMHptNy4yNzgtNS40LjAyNiA2LjM3OEwxNiAxNlY4LjM5NXpNMTYgMCA3LjMzIDEuMjQ0djYuNDE0SDE2eiIvPgo8L3N2Zz4=") }
+[data-os="windows"] { --os-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJlZCIgeDI9IjAuOTciIHkyPSIwLjI1Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2M5MjUxMyIvPjxzdG9wIG9mZnNldD0iLjQ2IiBzdG9wLWNvbG9yPSIjZmY1OTJhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZhYjM5Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmVlbiIgeDI9Ii45OCIgeTI9Ii4zMiI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNkMWY5NGMiLz48c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjODBjYjE4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDM5NDE0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiB4Mj0iMSIgeTI9Ii4zNCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMwMDZjZGMiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzAyYmJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzliZTlmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDI9Ii45OCIgeTI9Ii4zMiI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmY3OWEiLz48c3RvcCBvZmZzZXQ9Ii41NCIgc3RvcC1jb2xvcj0iI2ZmZGUxNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmOTYwMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGcgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iLjgiPgogICAgPHBhdGggZmlsbD0idXJsKCNyZWQpIiBkPSJNMTAuNiA0LjNDMTggLjQgMjIuNCAyIDI3LjggNC43TDIzLjUgMjFDMTguMSAxOC4yIDEyLjcgMTcuMSA2LjIgMjAuNVoiLz4KICAgIDxwYXRoIGZpbGw9InVybCgjZ3JlZW4pIiBkPSJNMzAgNS43QzM1LjUgOC40IDQwLjUgOS43IDQ3IDYuMUw0Mi41IDIyLjRDMzUuOSAyNiAzMS4xIDI0LjQgMjUuNyAyMloiLz4KICAgIDxwYXRoIGZpbGw9InVybCgjYmx1ZSkiIGQ9Ik01LjYgMjNDMTIuNCAxOS40IDE3LjMgMjAuOCAyMi44IDIzLjVMMTguNCAzOS43QzEyLjkgMzcgOCAzNS41IDEuMSAzOVoiLz4KICAgIDxwYXRoIGZpbGw9InVybCgjZ29sZCkiIGQ9Ik0yNSAyNC41QzMwLjQgMjcuMSAzNS40IDI4LjUgNDEuOSAyNC45TDM3LjQgNDFDMzEgNDQuNyAyNS44IDQzLjIgMjAuNiA0MC43WiIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTgiIGQ9Ik0xMC42IDQuM0MxOCAuNCAyMi40IDIgMjcuOCA0LjdsLTIgNy42QzE5IDkgMTQuNyAxMCA4LjIgMTNaTTMwIDUuN0MzNS41IDguNCA0MC41IDkuNyA0NyA2LjFsLTEuMSA0LjFjLTUuOSA0LjItMTEuNyA1LjEtMTcuOCAyLjRaIi8+Cjwvc3ZnPgo=") }
+
+/* The finish follows the ZIP's platform, independent of page, order or theme. */
+.edition a[data-os="mac"] {
+  --file-ink:#112c49;
+  --file-info:#294560;
+  --file-edge:#98adbf;
+  --rim:#fff;
+  --reflection:#fff;
+  --finish:
+    radial-gradient(ellipse 101% 64% at 28% -13%,#fff 25%,#ffffff82 97%,#ffffffed 99%,transparent 100%),
+    radial-gradient(ellipse 78% 31% at 55% 102%,#fff 9%,#f4fcffcc 50%,transparent 100%),
+    linear-gradient(167deg,#ffffff4a 37%,transparent 50%,#d5efff80 83%,#fff9),
+    linear-gradient(#fbfdff 0%,#f1f6fc 40%,#d6e2ed 56%,#e8f4fc 85%,#bfd1e3 100%);
+}
+.edition a[data-os="windows"] {
+  --file-ink:white;
+  --file-info:#f4fbff;
+  --file-edge:#06336d;
+  --rim:#a6e4ffa6;
+  --reflection:#001f51ba;
+  --finish:
+    radial-gradient(ellipse 123% 70% at 17% -18%,#adeaff4a,#a4dfff28 97%,#cdf5ff36 99%,transparent 100%),
+    radial-gradient(ellipse 69% 22% at 71% 108%,#64faff 0%,#00bbffbd 54%,transparent 100%),
+    radial-gradient(ellipse 74% 121% at 109% 162%,transparent 82%,#00bbff35 88%,#8fe8ff40 88.6%,transparent 89.6%),
+    linear-gradient(111deg,#071f4d45 25%,transparent 72%,#00baf626),
+    linear-gradient(#0857a6,#053e82 39%,#042961 56%,#054a92 87%,#008ed5);
+}
+.edition a[data-os] {
+  --lift:0 4px 8px -5px #002d6380;
+  color:var(--file-ink);
+  border:1px solid var(--file-edge);
+  background:var(--finish);
+  box-shadow:inset 0 1px 1px var(--rim),inset 0 0 0 1px var(--rim),var(--lift);
+  text-shadow:0 1px var(--reflection)
+}
+.edition a[data-os] small { color:var(--file-info) }
+:root:is([data-theme=night],[data-theme=dark]) .edition a[data-os="windows"] { --file-edge:#5ab0ea }
+.edition a[data-os]:is(:hover,:focus-visible) {
+  --file-edge:#187ad2;
+  --lift:0 4px 13px -4px #0079cf78,0 0 0 1px #81d6ff85
+}
+.edition a[data-os]:active { --lift:inset 0 2px 6px #00275340 }
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.still) .edition a[data-os] { transition:box-shadow .15s ease,border-color .15s ease }
+}
+
+/* Both the compact and tall buttons use the same pair of marks. */
+.updater .upPlatforms h3[data-os] { display:flex; gap:.48em; align-items:center }
+.edition [data-os]::before {
+  content:""; display:block; width:1em; height:1em; flex:none;
+  background:var(--os-image) center / contain no-repeat
+}
+.edition a[data-os]::before { grid-area:1 / 1; font-size:36px }
+.updater a[data-os]::before { font-size:clamp(30px,2.45vw,38px) }
+@media (max-width:420px) {
+  .edition a[data-os]::before { font-size:27px }
+}
 @supports (mask-image:url("")) or (-webkit-mask-image:url("")) {
-  .updater .upFile[data-os]::before,.updater .upPlatforms h3[data-os]::before,
-  .product .getFile[data-os] b::before {
-    content:""; display:block; width:1em; height:1em; flex:none; background:currentColor;
+  .edition [data-os="mac"]::before {
+    background:currentColor;
     -webkit-mask:var(--os-image) center / contain no-repeat;
-    mask:var(--os-image) center / contain no-repeat;
+    mask:var(--os-image) center / contain no-repeat
   }
-  .updater .upFile[data-os]::before { grid-area:1 / 1; font-size:clamp(24px,2vw,31px) }
-  .updater .upPlatforms h3[data-os],.product .getFile[data-os] b {
-    display:flex; gap:.55em; align-items:center
+  .edition a[data-os="mac"]::before {
+    background:linear-gradient(158deg,#142232 0%,#838f9e 34%,#434f5e 46%,#131e2c 48%,#273546 68%,#667382 90%,#28374a)
   }
-  .product .getFile[data-os] b::before { font-size:1.13em }
-  .product .getFile[data-os] small { margin-top:6px }
-  [data-os="windows"]::before,.getFile[data-os="windows"] b::before { transform:scale(.9) }
-  @media(forced-colors:active) {
-    .updater .upFile[data-os]::before,.updater .upPlatforms h3[data-os]::before,
-    .product .getFile[data-os] b::before { forced-color-adjust:none; background:CanvasText }
+}
+@media (forced-colors:active) {
+  .edition a[data-os],.edition a[data-os] small {
+    color:LinkText; border-color:LinkText; background:Canvas; text-shadow:none; box-shadow:none
+  }
+  .edition [data-os]::before,.edition a[data-os="mac"]::before {
+    forced-color-adjust:none; background:CanvasText;
+    -webkit-mask:var(--os-image) center / contain no-repeat;
+    mask:var(--os-image) center / contain no-repeat
   }
 }
