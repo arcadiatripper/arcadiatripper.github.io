@@ -3,7 +3,7 @@
 
 @font-face {
   font-family: "LINE Seed Sans KR";
-  src: url("../fonts/LINESeedKR-Rg.woff2") format("woff2");
+  src: url("../fonts/site-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -11,7 +11,7 @@
 
 @font-face {
   font-family: "LINE Seed Sans KR";
-  src: url("../fonts/LINESeedKR-Bd.woff2") format("woff2");
+  src: url("../fonts/site-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -19,7 +19,7 @@
 
 @font-face {
   font-family: "flipper ui";
-  src: url("../fonts/flipper-ui/flipperui-bold.woff2") format("woff2");
+  src: url("../fonts/flipper-ui/site-round.woff2") format("woff2");
   font-weight: 700 800;
   font-style: normal;
   font-display: swap;
@@ -562,6 +562,12 @@ h2.heading,
 }
 
 .slide__body h3 { text-wrap: balance; }
+
+/* Match the native screenshot ratio until the feature strip approaches. */
+@media screen {
+  .waitingForSlides .slide__shot::before { content:""; display:block; aspect-ratio:1440 / 958 }
+  .waitingForSlides .slide__shot img { display:none }
+}
 
 /* Magnify the relevant area of the original plug-in capture. */
 .slide__shot img {

@@ -1,7 +1,10 @@
 @import url("./navigation.css");
 /* tripper — reading and product pages */
-@font-face{font-family:Seed;src:url(../fonts/LINESeedKR-Rg.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Seed;src:url(../fonts/LINESeedKR-Bd.woff2) format("woff2");font-weight:700 1000;font-display:swap}
+/* Newly typed Korean text can still fall back to the full original font. */
+@font-face{font-family:Seed;src:url(../fonts/LINESeedKR-Rg.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face{font-family:Seed;src:url(../fonts/LINESeedKR-Bd.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-weight:700 1000;font-display:swap}
+@font-face{font-family:Seed;src:url(../fonts/site-regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Seed;src:url(../fonts/site-bold.woff2) format("woff2");font-weight:700 1000;font-display:swap}
 :root{--sheet:#fff;--pen:#152952;--rule:#d5e0ee;--blue:#1d419c;--hot:#ff4737;--cut:clamp(20px,5.5vw,104px);--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
 :root:is([data-theme=night],[data-theme=dark]){--sheet:#111024;--pen:#f6f4ff;--rule:#434159;--blue:#a7b5ff;--hot:#ff695d;color-scheme:dark}
 html{scroll-padding-top:95px}
@@ -155,7 +158,7 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
 @media(max-width:480px){.rHero{gap:25px}}
 
 /* Match the sampler's light-blue glass at the edges, leaving the reading surface clear. */
-@font-face{font-family:Round;src:url(../fonts/flipper-ui/flipperui-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Round;src:url(../fonts/flipper-ui/site-round.woff2) format("woff2");font-weight:700;font-display:swap}
 .edition{
  --ice:#c8e7ff;--sky:#83d7ff;--soft:#486387;--cream:#fff2d1;
  --glint:#ffffffeb;--glass:linear-gradient(174deg,#ffffffdc,#f5fcff80 40%,#d7ecfd8c);

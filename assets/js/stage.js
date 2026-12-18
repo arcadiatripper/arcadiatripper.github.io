@@ -319,13 +319,22 @@ schedule();
 
 
 
+const catSource=document.currentScript.dataset.cat;
 addEventListener('DOMContentLoaded',()=>{
  const section=document.querySelector('.catsec');
  if(!window.THREE||section.hidden){section.hidden=true;return}
  // Avoid creating two WebGL contexts on the first frame.
  const nearby=new IntersectionObserver(entries=>{
    if(!entries.some(entry=>entry.isIntersecting))return;
-   nearby.disconnect();catScene();
+   nearby.disconnect();
+   const data=document.createElement('script');
+   data.src=catSource;
+   data.onload=()=>{
+     if(window.tripperVoxels&&window.makeTripper)catScene();
+     else section.hidden=true;
+   };
+   data.onerror=()=>{section.hidden=true};
+   document.head.append(data);
  },{rootMargin:'360px 0px'});
  nearby.observe(section);
 });

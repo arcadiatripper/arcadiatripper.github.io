@@ -6,10 +6,10 @@
   font:700 14px/.94 ManagerLabel,Seed,sans-serif; letter-spacing:-.032142857em;
   white-space:nowrap; text-align:left; text-transform:none; text-shadow:none;
 }
-.managerMark>img { display:block; width:auto; height:1.928571429em; flex:none; max-width:none }
+.managerMark>.managerSymbol { display:block; width:auto; height:1.928571429em; aspect-ratio:410/90; background:var(--tripper-art) center / contain no-repeat; flex:none; max-width:none }
 .managerMark>span { display:grid; margin:0 }
 :root:is([data-theme=night],[data-theme=dark]) .managerMark { color:#dae5ff }
-:root:is([data-theme=night],[data-theme=dark]) .managerMark>img { filter:brightness(0) invert(.95) }
+:root:is([data-theme=night],[data-theme=dark]) .managerMark>.managerSymbol { filter:brightness(0) invert(.95) }
 
 .upIntro .managerMark { font-size:clamp(18px,2.35vw,38px); font-size:min(7cqi,38px) }
 .homeStage .managerCell,.product #updater .getHead { container-type:inline-size }

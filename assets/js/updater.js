@@ -28,6 +28,8 @@
   }))
   new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
   render()
+  // Match the early theme-specific preload even on a direct section link.
+  image.loading = 'eager'
   chooser.hidden = false
 
   if (!viewer.showModal) return
