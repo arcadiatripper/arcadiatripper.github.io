@@ -13,6 +13,9 @@
 - [Download flipper](https://arcadiatripper.com/en/flipper/#download) · [Updater](https://arcadiatripper.com/en/updater/) · [Manual](https://arcadiatripper.com/en/flipper/manual/) · [Audio guide](https://arcadiatripper.com/en/flipper/guide/)
 - [flipper 소스](https://github.com/arcadiatripper/flipper-sampler) · [tripper plugin manager 소스](https://github.com/arcadiatripper/tripper-plugin-manager)
 
+- Windows용 매니저는 ZIP 전체를 풀고 `tripper plugin manager.exe`를 실행합니다.
+- 다운로드 버튼의 [Apple](https://icons.getbootstrap.com/icons/apple/) 및 [Windows](https://icons.getbootstrap.com/icons/windows/) 표시는 Bootstrap Icons 1.13.1을 사용합니다. [라이선스](assets/icons/Bootstrap-Icons-LICENSE.txt)
+
 ## 로컬 확인
 
 저장소 루트에서 간단한 정적 파일 서버를 실행한 뒤 브라우저로 확인합니다. 별도의 빌드 과정이나 패키지 설치는 필요하지 않습니다.

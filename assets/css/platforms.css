@@ -1,0 +1,22 @@
+/* Platform marks from Bootstrap Icons v1.13.1. See ../icons/Bootstrap-Icons-LICENSE.txt. */
+[data-os="mac"] { --os-image:url("../icons/apple.svg") }
+[data-os="windows"] { --os-image:url("../icons/windows.svg") }
+@supports (mask-image:url("")) or (-webkit-mask-image:url("")) {
+  .updater .upFile[data-os]::before,.updater .upPlatforms h3[data-os]::before,
+  .product .getFile[data-os] b::before {
+    content:""; display:block; width:1em; height:1em; flex:none; background:currentColor;
+    -webkit-mask:var(--os-image) center / contain no-repeat;
+    mask:var(--os-image) center / contain no-repeat;
+  }
+  .updater .upFile[data-os]::before { grid-area:1 / 1; font-size:clamp(24px,2vw,31px) }
+  .updater .upPlatforms h3[data-os],.product .getFile[data-os] b {
+    display:flex; gap:.55em; align-items:center
+  }
+  .product .getFile[data-os] b::before { font-size:1.13em }
+  .product .getFile[data-os] small { margin-top:6px }
+  [data-os="windows"]::before,.getFile[data-os="windows"] b::before { transform:scale(.9) }
+  @media(forced-colors:active) {
+    .updater .upFile[data-os]::before,.updater .upPlatforms h3[data-os]::before,
+    .product .getFile[data-os] b::before { forced-color-adjust:none; background:CanvasText }
+  }
+}

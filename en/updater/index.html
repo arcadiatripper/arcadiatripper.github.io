@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>tripper plugin manager 0.2.0 — Plug-in updater</title>
-<meta name="description" content="Check installed plug-in versions and download flipper on Mac and Windows. Get the free updater and learn how to use it.">
+<meta name="description" content="Manage installed plug-ins and download flipper, third-party open-source instruments and effects for Mac and Windows.">
 <link rel="canonical" href="https://arcadiatripper.com/en/updater/">
 <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/updater/">
 <link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/updater/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arcadiatripper.com/en/updater/">
 <meta property="og:title" content="tripper plugin manager 0.2.0 — Plug-in updater">
-<meta property="og:description" content="Check installed plug-in versions and download flipper on Mac and Windows. Get the free updater and learn how to use it.">
+<meta property="og:description" content="Manage installed plug-ins and download flipper, third-party open-source instruments and effects for Mac and Windows.">
 <meta property="og:site_name" content="arcadiatripper">
 <meta property="og:image" content="https://arcadiatripper.com/assets/updater/share-en.png">
 <meta property="og:image:width" content="1200">
@@ -28,14 +28,15 @@
 <link rel="preload" href="../../assets/fonts/LINESeedKR-Bd.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/brand.css">
 <link rel="stylesheet" href="../../assets/css/manager-mark.css">
+<link rel="stylesheet" href="../../assets/css/platforms.css">
 <link rel="stylesheet" href="../../assets/css/edition.css">
 <link rel="stylesheet" href="../../assets/css/updater.css">
 <script defer src="../../assets/js/edition.js"></script>
 <script defer src="../../assets/js/updater.js"></script>
 <script>if(location.protocol==='https:'&&location.hostname==='arcadiatripper.com'){let el=document.createElement('script');el.src='https://www.googletagmanager.com/gtag/js?id=G-EK4GXNHFLS';document.head.append(el);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EK4GXNHFLS')}</script>
 <style id="intro-fonts">
-@font-face{font-family:IntroTitle;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
-@font-face{font-family:IntroBody;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAlwAA0AAAAAFbwAAAkeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGigbhmocgUIGYAB8CplwlHwBNgIkA4ECC0QABCAFglgHIBsfElGUcNIeCb4ojI2VY2djFRWJ4rEs40Kd0HbpaupIxvsX9Tk/fs18M/8nWcwBZpPcbQ4AQDXCFH0dC9U6ErJVgK6sqrtE35+4714sAQpFOJaZVLRSaGf6AQtU8KLWvNThaZv/8Kh7T/uEVWI1hzZHG0nGoortJ1gLdFlBrCJQhQswDgh/olYC5f+tpXYmQOo2YQcAz5NQiXAx5ubv8Rxxwmo3BAVcONqmrFIXnVfHkgA0kXDVbHSFsH3IWtrWrH9EtFAmUn67+/8rIIABAAAmqVSSTieZTJIlCSOApkgTeXb0jcG6XZ/swbqfrO/CGstnB7BIAJw/CkDP9ZMDKAAGEObWgSmIgvOaBP4KYAIAZ1rFmqGsbPQBhiUzxMZ8ZwrB8CDVYG0koM8YZoLzsqoGzmcocZ4BWBb9jNGHVboPwFdgCgkQHKuLVYoAwKZPlFGrVUzTfXu2pvAQdD80lcCVCAm00w50Bg92nD2zLs0ggZz3/EE79e42hP3vJLGWC8jqBlMgH8EJmKyzvM6HwQCwviPYOvFlciw2OTjnewIIXnqrH/lt23QUsVO+s3Mgnfyyl7kmD4PXMAM0dPFK5GYFohBhiSsbXpDACwASINJO+8kAlUYFiEVjCCweUFGnUCmaZC8A9cNrBElgpyKcpsqFtmLCmuV+uSy52rY3gmkUTzSlYu31SS5PICy+DaW3UAZKCYt4MAolQ6FQtWHcoAXaT1z32iz0JvFyV6XLQKeN6M8eYN2n7gJje3MZ3nG4uodYYHlAn8eiHhJ6SYW7PhdDrIAUWfwElS6AC0wWNgYDo0uqaCJE1eQaYxqeDgs1F5a9Q3e4gN/RAujFZ6Er+ioF4NktmGOnDGcSnm6u7ehvxkv25uO/MalNWhQNbh79cnt9mwAw4KJYAjHS1v3GiyS42Qq0WbZh25FL15vP+UMat1ZftWXXyY+yz9vBlrakxS1qYQsOiEsLSWmxcQ7IF+B6uGTFQpOiQ4mkT0uDREY0fck0Vb83bXvEgCcnZBi2URqK9JKfdlJlRiguJTG2vdNoNXKNTMP4R8K3m+bcg9y7QHgnvOf305yBAHL7VNGTCDnh4vihy+sF8/mQO6BpjlZ4CK8XIheN4UTI7QPzQrU7QHP6IaT7RJxJGtaagCdB6KKp13JNAa+T3BX51BLFDrBAfLxEKBqPdU6OKCfBYLusZ2tqeJ5XIhcNyzFEcyIUSIczqjwgTAgIF2f2bug6CGxSAAZh0KQXDALekFn7Ji7MqQokd2c1zbnmNGMVCK+ERgbbSizg1DTfzgoTSp0HZFnO0SsBj0oqHnOOb+lt17Qtfeq86K64rbw9wWTA0khOlVVlYqfxDc8GXP5kAeWNFhJ6+dEegHDM8t0MNcfJlTUzuHU+5L5w6t0v5Q0AXmc9DwjPIMQz4KKis737JF0VyUU4DwgJR379Q8id0hyd7SHYukmFkqMBUl9KaOMYcnH0TULBaJ1htHsJ7YyHNo4XP4MhuV1B5WriagT8HqLX1mRJ25bP64pzE5Uz4IpZv8xDJM6YwVm9PcitIpEHBzhsMXN+Ci+fBDDdQEboYr4UXCSl5c0pwlaiXjY8U4u/MBO6cmyIoug7ZjHDyE/qQ8NatoxfN5AUMteoXjt0qGbtPGPPgXMcXY0Ya8ihVAa/6L/5NSNK8v7R6vL/GV5cox2lalMZN+3QZG6HnkvGjAPdEToF0Y0duw+tW7v78A68fOp0j8u1PeLU/4rAZf2pnBFlpZUaPxF5noNswGogyoTwIYKZCGE1DQ5BnkFh7akiE1TlyRkZtRrbSRU9vQxcNYjKz2Aoc1c6WFhS0U/cUowxh7RLZcbwlN2V2r6VVdV3UPaM0QkmmxYrWkkHySo1uVxbVp3Eo9zOXXtnfQaKckeUluaNGEgVDxjVRBuP0HhmiVoj6RWvJKdFCHlR7YUDhMX1CXRxSU2BUFPNloCRCC2vQjAToipKp7LKeibZAcay309l8k9rW8XOFAgbWOs3LEcQ6BC6NqjnJN5gTeerLHZtPoK5CLVR5MoLeDJeclk2QBCY+9zkcG5yuWisTR+EHrZWPMz0Fy48vS1ml+FMLGP76gsZUUEsXMaWrgcTlWvZ9NpdyHNzGQhiNU5zFj9fmcP425GTU2VyaEzMmTaMJ+IlBPF9scjeVU91ZJJDX+OWoaLCEaWl0D6UatzDKCplmEh+zCe01xA8MLg1FtjJPEU/KrejqWzuUhQ5+zQvHsJfPgGhrW9QvVDP5xO2STAH4kwKj1PEJSoSWQiC5XgfikthzCH54RiLGS/kZSTbO7W9XB6o4hSXCvKt5RUiS56RhmEZHQrDMQa/g7wqvnOHtg/qt1cR8uIcYbfySrAdL9Gbg3QQZkKomwNhLoJzasnrrKVnd+YlmBR/HZ5hSNAawCrc7NAUMI/aRpGjKOBJeUll2bRF0BX5lQVVT3Vk8cFPmd6HUUFMKMXJ2SMBR+JUSEliSMYGXsa0dQ8xNpThKxjevbZ7DN6VTf5nG2WLwYUhuTWh1Yfc2r6Nff/ZwKxrDCmhv3PpOg1j4VKcXDDOM45kC5l8ovV+EgeSRAYfi59Ij43i3mzZ4iU3dBuzq5ZkgzEILVcimAmRktLpraVSk0ouiBpMWftzU47nCN8X8M7Vgz2fi9Dy91hCsAuDteRMamuJ7FXPHk2dB2eEBnM0O5PA6TLpsaPcXuZkb3oZS9sMT172olCsfuHHMzxrimBLYWQQ9q9g9buLHv8m3Y3k63xkhO3A9JGZ9q8w8K6ILWF5nxSBPQWA9wNryAD4Nm+/oPwzxIgIAvDgzmvJ9f9rEB8Weiv9H7eiXf+U+HL272paR01+m8khcpLuAKOs89QJIjOEAb81JwWrBvo+pFwZ4wcG6ga8+3dS6yYl/ehNEL7Ogi8BWL6rzzORfa9Cd1PTj/pA26Xe2mDIqPVTsCRuwJpoXY8ZAk3qyQNUCSlhlzCvkRJhylKs5Ja4WJ5fr1ueN56y9Zlma3XoxBHil53ZJs52oE+3Ae1so9YBXasLlh04DfQaccaRdMGmc3tbOiHHihUoAjNrtWnW31hrs+uCPkBoK3/tWiWKFanAfKlFRW7jWhPWnTg1G2PrRU7DJUQ9OTv1AQ==) format("woff2")}
+@font-face{font-family:IntroTitle;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAV0AA0AAAAAC3gAAAUhAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbg0YcagZgAIEECookiE8BNgIkA0ALIgAEIAWCRgcgG5gJUZRQzgQEXxxkAvdicRKneaJudSsT2mLnKEJ8znltqvDkFxEF976z91N6E20FJFSLSKOQxTCAAQlgng/hWf8Giafbw8JZwVlYJ+e+qfbDboD/cMDdMEDA02PsnC2E/Pz9Xj3vV99PRTV/gEuiifw698d566TostnAhn86qsJMb5H5JjSdiOwlW4JfxU1OWbP4qBcX0AcgVBTHEdAjXTm+V2t3Iehm95YlBD1smV5E0Ov4thUE4cAv5Pgv01tWoIICQckyUarQ2rQ1ImfYLLEAJIzwIeKyFWPqihtlubEtsW1VaD7tT1pN8z2xI8RcJVdaRJcCOhoZTkryH1jDwafzyVSAXs2fYIzzUfnbRPPRnEyhM5gEF6KAV1/aQjRiDXN5PzpLGODGFJxCsGxN/FwwZWCLfWaUDyEsGEgECG1lFEu2OvSo1vEw5dHyaHU8v4mX/ZY6i/6Ana+rk0vySNwMwk1kAkFQvLVIHyRBfVUf4BQOyDnsREL1yozS27gcEJtn3dtursClLNvrx+RU86BsBAGqg36IJQwUoGcMQxi3dv8pbozKkqLWuGmz5i1ZsWZ7E4LEU7D15+6PydtDvdWSUwwIkLkBsnR0B3kcaAbKOQA7gwRZiYDNDAg2a0KUJPMmYjH75yZY5uDxhDiGOAE4pBtblVRg4hShsK73zTeJ89ZbxgnelCgZGEDb6seTyBs9+mwxcd7ElR7MayyXs7Twtt6uM3XzMi/Ttuoc3+6zNnvkxYMXv77JfjVkt0GPn+Pfe45xgu9Ny6rfIuTG3SLHq/E7zn0vQd1HDxPnkc3wh3DoQX3oeMLEWJ+P04PLWW7ELT6xpFLmPB4qYhK650qyWi/mySGSKseYvJhz9JxNHP9e/xN8r3vOOIE49+fG6lyv+ywc2tx1pn683+200704dF9OjMeI7lxGiN74mDFaTwAsh3Q9chNTFnyObwC60YJXQY/1YaL2j3t4gzoShRgXkgwRhoUnhXgEpstqHg7YZgf4UjFe1parCne3tvpg/4bcnoS7E4RrRPheiBEX1rdvmzu8vbmzqmosKC0dJ3AVZXbGPB4kxFyqPX3e03ZUle5paUEf/oHbWtbq844ifabJo8qLsloK62/vC3ty0KrYWdE0X3PSlsTUTx+C57Mj7JA6X+VwZ5ibKXUZ5dGZle3FFWmPd8ZkNmhf6/vtVVv3FnU0tmoYNDl+jWVdExFh5GWNV0lz0Ih2wTMp92D9WyTe05+QNTAxNVAt+ZpPxf9ZWXVNtf8JaHtHiKcLXqihI2Au+VKNjs94rbalNqCSpJ4+EJCuxYuCKDvW7XvD0f0B7X2lyRnVfbGF9ky5fzmZ6gyEuLlc5ykKIZs21l6/fcjPbq+q3dI9gHu1vvm5521hQLBP0Jd3wl72m+59PfG+sMC3F69qjpxQF3NJa3IaLteqmD9X6DJ0KM9KEfBd/X0QvOvQz6M+/0ONfQ3Au2e+dQMf8GvMH6Y0ITVIf0UoKCDQNvP/R71R0Bocjo2h/C7T+5AfB9WEtnLEUqnErImOAmDVNQNOv3xjLjdS+Fi56ygEDMlLfHsqjAxuAdBpAEPaNMAScAlEMiuBcrETmA4Dc7k0QRLkxuPKYj2NbxZbP0uVVVusGW3GbTOPOWiFrUGLGpZO04SmwDVuxdajmnSwVFq1ZErHP0HYPnjcFhlSpeNeRapVaFahKCxu+Ca4UafcrkimDOlyZcoyKl2GIj2mbbFV4Rwr0UwEz2Nu0mvuZQMAAA==) format("woff2")}
+@font-face{font-family:IntroBody;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
 html[lang] body.edition.updater .upIntro>h2{font-family:IntroTitle,Seed,sans-serif}
 body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
 </style>
@@ -57,15 +58,15 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
  <div class="upBound">
   <div class="upIntro">
    <h1 id="upTitle"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><img alt="tripper" src="../../assets/brand/tripper-logo.svg"><span><span>plugin</span> <span>manager</span></span></span></h1>
-   <h2>Your plug-ins at a glance</h2>
-   <p>Check which versions of your instruments and effects are installed. Download the updates you need and install them when you’re ready.</p>
+   <h2>Find and update plug-ins</h2>
+   <p>Check installed versions and download flipper or third-party open-source plug-ins like Dexed and Surge XT.</p>
    <div class="upRelease">Updater <b>0.2.0</b> <span>·</span> Free</div>
    <div class="upFiles" role="group" aria-label="Download the updater">
-     <a class="upFile" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/tripper-plugin-manager-0.2.0-macOS-universal.zip">
+     <a class="upFile" data-os="mac" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/tripper-plugin-manager-0.2.0-macOS-universal.zip">
       <span><b>Get for Mac</b><small>Universal · ZIP · 2.7 MB</small></span>
       <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
      </a>
-     <a class="upFile" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/tripper-plugin-manager-0.2.0-Windows-x64.zip">
+     <a class="upFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/tripper-plugin-manager-0.2.0-Windows-x64.zip">
       <span><b>Get for Windows</b><small>x64 · ZIP · 1.7 MB</small></span>
       <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
      </a>
@@ -82,12 +83,13 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
      <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span>
     </a>
     <div class="upChooser" role="group" aria-label="Choose a screen" hidden>
-     <button type="button" aria-pressed="true" aria-controls="upScreen" data-scene="catalog" data-alt="flipper Beta at the top of All plugins" data-tip="Find flipper under All plugins.">Library</button>
-     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="detail" data-alt="flipper details with the Download beta button" data-tip="Choose Download beta in the details window.">Details</button>
+     <button type="button" aria-pressed="true" aria-controls="upScreen" data-scene="catalog" data-alt="flipper Beta at the top of All plugins" data-tip="Search for a plug-in or developer.">Library</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="opensource" data-alt="Dexed in the Open source catalog with its Download button" data-tip="Dexed is available under Open source.">Open source</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="detail" data-alt="flipper details with the Download beta button" data-tip="Choose Download beta in the details window.">flipper</button>
      <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="save" data-alt="Review download with the ZIP filename, version and destination" data-tip="Check the destination and select Start download.">Review</button>
     </div>
    </div>
-   <figcaption><span>macOS</span> <span class="upTip" aria-live="polite">Find flipper under All plugins.</span></figcaption>
+   <figcaption><span>macOS</span> <span class="upTip" aria-live="polite">Search for a plug-in or developer.</span></figcaption>
   </figure>
  </div>
 </section>
@@ -95,15 +97,15 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
  <h2 id="startTitle">Open the updater</h2>
  <div class="upPlatforms">
   <article>
-   <h3>Mac</h3>
+   <h3 data-os="mac">Mac</h3>
    <p class="upOS">macOS 12.3 or later · Apple Silicon and Intel</p>
    <p>Unzip the file and open <strong>tripper plugin manager.app</strong>. You can move it to Applications for easy access.</p>
    <p class="upNote">This build is ad hoc signed and has no Apple notarization.</p>
   </article>
   <article>
-   <h3>Windows</h3>
+   <h3 data-os="windows">Windows</h3>
    <p class="upOS">Windows 10/11 x64 · .NET Framework 4.8 · <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime ↗</a></p>
-   <p>Extract the entire ZIP and run <strong>Tripper.exe</strong>. Keep the DLL files and the <strong>ui</strong> folder alongside it.</p>
+   <p>Extract the entire ZIP to a new folder and run <strong>tripper plugin manager.exe</strong>. Keep the DLL files and the <strong>ui</strong> folder alongside it.</p>
    <p class="upNote">This Windows build is unsigned.</p>
   </article>
  </div>
@@ -112,6 +114,17 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
   <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/SHA256SUMS.txt">Checksums · SHA-256 ↓</a>
   <a href="https://github.com/arcadiatripper/tripper-plugin-manager">GitHub ↗</a>
  </div>
+</section>
+<section id="open-source" class="upWalk upBound" aria-labelledby="openTitle">
+ <div>
+  <h2 id="openTitle">Get open-source plug-ins</h2>
+  <p class="upSource">Browse synths, samplers and effects from other developers in the same app.</p>
+ </div>
+ <ol>
+  <li>Select <strong>Open source</strong> in the sidebar. Browse by category or search for <b>Dexed</b>, <b>Surge XT</b> or <b>ZL Compressor</b>.</li>
+  <li>Open <strong>Details → Download</strong> and check the format for your computer and DAW. If no verified package matches, check the developer’s website.</li>
+  <li>Check the destination and select <strong>Start download</strong>. Save your song and close your DAW. Follow the developer’s installation instructions, then select <strong>Rescan</strong>.</li>
+ </ol>
 </section>
 <section id="flipper" class="upWalk upBound" aria-labelledby="walkTitle">
  <div><h2 id="walkTitle">Get flipper</h2>
