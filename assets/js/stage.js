@@ -29,12 +29,21 @@ function applyTheme(night){
 }
 
 
-addEventListener('DOMContentLoaded',()=>{ if(window.THREE)start(); });
+function staticStage(){
+  document.getElementById('stage').classList.add('static-stage');
+  document.getElementById('hint').hidden=false;
+  document.getElementById('gl').classList.remove('on');
+  document.querySelector('.catsec').hidden=true;
+}
+addEventListener('DOMContentLoaded',()=>{
+  if(window.THREE&&typeof makeFlipper==='function')start();
+  else staticStage();
+});
 function start(){
 const T=THREE,cv=document.getElementById('gl');
 let reduce=document.documentElement.classList.contains('still');
-let renderer;try{renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});document.getElementById('stage').classList.remove('static-stage');}catch(e){return;}
-const PR=Math.min(devicePixelRatio||1,1.75);renderer.setPixelRatio(PR);
+let renderer;try{renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){staticStage();return;}
+let PR=1, pixelWidth=0, pixelHeight=0;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,1,600);
 
@@ -120,24 +129,31 @@ const bg=(()=>{const g=new T.Group();scene.add(g);
     for(const m of towers){const u=m.userData;m.position.y=u.h/2-14+Math.sin(t*u.sp+u.ph)*3;}
     if(!reduce){const a=pg.attributes.position.array;for(let i=0;i<PN;i++){a[i*3+1]+=.025;if(a[i*3+1]>70)a[i*3+1]=-10;}pg.attributes.position.needsUpdate=true;}}};})();scene.add(spark);window.__tint.push(()=>spark.material.color.set(css('--accent')));
 
-let travel=1;
+const stage=document.getElementById('stage'),sticky=cv.closest('.sticky');
+const cap=document.getElementById('cap'),steps=[...document.querySelectorAll('.steps i')];
+let travel=1, stageTop=0;
 function size(){
+  // The sheet travels by a stable distance even when the address bar changes height.
+  travel=Math.max(1,stage.offsetHeight-sticky.offsetHeight);
+  stageTop=stage.getBoundingClientRect().top+scrollY;
   const w=cv.clientWidth,h=cv.clientHeight;
-  travel=Math.max(1,cv.closest('.stage').offsetHeight-h);
   if(!w||!h)return;
-  renderer.setSize(w,h,false);cam.aspect=w/h;
+  const density=Math.min(devicePixelRatio||1,1.75,Math.max(1,Math.sqrt(2800000/(w*h))));
+  if(w===pixelWidth&&h===pixelHeight&&PR===density)return;
+  PR=density;pixelWidth=w;pixelHeight=h;
+  renderer.setDrawingBufferSize(w,h,PR);
+  cam.aspect=w/h;
   cam.fov=cam.aspect<1?32+(1-cam.aspect)*30:32;cam.updateProjectionMatrix();
-  // dots are sized for an 800 px tall window at 32°; scale them to this screen
-  U.uPR.value=PR*(h/800)*(.287/Math.tan(cam.fov*Math.PI/360));}
+  U.uPR.value=PR*(h/800)*(.287/Math.tan(cam.fov*Math.PI/360));
+}
 size();
-
-const stage=document.getElementById('stage'),cap=document.getElementById('cap'),steps=[...document.querySelectorAll('.steps i')];
-const CAPS_L={ko:[['tripper','projects 001–'],['001 flipper','모두를 위한 샘플러 · 0.9.0 Beta'],['001 flipper','모두를 위한 샘플러 · 0.9.0 Beta']],
-  en:[['tripper','projects 001–'],['001 flipper','sampler plug-in · 0.9.0 Beta'],['001 flipper','sampler plug-in · 0.9.0 Beta']]};
-let CAPS=CAPS_L[window.__lang||'ko'];window.__onLang=l=>{CAPS=CAPS_L[l];capIdx=-1;};
-let capIdx=0,mx=0,my=0,tmx=0,tmy=0;
+const CAPS=window.__lang==='ko'?
+  [['tripper','스크롤해서 flipper 보기'],['flipper','모두를 위한 샘플러 · 0.9.0 Beta']]:
+  [['tripper','Scroll to see flipper'],['flipper','Sampler · 0.9.0 Beta']];
+let capIdx=-1,mx=0,my=0,tmx=0,tmy=0;
 const ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,1,0),0),hit=new T.Vector3(),nd=new T.Vector2();
-cv.addEventListener('pointermove',e=>{if(reduce||e.pointerType==='touch')return;tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1;
+cv.addEventListener('pointermove',e=>{if(reduce||e.pointerType==='touch')return;const rect=cv.getBoundingClientRect();
+  tmx=(e.clientX-rect.left)/rect.width*2-1;tmy=(e.clientY-rect.top)/rect.height*2-1;
   nd.set(tmx,-tmy);ray.setFromCamera(nd,cam);if(ray.ray.intersectPlane(plane,hit))U.uM.value.set(hit.x,hit.z);});
 const sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));
 let elapsed=0,shown=false;
@@ -179,24 +195,32 @@ makeFlipper(T,flip).then(device=>{
     gl_PointSize=mix(.5,.42,a)*uPR*(320./-mv.z);vC=color;vO=uO*smoothstep(0.,.08,a+.02);}`,
   fragmentShader:`varying vec3 vC;varying float vO;void main(){vec2 q=gl_PointCoord-.5;if(length(q)>.5)discard;gl_FragColor=vec4(vC,vO);}`});
   const cloud=new T.Points(dg,dm);flip.add(cloud);
-  Object.assign(parts,device,{ready:true,DU,cloud});syncLights();schedule();
-}).catch(error=>console.error('flipper model',error));
+  Object.assign(parts,device,{ready:true,DU,cloud});syncLights();
+  // Warm the materials before they enter the field of view.
+  if(!reduce&&inView)renderer.compileAsync(flip,cam,scene).catch(()=>{});
+  schedule();
+}).catch(error=>{
+  console.error('flipper model',error);
+  staticStage();
+  cap.firstElementChild.textContent='tripper';cap.lastElementChild.textContent=CAPS[1][1];
+  inView=false;
+});
 // a 90 BPM eighth-note pattern of pad numbers, like a little flip of the loop
 const SEQ=[1,5,3,5,9,5,3,12,1,5,3,5,14,6,2,16];
 const press=[];for(let n=0;n<=16;n++)press.push(-9);
 function hitPad(n,t){press[n]=t;}
 function updateFlipper(t,prog){
   if(!parts.ready)return;
-  const a=reduce?(prog>.3?1:0):cl((prog-.14)/.26);           // dots fly up
-  const solid=reduce?(prog>.3?1:0):sm(cl((prog-.35)/.13));
+  const a=cl((prog-.18)/.39);           // dots fly up
+  const solid=sm(cl((prog-.50)/.20));
   parts.DU.uA.value=a;parts.DU.uO.value=a>0?1-solid:0;
   parts.cloud.visible=solid<1&&a>0;
   parts.model.visible=solid>0;
-  const tilt=sm(cl((prog-.38)/.26));
+  const tilt=sm(cl((prog-.55)/.39));
   flip.rotation.set(-.12-.29*tilt+my*.065,-.18+.51*tilt+mx*.095,-.04*tilt);
   cut.normal.set(0,1,0).applyQuaternion(flip.quaternion);
   cut.constant=34*solid-17-cut.normal.dot(flip.position);
-  const playing=prog>.52&&!reduce;
+  const playing=prog>.74&&!reduce;
   if(playing){
     const step=Math.floor(t*3);
     if(step!==updateFlipper.last){updateFlipper.last=step;hitPad(SEQ[step%16],t)}
@@ -214,8 +238,9 @@ cv.addEventListener('pointerdown',e=>{const n=padAt(e);if(n&&!reduce)hitPad(n,el
 cv.addEventListener('pointermove',e=>{if(!reduce&&e.pointerType!=='touch')cv.style.cursor=padAt(e)?'pointer':''});
 
 // Let the browser own scrolling. The sticky canvas and the transition use
-// the same box. No wheel handlers, snapping, inertial scroll or scroll writes.
-let request=0,lastTime=0,inView=true;
+// the same box. No wheel handlers or snapping.
+let request=0,lastTime=0,inView=true,progress=0,viewportY=scrollY;
+const hiddenForModel=[];
 function schedule(){
   if(!request&&inView&&!document.hidden)request=requestAnimationFrame(frame);
 }
@@ -226,17 +251,26 @@ function frame(now){
   lastTime=now;
   if(!reduce)elapsed+=dt;
   const t=reduce?0:elapsed;
-  const prog=cl(-stage.getBoundingClientRect().top/travel);
-  const s=reduce?(prog>.1?1:0):sm(cl((prog-.03)/.16));
-  const ci=prog<.12?0:1;
-  if(ci!==capIdx){capIdx=ci;cap.innerHTML=`<b>${CAPS[ci][0]}</b><span class="ko">${CAPS[ci][1]}</span>`;steps.forEach((e,j)=>e.classList.toggle('on',j===Math.min(ci,1)));/* one pip per project: tripper, flipper (its two scenes share one) */}
+  // Soften wheel steps on the model only. Never change the document's scroll position.
+  const target=reduce?1:cl((viewportY-stageTop)/travel);
+  if(!dt||reduce||Math.abs(target-progress)<.0005)progress=target;
+  else progress+=(target-progress)*(1-Math.exp(-dt/.045));
+  const prog=progress;
+  const s=sm(cl((prog-.01)/.26));
+  const ci=prog<.17?0:1;
+  if(ci!==capIdx){
+    capIdx=ci;
+    cap.firstElementChild.textContent=CAPS[ci][0];
+    cap.lastElementChild.textContent=CAPS[ci][1];
+    steps.forEach((e,j)=>e.classList.toggle('on',j===ci));
+  }
   const damping=1-Math.exp(-2.45*dt);
   mx=reduce?0:mx+(tmx-mx)*damping;my=reduce?0:my+(tmy-my)*damping;
   U.uT.value=reduce?0:t;
   U.uOn.value=U.uBL.value?1:0;   // backlight is simply on (no switch-on flicker)
-  U.uS.value=s;U.uIn.value=reduce?1:sm(cl(t/2.2));
+  U.uS.value=s;U.uIn.value=reduce?1:sm(cl(t/.9));
   // camera: low and slanted like the mixtape, rising to look down on the waveform
-  const tf=Math.tan(cam.fov*Math.PI/360),kz=Math.max(1,.43/(tf*cam.aspect)),go=sm(cl((prog-.12)/.4));
+  const tf=Math.tan(cam.fov*Math.PI/360),kz=Math.max(1,.43/(tf*cam.aspect)),go=sm(cl((prog-.15)/.59));
   const dF=Math.max(89*.287/tf,30/(tf*cam.aspect)+6);U.uF.value=kz*(1-go)+go*Math.max(1,dF/84);           // distance that fits the whole plug-in with room for the caption
   cam.position.set((mx*6+Math.sin(t*.1)*2)*(1-go)+mx*1.2*go,(15-my*3+(kz-1)*9)*kz*(1-go)+go*(FL.y-2-my*2),70*kz*(1-go)+go*(FL.z+dF));
   cam.lookAt(mx*2*(1-go),(6-(kz-1)*5)*(1-go)+go*FL.y,-6+go*(FL.z+6));
@@ -244,32 +278,57 @@ function frame(now){
   if(U.uBL.value){const h=.66+(.52-.66)*(.5+.5*Math.sin(t*.16-spark.position.x*.035));spark.material.color.setHSL(h,.85,.6);bg.update(t,h,s);}else bg.update(t,0,0);
   spark.rotation.y=t*.8;spark.rotation.x=t*.3;spark.position.y=13+Math.sin(t*1.3)*.6+(1-U.uIn.value)*-14;spark.scale.setScalar(Math.max(0,1-s));
   // the plug-in is drawn in its own pass over the finished scene, so the wave never shows through a corner that dips below it
-  const fv=parts.ready&&(reduce?prog>.3:prog>.14);flip.visible=false;renderer.render(scene,cam);
-  if(fv){flip.visible=true;const hide=[];scene.children.forEach(o=>{if(o!==flip&&o.visible&&!o.isLight){o.visible=false;hide.push(o);}});
+  const fv=parts.ready&&prog>.18;flip.visible=false;renderer.render(scene,cam);
+  if(fv){flip.visible=true;const hide=hiddenForModel;hide.length=0;scene.children.forEach(o=>{if(o!==flip&&o.visible&&!o.isLight){o.visible=false;hide.push(o);}});
     renderer.autoClear=false;renderer.clearDepth();renderer.render(scene,cam);renderer.autoClear=true;hide.forEach(o=>o.visible=true);}
-  if(!shown){shown=true;cv.classList.add('on');document.getElementById('hint').hidden=true;}
+  if(!shown&&(!reduce||parts.ready)){shown=true;cv.classList.add('on');document.getElementById('hint').hidden=true;}
   if(!reduce)schedule();
 }
 new IntersectionObserver(entries=>{
-  inView=entries[entries.length-1].isIntersecting;
+  inView=entries[entries.length-1].isIntersecting&&!stage.classList.contains('static-stage');
   lastTime=0;schedule();
 }).observe(cv);
-new ResizeObserver(()=>{size();schedule()}).observe(cv);
+const sizing=new ResizeObserver(()=>{size();schedule()});
+sizing.observe(cv);
+sizing.observe(stage);
+sizing.observe(sticky);
 document.addEventListener('visibilitychange',()=>{lastTime=0;schedule()});
+// Changing the motion setting collapses the pinned area. Keep the same
+// subject in view while toggling, and leave scroll anchoring to the browser below it.
+let resumePosition=0;
 document.addEventListener('motionchange',()=>{
-  reduce=document.documentElement.classList.contains('still');
+  const paused=document.documentElement.classList.contains('still');
+  if(paused===reduce)return;
+  const here=viewportY-stageTop;
+  if(paused){
+    resumePosition=here>0&&here<=travel ? here/travel : 0;
+    if(resumePosition)scrollTo({top:stageTop,behavior:'instant'});
+  }else if(resumePosition&&Math.abs(here)<1){
+    size();
+    scrollTo({top:stageTop+resumePosition*travel,behavior:'instant'});
+  }
+  reduce=paused;
   if(reduce){cv.style.cursor='';press.fill(-9)}
-  if(shown)elapsed=Math.max(elapsed,2.2);
+  if(shown)elapsed=Math.max(elapsed,.9);
   lastTime=0;schedule()
 });
 window.__tint.push(schedule);
-addEventListener('scroll',schedule,{passive:true});
+addEventListener('scroll',()=>{viewportY=scrollY;if(!reduce)schedule()},{passive:true});
 schedule();
 }
 
 
 
-addEventListener('DOMContentLoaded',()=>{ if(window.THREE)catScene();else document.querySelector(".catsec").hidden=true; });
+addEventListener('DOMContentLoaded',()=>{
+ const section=document.querySelector('.catsec');
+ if(!window.THREE||section.hidden){section.hidden=true;return}
+ // Avoid creating two WebGL contexts on the first frame.
+ const nearby=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return;
+   nearby.disconnect();catScene();
+ },{rootMargin:'360px 0px'});
+ nearby.observe(section);
+});
 function catScene(){
 const T=THREE,cv=document.getElementById('catgl');
 let reduce=document.documentElement.classList.contains('still');
@@ -315,7 +374,7 @@ const rings=new T.Group();scene.add(rings);
   ring.rotation.set(tx,0,tz);ring.position.y=H*.42;ring.userData.s=k?-.12:.18;rings.add(ring);});
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;resize(h);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   const d=Math.max(215,150/cam.aspect);cam.position.set(0,H*.72,d);cam.lookAt(0,H*.45,0);}
-addEventListener('resize',size);size();
+new ResizeObserver(()=>{size();drawCat()}).observe(cv);size();
 // turns slowly on its own; drag to turn by hand
 function catTheme(){
   const night=document.documentElement.dataset.theme==='night';
@@ -338,7 +397,7 @@ document.addEventListener('motionchange',()=>{
 });
 document.addEventListener('visibilitychange',drawCat);
 window.__tint.push(drawCat);
-addEventListener('resize',drawCat);
+
 function frame(now){
   catFrame=0;if(!visible||document.hidden)return;
 

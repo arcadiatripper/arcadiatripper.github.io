@@ -1,22 +1,138 @@
-html:has(.homeStage){overscroll-behavior-y:none;overflow-anchor:none}
-body.homeStage{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--sans);letter-spacing:normal;word-break:normal}
-.homeStage .rail{position:fixed;inset:0 0 auto;padding-top:env(safe-area-inset-top,0px);letter-spacing:-.018em}
-.homeStage .stage{overflow-anchor:none}
-.homeStage .stage .sticky{contain:layout paint;isolation:isolate}
-.homeStage canvas{touch-action:pan-y pinch-zoom}
-.homeStage .rail .pluginList{--ink:var(--pen)}
+/* Homepage only. Native scrolling owns the viewport. The two views share one pin. */
+body.homeStage {
+  --peek:0px; --caption-edge:max(24px,env(safe-area-inset-bottom,0px));
+  margin:0; background:var(--paper); color:var(--ink); font:15px/1.65 var(--sans);
+  letter-spacing:normal; word-break:normal
+}
+.homeStage .rail {
+  position:fixed; inset:0 0 auto; padding-top:env(safe-area-inset-top,0px); letter-spacing:-.018em
+}
+.homeStage .rail .pluginList { --ink:var(--pen) }
+.homeStage .stage {
+  --screen:100vh;
+  --travel:120vh;
+  display:grid; grid-template:1fr / minmax(0,1fr); position:relative;
+  height:calc(var(--screen) + var(--travel)); overflow-anchor:none
+}
+@supports (height:100dvh) {
+  .homeStage .stage { --screen:100dvh; --travel:clamp(500px,120svh,1300px) }
+}
+.homeStage .stage .sticky {
+  grid-area:1/1; align-self:start; position:sticky; top:0; height:var(--screen); overflow:hidden;
+  contain:layout paint; isolation:isolate; background:var(--sbg,var(--paper))
+}
+/* The caption follows browser controls, but the GPU surface stays the same size. */
+.homeStage #gl {
+  position:absolute; left:0; top:50%; transform:translateY(-50%);
+  width:100%; height:100%; height:100lvh; display:block;
+  opacity:0; transition:opacity .28s ease
+}
+.homeStage #gl.on { opacity:1 }
+.homeStage .stage.static-stage { height:clamp(320px,70svh,620px) }
+.homeStage .static-stage .steps { display:none }
+.homeStage .stage.static-stage .sticky { position:relative; height:100% }
+.homeStage .static-stage #gl { height:100% }
+:root.still .homeStage .stage { --travel:0px }
+.homeStage canvas { touch-action:pan-y pinch-zoom }
+.homeStage .stage .caps {
+  grid-area:1/1; align-self:end; position:sticky; bottom:var(--caption-edge);
+  margin-bottom:calc(var(--caption-edge) + var(--peek));
+  padding-left:max(var(--cut),env(safe-area-inset-left,0px)); padding-right:max(var(--cut),env(safe-area-inset-right,0px));
+  display:flex; justify-content:space-between; align-items:center; gap:16px; pointer-events:none
+}
+.homeStage .caps .stageGet {
+  pointer-events:auto; position:relative; z-index:2; margin-left:auto; color:var(--pen);
+  background:color-mix(in srgb,var(--sheet) 77%,transparent); font:700 14px/1.25 Seed,sans-serif;
+  border:1px solid var(--edge); padding:12px 19px; min-height:44px; display:inline-flex;
+  align-items:center; gap:8px; border-radius:99px; text-decoration:none; white-space:nowrap
+}
+.homeStage .caps .stageGet:is(:hover,:focus-visible) { color:var(--sheet); background:var(--pen) }
+.homeStage .cap .ko,.homeStage .row .ko,.homeStage .row .t {
+  font-family:var(--sans); line-height:1.55; word-break:keep-all
+}
+.homeStage .row .t { font-size:15px }
+.homeStage .row .ko { font-size:14px }
+.homeStage .index .in { padding-top:36px }
+/* Leave equal space on either side of the middle item, regardless of the language. */
+@media(max-width:760px) {
+  body.homeStage { --caption-edge:max(17px,env(safe-area-inset-bottom,0px)) }
+  .homeStage .stage { --travel:106vh }
+  @supports (height:100svh) { .homeStage .stage { --travel:clamp(420px,106svh,970px) } }
+  .homeStage .rail>div {
+    padding:5px max(16px,5vw,env(safe-area-inset-right,0px)) 0 max(16px,5vw,env(safe-area-inset-left,0px));
+    grid-template-rows:40px 44px; align-items:center
+  }
+  .homeStage .rail .rLogo { padding:0; display:flex; align-items:center; height:40px; justify-self:start }
+  .homeStage .rail .utils { gap:10px; align-self:center; justify-self:end; padding:0 }
+  .homeStage .rail .utils a { display:flex; align-items:center; justify-content:center; min-width:36px; height:40px }
+  .homeStage .rail .utils button { display:inline-flex; align-items:center; justify-content:center; margin:0 }
+  .homeStage .rail nav {
+    display:grid; grid-template-columns:1fr auto 1fr; gap:0; margin:0; height:44px;
+    font-size:14px; line-height:1.25; align-items:center
+  }
+  .homeStage .rail .pluginMenu { justify-self:start; padding:0 }
+  .homeStage .rail nav>a,.homeStage .rail .pluginMenu summary {
+    display:flex; align-items:center; height:44px; padding:0; font:inherit
+  }
+  .homeStage .rail nav>a:first-of-type { justify-self:center; justify-content:center }
+  .homeStage .rail nav>a:last-of-type { justify-self:end; justify-content:flex-end }
+  .homeStage .rail nav>a { min-width:54px }
+  .homeStage .rail .pluginMenu summary { gap:7px }
+  .homeStage .stage .caps {
+    padding-inline:max(16px,5vw); flex-wrap:nowrap; gap:10px
+  }
+  .homeStage .stage .cap { min-width:0; flex:1 1 auto; gap:3px }
+  .homeStage .stage .cap .ko,.homeStage .row .ko { font-size:13px }
+  .homeStage .row .t { font-size:14px }
+  .homeStage .caps .stageGet { font-size:13px; padding:10px 12px; gap:6px }
+  .homeStage .index .in { padding:24px max(16px,5vw) 32px; gap:38px }
+}
+@media(max-width:365px) {
+  .homeStage .rail .utils { gap:6px }
+  .homeStage .caps .stageGet { font-size:12.5px; padding-inline:10px }
+  .homeStage .stage .cap .ko { font-size:12.5px }
+}
+@media(max-height:520px) and (orientation:landscape) {
+  body.homeStage { --caption-edge:max(9px,env(safe-area-inset-bottom,0px)) }
+  .homeStage .cap .ko { display:none }
+}
+@media(prefers-reduced-motion:reduce) { .homeStage #gl { transition:none } }
+
 /* Keep the day selection translucent so both metadata and titles retain contrast. */
 :root[data-glow]:not([data-theme=night]) .homeStage a.row::after{background:linear-gradient(100deg,#d0e5fc,#e0effd);box-shadow:inset 3px 0 #377cd4}
 :root[data-glow]:not([data-theme=night]) .homeStage a.row:is(:focus-visible,:hover) :is(.t,.ko,.k,.d,.tag){color:#143672;text-shadow:none}
 :root[data-glow]:not([data-theme=night]) .homeStage .row .tag{color:var(--link);text-shadow:none}
 :root[data-glow]:not([data-theme=night]) .homeStage a.row::before{content:none}
-/* A direct path to the two downloads while the model is on screen. */
-.homeStage .caps .stageGet { pointer-events:auto; position:relative; z-index:2; margin-left:auto; color:var(--pen); background:color-mix(in srgb,var(--sheet) 77%,transparent); font:700 14px/1.25 Seed,sans-serif; border:1px solid color-mix(in srgb,var(--pen) 25%,transparent); border-radius:100px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 17px; white-space:nowrap; text-decoration:none; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px) }
-.homeStage .caps .stageGet:is(:hover,:focus-visible) { color:var(--sheet); background:var(--pen) }
-.homeStage .caps .steps { align-self:center }
+
+/* Let the project list enter as the hardware finishes turning on tall phones.
+   The caption is a separate sticky grid item so the list never covers it. */
+@media(max-width:760px) and (orientation:portrait) {
+  @supports(height:100svh) {
+    body.homeStage { --peek:clamp(0px,calc(50svh - 35vw - 124px),16svh) }
+    .homeStage .index { margin-top:calc(-1 * var(--peek)) }
+  }
+}
+
+/* Two products. The manual belongs to the sampler and remains a separate link. */
+.homeStage .appRow,.homeStage .manualRow { align-items:center }
+.homeStage .appRow { padding-block:16px }
+.homeStage .appGroup .appRow { border-bottom:0; padding-bottom:7px }
+.homeStage .appRow .productCell { display:flex; align-items:center; text-decoration:none; overflow:visible }
+.homeStage .appRow .flipperMark { width:min(108px,100%); margin-left:-4px }
+.homeStage .manualRow { padding-top:7px; padding-bottom:14px }
+.homeStage .manualRow .k:first-child { display:flex; align-items:center; gap:8px }
+.homeStage .manualRow .k:first-child::before {
+  content:""; width:9px; height:9px; flex:none; align-self:flex-start; margin:3px 0 0 3px;
+  border-left:1px solid currentColor; border-bottom:1px solid currentColor; border-bottom-left-radius:2px
+}
+.homeStage #contact a[href^="mailto:"] .t { grid-column:2/4 }
+.homeStage #contact a[href^="mailto:"] .ko { display:none }
 @media(max-width:760px) {
- .homeStage .sticky .caps { flex-wrap:nowrap; align-items:center; gap:8px }
- .homeStage .sticky .cap { min-width:0; flex:1 1 auto }
- .homeStage .sticky .cap .ko { font-size:13px }
- .homeStage .caps .stageGet { font-size:13px; padding:10px 13px }
+  .homeStage .appRow .flipperMark { width:91px }
+  .homeStage .appRow { row-gap:5px }
+  .homeStage .appGroup .appRow { padding-bottom:4px }
+  .homeStage .manualRow { padding-block:8px 15px; min-height:44px }
+  .homeStage .manualRow .k:first-child { gap:5px }
+  .homeStage .manualRow .k:first-child::before { margin-left:0; width:8px }
+  .homeStage #contact a[href^="mailto:"] .d { display:none }
 }

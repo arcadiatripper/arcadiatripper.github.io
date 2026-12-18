@@ -32,27 +32,22 @@
 <link rel="stylesheet" href="../assets/css/brand.css">
 <link rel="stylesheet" href="../assets/css/manager-mark.css">
 <link rel="stylesheet" href="../assets/css/edition.css">
-<link rel="stylesheet" href="../assets/css/stage.css">
+<link rel="stylesheet" href="../assets/css/stage.css?v=20261218b">
+<noscript><style>.homeStage .stage{--travel:0px}.homeStage .catsec,.homeStage .steps{display:none}</style></noscript>
 </head>
 <body class="edition homeStage" id="content">
 <style>
-@font-face{font-family:"flipper logo";src:url("../assets/fonts/flipper-ui/flipperui-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 /* layout: one sticky 3D LCD board that changes what it shows as you scroll, then a compact mono index */
 :root{color-scheme:light;
   --paper:#faf6ee; --surface:#fffdf8; --ink:#16140f; --muted:#6b665c; --line:#e7e1d4;
   --dot:#cbc5b8; --accent:#ff3b2b; --cool:#2f6bff; --link:#2f6bff;
-  --sans:'LINE Seed Sans KR','IBM Plex Sans KR',system-ui,sans-serif;
+  --sans:Seed,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
   --wide:'Jost','Futura','Century Gothic',system-ui,sans-serif;
-  --mono:'JetBrains Mono','IBM Plex Sans KR',ui-monospace,SFMono-Regular,Menlo,monospace;   /* the mono face has no Korean: Korean letters fall to the same sans as the descriptions */
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,Seed,monospace;
 }
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 a{color:inherit}
-.stage{height:300vh;height:300svh;position:relative}   /* two scenes (tripper, flipper), so a shorter scroll */
-.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--sbg,var(--paper))}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s ease}
-#gl.on{opacity:1}
-.caps{position:absolute;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
 .cap{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:lowercase;display:grid;gap:4px}
 .cap b{color:var(--sink,var(--ink));font-size:13px}
 .cap .ko{font-family:var(--sans);text-transform:none;font-size:14px;word-break:keep-all;text-wrap:balance;color:var(--sink,var(--ink))}
@@ -129,7 +124,6 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
 :root[data-theme="night"] .sitefoot{background:#0a1732;border-top-color:rgb(54 180 255 / 18%)}
 @media (max-width:760px){
   .intro{grid-template-columns:1fr}
-  .caps{flex-wrap:wrap;row-gap:12px}.cap{flex:1 1 100%}
   .steps{display:none}   /* on phones the scroll pips fell under the caption and read as stray dots */
   /* rows: label | title | date, with the description on its own line under the title */
   .row{grid-template-columns:64px minmax(0,1fr) auto;row-gap:2px;padding-block:10px}
@@ -139,7 +133,7 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
   .row.head span:nth-child(3),.row.head span:nth-child(4){display:none}
   :root[data-glow] a.row::before{left:-12px}
 }
-@media (prefers-reduced-motion:reduce){#gl{transition:none}}
+
 </style>
 
 <a class="rSkip" href="#products">프로젝트 목록으로</a><header class="rail" data-section="home"><div>
@@ -153,27 +147,27 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
  </nav>
  <div class="utils"><a data-lang href="../en/index.html" lang="en">EN</a><button type="button" data-look aria-label="어두운 화면" aria-pressed="false">◐</button><button type="button" data-pause aria-label="모션" aria-pressed="true">모션</button></div></div><i id="readline"></i></header>
 
-<div class="stage static-stage" id="stage">
+<div class="stage" id="stage">
   <div class="sticky">
     <canvas id="gl" aria-label="점이 물결치는 면 위에 tripper 점 로고가 서 있고, 스크롤하면 점들이 올라와 flipper 하드웨어 샘플러를 만들고 패드가 연주되는 3D 장면"></canvas>
     <div class="hint" id="hint" role="img" aria-label="tripper"></div>
-    <div class="caps">
-      <div class="cap" id="cap"><b>tripper</b><span class="ko">projects 001–</span></div>
-      <a class="stageGet" href="../ko/flipper/index.html#download">flipper 다운로드<span aria-hidden="true"> ↓</span></a>
-      <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
-    </div>
+  </div>
+  <div class="caps">
+    <div class="cap" id="cap"><b>tripper</b><span class="ko">모두를 위한 샘플러 · 0.9.0 Beta</span></div>
+    <a class="stageGet" href="../ko/flipper/index.html#download">flipper 다운로드<span aria-hidden="true"> ↓</span></a>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
   </div>
 </div>
 
 <main class="index">
   <div class="in">
-    <section id="products" class="tbl" aria-label="projects">
+    <section id="products" class="tbl" aria-label="앱과 사용 설명서">
       <div class="row head"><span>projects</span><span>name</span><span></span><span>status</span><span class="d">year</span></div>
-      <a class="row" href="../ko/flipper/index.html" data-href-en="../en/flipper/index.html"><span class="k">001</span><span class="t">flipper</span><span class="ko" data-en="A sampler for everyone · 0.9.0 Beta.">모두를 위한 샘플러 · 0.9.0 Beta.</span><span class="tag">beta</span><span class="d">2026</span></a>
-      <a class="row" href="../ko/flipper/manual/index.html" data-href-en="../en/flipper/manual/index.html"><span class="k">manual</span><span class="t" data-en="flipper manual">flipper 사용 설명서</span><span class="ko" data-en="First steps and MIDI setup.">첫 슬라이스부터 MIDI 설정까지.</span><span class="k">read</span><span class="d">2026</span></a>
-      <a class="row" href="../ko/flipper/index.html#download" data-href-en="../en/flipper/index.html#download"><span class="k">download</span><span class="t">flipper 다운로드</span><span class="ko">Mac Universal · Windows x64</span><span class="k">ZIP</span><span class="d">↘</span></a>
-      <a class="row" href="../ko/updater/index.html" data-href-en="../en/updater/index.html"><span class="k">updater</span><span class="t managerCell"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><img alt="tripper" src="../assets/brand/tripper-logo.svg"><span><span>plugin</span> <span>manager</span></span></span></span><span class="ko">플러그인 버전 확인과 다운로드</span><span class="k">0.2.0</span><span class="d">↘</span></a>
-      <div class="row"><span class="k">002</span><span class="t">—</span><span class="ko" data-en="work in progress">work in progress</span><span class="k">soon</span><span class="d">—</span></div>
+      <div class="appGroup" role="group" aria-label="flipper">
+        <a class="row appRow" href="../ko/flipper/index.html"><span class="k">app</span><span class="t productCell"><span class="brandPair flipperMark" role="img" aria-label="flipper"><img src="../assets/brand/flipper-logo-indigo.svg" alt=""><img src="../assets/brand/flipper-logo-white.svg" alt=""></span></span><span class="ko">모두를 위한 샘플러 · 0.9.0&nbsp;Beta</span><span class="tag">beta</span><span class="d">2026</span></a>
+        <a class="row manualRow" href="../ko/flipper/manual/index.html"><span class="k" aria-hidden="true">manual</span><span class="t">flipper 사용 설명서</span><span class="ko">첫 슬라이스부터 MIDI 설정까지</span><span class="k">read</span><span class="d">2026</span></a>
+      </div>
+      <a class="row appRow" href="../ko/updater/index.html"><span class="k">app</span><span class="t managerCell"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><img alt="tripper" src="../assets/brand/tripper-logo.svg"><span><span>plugin</span> <span>manager</span></span></span></span><span class="ko">플러그인 다운로드와 업데이트</span><span class="k">0.2.0</span><span class="d">2026</span></a>
     </section>
 
     <section id="docs" class="tbl" aria-label="아티클">
@@ -199,6 +193,6 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
 <script defer src="../assets/js/instrument.js"></script>
 <script defer src="../assets/js/tripper-voxels.js"></script>
 <script defer src="../assets/js/cosmic.js"></script>
-<script defer src="../assets/js/stage.js"></script>
+<script defer src="../assets/js/stage.js?v=20261218b"></script>
 <script defer src="../assets/js/edition.js"></script>
 </body></html>
