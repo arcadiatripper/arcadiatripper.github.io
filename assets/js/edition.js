@@ -95,7 +95,8 @@ function update(){
  look.setAttribute('aria-pressed',String(night));
  look.title=ko?(night?'밝은 화면으로':'어두운 화면으로'):(night?'Switch to light theme':'Switch to dark theme');
  syncLinks();
- if(body.matches('.homeStage'))window.applyTheme(night);
+ // The static homepage still has working controls if the 3D script failed to load.
+ if(body.matches('.homeStage'))window.applyTheme?.(night);
  if(!skinLink)return;
  const path=new URL('skin'+skin+'-'+(night?'night':'day')+'_'+root.lang+'.webp',skinLink.href);
  all('[data-skin-id]').forEach(b=>{

@@ -24,7 +24,7 @@ function setTone(name){const v=TONES[name]||TONES['백라이트'],st=document.do
   for(const f of window.__tint)f();
 }
 function applyTheme(night){
-  if(night)document.documentElement.dataset.theme='night';else delete document.documentElement.dataset.theme;
+  document.documentElement.dataset.theme=night?'night':'light';
   setTone(night?'백라이트-밤':'백라이트');
 }
 
@@ -170,7 +170,7 @@ const bg=(()=>{const g=new T.Group();scene.add(g);
     if(!reduce){const a=pg.attributes.position.array;for(let i=0;i<PN;i++){a[i*3+1]+=.025;if(a[i*3+1]>70)a[i*3+1]=-10;}pg.attributes.position.needsUpdate=true;}}};})();scene.add(spark);window.__tint.push(()=>spark.material.color.set(css('--accent')));
 
 const stage=document.getElementById('stage'),sticky=cv.closest('.sticky');
-const cap=document.getElementById('cap'),steps=[...document.querySelectorAll('.steps i')];
+const steps=[...document.querySelectorAll('.steps i')];
 let travel=1, stageTop=0;
 function size(){
   // The sheet travels by a stable distance even when the address bar changes height.
@@ -187,9 +187,6 @@ function size(){
   U.uPR.value=PR*(h/800)*(.287/Math.tan(cam.fov*Math.PI/360));
 }
 size();
-const CAPS=window.__lang==='ko'?
-  [['tripper','스크롤해서 flipper 보기'],['flipper','모두를 위한 샘플러 · 0.9.0 Beta']]:
-  [['tripper','Scroll to see flipper'],['flipper','Sampler · 0.9.0 Beta']];
 let capIdx=-1,mx=0,my=0,tmx=0,tmy=0;
 const ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,1,0),0),hit=new T.Vector3(),nd=new T.Vector2();
 cv.addEventListener('pointermove',e=>{if(reduce||e.pointerType==='touch')return;const rect=cv.getBoundingClientRect();
@@ -242,7 +239,6 @@ makeFlipper(T,flip).then(device=>{
 }).catch(error=>{
   console.error('flipper model',error);
   staticStage();
-  cap.firstElementChild.textContent='tripper';cap.lastElementChild.textContent=CAPS[1][1];
   inView=false;
 });
 // a 90 BPM eighth-note pattern of pad numbers, like a little flip of the loop
@@ -303,8 +299,7 @@ function frame(now){
   const ci = prog < captionThreshold ? 0 : 1;
   if(ci!==capIdx){
     capIdx=ci;
-    cap.firstElementChild.textContent=CAPS[ci][0];
-    cap.lastElementChild.textContent=CAPS[ci][1];
+    stage.classList.toggle('showFlipper',ci===1);
     steps.forEach((e,j)=>e.classList.toggle('on',j===ci));
   }
   const damping=1-Math.exp(-2.45*dt);
