@@ -1,6 +1,6 @@
 /* Homepage only. Native scrolling owns the viewport. The two views share one pin. */
 body.homeStage {
-  --peek:0px; --caption-edge:max(24px,env(safe-area-inset-bottom,0px));
+  --peek:0px; --caption-gap:24px; --caption-edge:var(--caption-gap);
   margin:0; background:var(--paper); color:var(--ink); font:15px/1.65 var(--sans);
   letter-spacing:normal; word-break:normal
 }
@@ -14,24 +14,24 @@ body.homeStage {
   display:grid; grid-template:1fr / minmax(0,1fr); position:relative;
   height:calc(var(--screen) + var(--travel)); overflow-anchor:none
 }
-@supports (height:100dvh) {
-  .homeStage .stage { --screen:100dvh; --travel:clamp(500px,120svh,1300px) }
+/* The URL bar may resize the visible area while scrolling. Keep the stage,
+   camera and following list in the same coordinate system throughout. */
+@supports (height:100lvh) {
+  .homeStage .stage { --screen:100lvh; --travel:clamp(500px,120svh,1300px) }
 }
 .homeStage .stage .sticky {
   grid-area:1/1; align-self:start; position:sticky; top:0; height:var(--screen); overflow:hidden;
   contain:layout paint; isolation:isolate; background:var(--sbg,var(--paper))
 }
-/* The caption follows browser controls, but the GPU surface stays the same size. */
+/* Only the caption follows the bottom of the visible viewport. */
 .homeStage #gl {
-  position:absolute; left:0; top:50%; transform:translateY(-50%);
-  width:100%; height:100%; height:100lvh; display:block;
+  position:absolute; inset:0; width:100%; height:100%; display:block;
   opacity:0; transition:opacity .28s ease
 }
 .homeStage #gl.on { opacity:1 }
 .homeStage .stage.static-stage { height:clamp(320px,70svh,620px) }
 .homeStage .static-stage .steps { display:none }
 .homeStage .stage.static-stage .sticky { position:relative; height:100% }
-.homeStage .static-stage #gl { height:100% }
 :root.still .homeStage .stage { --travel:0px }
 .homeStage canvas { touch-action:pan-y pinch-zoom }
 .homeStage .stage .caps {
@@ -55,7 +55,7 @@ body.homeStage {
 .homeStage .index .in { padding-top:36px }
 /* Leave equal space on either side of the middle item, regardless of the language. */
 @media(max-width:760px) {
-  body.homeStage { --caption-edge:max(17px,env(safe-area-inset-bottom,0px)) }
+  body.homeStage { --caption-gap:17px }
   .homeStage .stage { --travel:106vh }
   @supports (height:100svh) { .homeStage .stage { --travel:clamp(420px,106svh,970px) } }
   .homeStage .rail>div {
@@ -79,7 +79,7 @@ body.homeStage {
   .homeStage .rail nav>a { min-width:54px }
   .homeStage .rail .pluginMenu summary { gap:7px }
   .homeStage .stage .caps {
-    padding-inline:max(16px,5vw); flex-wrap:nowrap; gap:10px
+    padding-inline:max(16px,5vw); flex-wrap:nowrap; align-items:flex-end; gap:10px
   }
   .homeStage .stage .cap { min-width:0; flex:1 1 auto; gap:3px }
   .homeStage .stage .cap .ko,.homeStage .row .ko { font-size:13px }
@@ -93,8 +93,14 @@ body.homeStage {
   .homeStage .stage .cap .ko { font-size:12.5px }
 }
 @media(max-height:520px) and (orientation:landscape) {
-  body.homeStage { --caption-edge:max(9px,env(safe-area-inset-bottom,0px)) }
+  body.homeStage { --caption-gap:9px }
   .homeStage .cap .ko { display:none }
+}
+/* The browser tab already fits inside the usable screen. In an installed
+   app or fullscreen view, protect the system controls at the bottom. */
+:root:fullscreen body.homeStage { --caption-edge:max(var(--caption-gap),env(safe-area-inset-bottom,0px)) }
+@media(display-mode:standalone), (display-mode:fullscreen) {
+  body.homeStage { --caption-edge:max(var(--caption-gap),env(safe-area-inset-bottom,0px)) }
 }
 @media(prefers-reduced-motion:reduce) { .homeStage #gl { transition:none } }
 
@@ -107,8 +113,8 @@ body.homeStage {
 /* Let the project list enter as the hardware finishes turning on tall phones.
    The caption is a separate sticky grid item so the list never covers it. */
 @media(max-width:760px) and (orientation:portrait) {
-  @supports(height:100svh) {
-    body.homeStage { --peek:clamp(0px,calc(50svh - 35vw - 124px),16svh) }
+  @supports(height:100lvh) {
+    body.homeStage { --peek:clamp(0px,calc(50lvh - 35vw - 124px),16lvh) }
     .homeStage .index { margin-top:calc(-1 * var(--peek)) }
   }
 }

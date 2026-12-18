@@ -257,7 +257,10 @@ function frame(now){
   else progress+=(target-progress)*(1-Math.exp(-dt/.045));
   const prog=progress;
   const s=sm(cl((prog-.01)/.26));
-  const ci=prog<.17?0:1;
+  // Leave a small return margin so a finger resting at the transition
+  // cannot switch the caption back and forth with each pixel of movement.
+  const captionThreshold = capIdx === 1 ? .155 : .17;
+  const ci = prog < captionThreshold ? 0 : 1;
   if(ci!==capIdx){
     capIdx=ci;
     cap.firstElementChild.textContent=CAPS[ci][0];
