@@ -1,8 +1,10 @@
 /* The section menu is identical on the sampler stage and reading pages. */
-.edition .rail nav{display:flex;align-items:center;gap:clamp(22px,2.8vw,50px);font:700 15px/1.35 Seed,sans-serif;letter-spacing:-.015em}
+.edition .rail>div{--nav-space:clamp(22px,2.1vw,34px);gap:var(--nav-space)}
+.edition .rail nav{display:flex;align-items:center;gap:var(--nav-space);font:700 15px/20px var(--label-font);letter-spacing:-.015em}
+.edition .rail nav>a,.edition .rail .pluginMenu summary{display:flex;align-items:center;height:44px;padding:0;font:inherit}
 .edition .rail a,.edition .rail summary{white-space:nowrap}
 .edition .rail .pluginMenu{position:relative;margin:0;background:none;border:none;box-shadow:none;padding:0;overflow:visible}
-.edition .rail .pluginMenu summary{list-style:none;display:flex;align-items:center;gap:9px;cursor:pointer;padding:9px 0;font:inherit;color:inherit}
+.edition .rail .pluginMenu summary{list-style:none;gap:7px;cursor:pointer;color:inherit}
 .rail summary::-webkit-details-marker{display:none}
 .edition .rail .pluginMenu summary:after{content:"";display:block;box-sizing:content-box;width:6px;height:6px;border-right:1.6px solid;border-bottom:1.6px solid;transform:translateY(-2px) rotate(45deg)}
 .edition .rail .pluginMenu[open] summary:after{transform:translateY(1px) rotate(225deg)}
@@ -14,7 +16,21 @@
 .rail .pluginList a+a:before{content:"";position:absolute;left:15px;top:13px;width:6px;height:7px;border-left:1px solid var(--soft);border-bottom:1px solid var(--soft)}
 .edition .rail .pluginList a:is(:hover,:focus-visible,[aria-current]){background:var(--ice);color:var(--pen)}
 .edition .rail[data-section=plugins] summary,.edition .rail[data-section=articles] nav>a:first-of-type,.edition .rail[data-section=about] nav>a:last-of-type,.edition .rail summary:hover{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.rail .utils a{min-width:2em;text-align:center}
+.edition .rail .utils{gap:8px;padding-left:calc(var(--nav-space) - 8px);font:700 14px/18px Seed,sans-serif;letter-spacing:0}
+.edition .rail .utils :is(a,button){display:inline-flex;align-items:center;justify-content:center;margin:0}
+.edition .rail .utils a{min-width:40px;height:40px}
+/* The Korean language link fills its target, while EN has built-in side space. */
+:root[lang=en] .edition .rail .utils a{margin-right:7px}
+@media(min-width:761px){:root[lang=en] .edition .rail .utils{padding-left:var(--nav-space)}}
+/* Keep the 32px glass controls centered within real 40px touch targets. */
+.edition .rail .utils button{position:relative;isolation:isolate;width:40px;height:40px;border:0;border-radius:50%;padding:0;background:none}
+.edition .rail .utils button::before{
+ content:"";position:absolute;inset:4px 0;z-index:-1;border-radius:inherit;
+ background:var(--glass);box-shadow:0 1px 0 var(--edge),inset 0 1px var(--glint)
+}
+.edition .rail .utils [data-look]::before{inset:4px}
+.edition .rail .utils button:hover::before{background:var(--rule)}
+.edition .rail .utils svg{display:block;pointer-events:none}
 .edition.guide .articleTools{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
 .edition.guide .rHero .articleTools a{margin:0;white-space:nowrap}
 .edition.guide .rHero .articleTools a:not(:first-child){font:700 15px/1.5 Seed,sans-serif;border:0;text-shadow:none;box-shadow:none;background:none;padding:8px 0;color:var(--blue)}
@@ -26,22 +42,16 @@
     display:grid; grid-template:40px 44px / 1fr auto; height:auto; gap:0; align-items:center
   }
   .edition .rail .rLogo { padding:0; display:flex; align-items:center; height:40px; justify-self:start }
-  .edition .rail .utils { gap:10px; align-self:center; justify-self:end; padding:0; border:none }
-  .edition .rail .utils a { display:flex; align-items:center; justify-content:center; min-width:36px; height:40px }
-  .edition .rail .utils button { display:inline-flex; align-items:center; justify-content:center; margin:0 }
+  .edition .rail .utils { gap:6px; align-self:center; justify-self:end; padding:0; border:none }
   .edition .rail nav {
     grid-row:2; grid-column:1/-1; width:100%;
     display:grid; grid-template-columns:1fr auto 1fr; gap:0; margin:0; height:44px;
     font-size:14px; line-height:1.25; align-items:center
   }
   .edition .rail .pluginMenu { justify-self:start; padding:0 }
-  .edition .rail nav>a,.edition .rail .pluginMenu summary {
-    display:flex; align-items:center; height:44px; padding:0; font:inherit
-  }
   .edition .rail nav>a:first-of-type { justify-self:center; justify-content:center }
   .edition .rail nav>a:last-of-type { justify-self:end; justify-content:flex-end }
   .edition .rail nav>a { min-width:54px }
-  .edition .rail .pluginMenu summary { gap:7px }
  .edition .rail .pluginList{left:-9px;top:100%}
  .edition.guide .articleTools{gap:8px 15px}
  .edition.guide .rHero .articleTools a:first-child{padding:12px 16px;font-size:14px}
@@ -49,9 +59,10 @@
 @media(max-width:370px){.edition.guide .articleTools{gap:6px 12px}}
 .edition .rail .pluginList .flipperMark{width:74px}
 .edition .rail .utils [data-pause]{
- width:auto;min-width:72px;border-radius:30px;padding:0 11px;letter-spacing:0;
- font:700 12px/1 Seed,sans-serif;color:var(--soft);white-space:nowrap
+ width:auto;min-width:70px;border-radius:30px;padding:0 10px;letter-spacing:0;
+ font:700 13px/18px Seed,sans-serif;color:var(--soft);white-space:nowrap
 }
+:root[lang=en] .edition .rail .utils [data-pause]{min-width:92px}
 .edition .rail .utils [data-pause][aria-pressed=true]{color:var(--blue)}
 .edition.product .actions a:first-child,
 .edition.guide .rHero .articleTools a:first-child{
@@ -69,7 +80,8 @@
 .edition.product .actions a:first-child:hover,
 .edition.guide .rHero .articleTools a:first-child:hover{filter:none;border-color:var(--blue)}
 @media(max-width:410px){
- .edition .rail .utils [data-pause]{min-width:60px;padding:0 6px;font-size:11px}
+ .edition .rail .utils [data-pause]{min-width:62px;padding:0 6px;font-size:12px}
+ :root[lang=en] .edition .rail .utils [data-pause]{min-width:78px}
  .edition .rail .tripperMark{height:21px}
 }
-@media(max-width:365px){.edition .rail .utils{gap:6px}}
+@media(max-width:365px){.edition .rail .utils{gap:2px}}

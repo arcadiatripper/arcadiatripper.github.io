@@ -148,13 +148,6 @@ html:has(#upViewer[open]) { overflow:hidden }
   .upFiles { grid-template-columns:minmax(0,1fr) }
   .upChooser { flex-wrap:wrap }
 }
-/* Only the reading surface needs clearance below the sticky navigation.
-   Giving the navigation itself this offset makes focus scroll away from the section. */
-html:has(body.updater) { scroll-padding-top:0 }
-.updater :is(main,main section[id],main a,main button,main summary) { scroll-margin-top:95px }
-@media(max-width:760px) {
-  .updater :is(main,main section[id],main a,main button,main summary) { scroll-margin-top:116px }
-}
 
 .updater .upSource { color:var(--soft); margin-top:12px; font-size:.95em }
 .updater .upChooser { column-gap:3px }

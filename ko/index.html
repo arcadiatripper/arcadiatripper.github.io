@@ -28,40 +28,39 @@
 <link rel="manifest" href="../site.webmanifest">
 <title>tripper</title>
 
-<link rel="stylesheet" href="../assets/css/brand.css?v=20261219d">
+<link rel="stylesheet" href="../assets/css/brand.css?v=20261219e">
 <link rel="stylesheet" href="../assets/css/manager-mark.css?v=20261218c">
-<link rel="stylesheet" href="../assets/css/edition.css?v=20261219d">
+<link rel="stylesheet" href="../assets/css/edition.css?v=20261219e">
 <link rel="stylesheet" href="../assets/css/stage.css?v=20261219c">
 <noscript><style>.homeStage .stage{--travel:0px}.homeStage .catsec,.homeStage .steps{display:none}</style></noscript>
 </head>
 <body class="edition homeStage" id="content">
 <style>
-/* layout: one sticky 3D LCD board that changes what it shows as you scroll, then a compact mono index */
+/* layout: one sticky 3D LCD board that changes what it shows as you scroll, then a compact project index */
 :root{color-scheme:light;
   --paper:#faf6ee; --surface:#fffdf8; --ink:#16140f; --muted:#6b665c; --line:#e7e1d4;
   --dot:#cbc5b8; --accent:#ff3b2b; --cool:#2f6bff; --link:#2f6bff;
   --sans:Seed,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
   --wide:'Jost','Futura','Century Gothic',system-ui,sans-serif;
-  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,Seed,monospace;
 }
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 a{color:inherit}
-.cap{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:lowercase;display:grid;gap:4px}
+.cap{font-family:var(--sans);font-size:12px;color:var(--muted);text-transform:lowercase;display:grid;gap:4px}
 .cap b{color:var(--sink,var(--ink));font-size:13px}
 .cap .ko{font-family:var(--sans);text-transform:none;font-size:14px;word-break:keep-all;text-wrap:balance;color:var(--sink,var(--ink))}
 .steps{display:flex;gap:6px;align-items:center}
 .steps i{width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.18;transition:opacity .3s}
 .steps i.on{opacity:1;background:var(--accent)}
-.hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--sans);font-size:12px;color:var(--muted)}
 .index{position:relative;background:var(--paper);border-top:1px solid var(--line)}
 .in{position:relative;max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:56px 40px;display:grid;gap:56px}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
-.lab{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);text-transform:lowercase}
+.lab{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--accent);text-transform:lowercase}
 .intro p{margin:0;font-family:var(--sans);font-size:clamp(18px,2.2vw,24px);line-height:1.5;max-width:30ch;text-wrap:balance}
 .tbl{display:grid;gap:0}
 .tbl .row{padding-inline:12px}   /* room inside the hover highlight, so the numbers do not touch its edge */
-.row{display:grid;grid-template-columns:110px minmax(0,1.4fr) minmax(0,1.6fr) 90px 80px;gap:14px;padding-block:9px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;text-transform:lowercase;align-items:baseline;text-decoration:none;color:var(--ink)}
+.row{display:grid;grid-template-columns:110px minmax(0,1.4fr) minmax(0,1.6fr) 90px 80px;gap:14px;padding-block:9px;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:12.5px;text-transform:lowercase;align-items:baseline;text-decoration:none;color:var(--ink)}
 .row .ko{font-family:var(--sans);text-transform:none;font-size:13.5px;word-break:keep-all;color:var(--muted);min-width:0}
 .row .t{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .d{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
@@ -80,14 +79,14 @@ a.row .t{color:var(--link);text-decoration:underline;text-decoration-thickness:1
 .donate:hover,.donate:focus-visible{transform:translateY(-1px);box-shadow:0 4px 14px rgba(40,90,200,.28);outline:none}
 :root[lang=en] [data-only=ko]{display:none}
 a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
-.row.head{color:var(--muted);font-size:11px;border-bottom-color:var(--ink)}
-.tag{display:inline-block;font-size:11px;color:var(--cool)}
+.row.head{color:var(--muted);font-size:12px;border-bottom-color:var(--ink)}
+.tag{display:inline-block;font-size:12px;color:var(--cool)}
 .note{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .catsec{position:relative;border-top:1px solid var(--line);overflow:hidden}
 #catgl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 #catgl:active{cursor:grabbing}
 .catlooks{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:18px}
-.cathint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);pointer-events:none}
+.cathint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:var(--sans);font-size:12px;color:var(--muted);pointer-events:none}
 .lang button{font:inherit;color:var(--muted);background:none;border:0;padding:2px 2px;cursor:pointer}
 .lang button[aria-pressed="true"]{color:var(--ink);font-weight:700}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal);margin-left:6px;vertical-align:middle}
@@ -138,7 +137,7 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
   <a href="../ko/articles/index.html">아티클</a>
   <a href="../ko/artist/index.html">레네</a>
  </nav>
- <div class="utils"><a data-lang href="../en/index.html" lang="en">EN</a><button type="button" data-look aria-label="어두운 화면" aria-pressed="false">◐</button><button type="button" data-pause aria-label="모션" aria-pressed="true">모션</button></div></div><i id="readline"></i></header>
+ <div class="utils"><a data-lang href="../en/index.html" lang="en">EN</a><button type="button" data-look aria-label="어두운 화면" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M9 1.5a7.5 7.5 0 0 0 0 15Z"/></svg></button><button type="button" data-pause aria-label="모션" aria-pressed="true">모션</button></div></div><i id="readline"></i></header>
 
 <div class="stage" id="stage">
   <div class="sticky">
@@ -182,9 +181,9 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
 <footer class="rFoot"><div><div class="signature"><a aria-label="tripper" href="../ko/index.html"><span class="brandPair tripperMark" role="img" aria-label="tripper"></span></a><small>© tripper / @arcadiatripper</small></div><span class="makerLinks"><a class="youtube" href="https://www.youtube.com/@arcadiatripper" target="_blank" rel="noopener noreferrer">YouTube</a><a class="instagram" href="https://www.instagram.com/arcadiatripper" target="_blank" rel="noopener noreferrer">Instagram</a></span><a href="mailto:contact@arcadiatripper.com">contact@arcadiatripper.com</a><a href="#content">맨 위로 ↑</a></div></footer>
 
 <script defer src="../assets/js/three-local.min.js?v=20261218c"></script>
-<script defer src="../assets/js/stage-art.js"></script>
+<script defer src="../assets/js/stage-art.js?v=20261219e"></script>
 <script defer src="../assets/js/instrument.js"></script>
 <script defer src="../assets/js/cosmic.js"></script>
 <script defer src="../assets/js/stage.js?v=20261219c" data-cat="../assets/js/tripper-voxels.js"></script>
-<script defer src="../assets/js/edition.js"></script>
+<script defer src="../assets/js/edition.js?v=20261219e"></script>
 </body></html>

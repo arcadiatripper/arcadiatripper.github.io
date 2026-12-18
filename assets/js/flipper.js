@@ -57,18 +57,67 @@
     });
   });
 
-  // Screens: plain tabs (sampler, drum, fx) that pick a panel.
+  // Start hidden images only when needed. On failure the page still has
+  // the original alt text, captions and links.
+  async function prepareShot(img) {
+    img.loading = 'eager';
+    try { await img.decode(); } catch {}
+  }
+
+  // Prepare only this theme's three screenshots. Keep the current panel on
+  // screen until the last requested image can actually be painted.
   document.querySelectorAll('[data-tabs]').forEach((box) => {
     const tabs = [...box.querySelectorAll('[role="tab"]')];
-    const pick = (tab, focus) => {
+    const root = document.documentElement;
+    const panel = tab => document.getElementById(tab.getAttribute('aria-controls'));
+    const shot = tab => panel(tab).querySelector(root.dataset.theme === 'night' ? '.shot--night' : '.shot--day');
+    let wanted = tabs.find(tab => !panel(tab).hidden);
+    let preparedTheme;
+    let request = 0;
+    const pick = async (tab, focus) => {
+      wanted = tab;
+      const id = ++request;
+      if (focus) tab.focus({ preventScroll: true });
+      const img = shot(tab);
+      if (panel(tab).hidden || img.hasAttribute('data-image-error')) {
+        box.setAttribute('aria-busy', 'true');
+        if (img.hasAttribute('data-image-error')) img.src = img.src;
+        // A failed request still leaves the description and native alt text
+        // accessible. Selecting the tab again retries the image.
+        await prepareShot(img);
+        if (id !== request) return;
+      }
+      box.removeAttribute('aria-busy');
       tabs.forEach((other) => {
         const on = other === tab;
         other.setAttribute('aria-selected', String(on));
         other.tabIndex = on ? 0 : -1;
-        document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
+        panel(other).hidden = !on;
       });
-      if (focus) tab.focus();
     };
+    const prepare = () => {
+      const theme = root.dataset.theme === 'night' ? 'night' : 'day';
+      if (theme === preparedTheme) return;
+      preparedTheme = theme;
+      const images = tabs.map(shot);
+      const poster = document.querySelector('.heroShot .shot--' + theme);
+      if (poster) images.unshift(poster);
+      images.forEach(async img => {
+        const frame = img.parentElement;
+        if (img.closest('.screen[hidden]')) img.fetchPriority = 'low';
+        // The previous theme stays visible during a slow day/night switch.
+        const show = () => {
+          frame.dataset.shown = theme;
+          if (img === poster) frame.href = img.src;
+        };
+        if (!frame.dataset.shown) show();
+        await prepareShot(img);
+        if (preparedTheme === theme) show();
+      });
+      if (panel(wanted).hidden) pick(wanted, false);
+    };
+    prepare();
+    new MutationObserver(prepare).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     tabs.forEach((tab, i) => {
       tab.tabIndex = i === 0 ? 0 : -1;
       tab.addEventListener('click', () => pick(tab, false));
@@ -116,21 +165,38 @@
       const nearest = slides.reduce((a, b) => distance(a) <= distance(b) ? a : b);
       mark(slides.indexOf(nearest));
     };
-    const go = (index, jump = false) => {
+    // Fast jumps can reach pictures beyond the browser's lazy-load range.
+    // Let swipes and a later button press supersede an unfinished jump.
+    let pending = null;
+    function cancelJump() {
+      pending = null;
+      box.removeAttribute('aria-busy');
+    }
+    track.addEventListener('pointerdown', cancelJump, { passive: true });
+    track.addEventListener('wheel', cancelJump, { passive: true });
+    const go = async (index, jump = false) => {
       const target = Math.max(0, Math.min(slides.length - 1, index));
+      pending = target;
+      const images = [...slides[target].querySelectorAll('img')];
+      if (images.length) {
+        box.setAttribute('aria-busy', 'true');
+        await Promise.all(images.map(prepareShot));
+        if (pending !== target) return;
+      }
+      cancelJump();
       const instant = jump || reducedMotion || document.documentElement.classList.contains('still');
       track.scrollTo({ left: left(slides[target]), behavior: instant ? 'instant' : 'smooth' });
       mark(target);
     };
-    prev.addEventListener('click', () => go(current - 1));
-    next.addEventListener('click', () => go(current + 1));
+    prev.addEventListener('click', () => go((pending ?? current) - 1));
+    next.addEventListener('click', () => go((pending ?? current) + 1));
     groups.forEach((button) => button.addEventListener('click', () => {
       go(slides.findIndex((s) => s.dataset.group === button.dataset.jump), true);
     }));
     dots.forEach((button, i) => button.addEventListener('click', () => go(i, true)));
     track.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight') go(current + 1);
-      else if (event.key === 'ArrowLeft') go(current - 1);
+      if (event.key === 'ArrowRight') go((pending ?? current) + 1);
+      else if (event.key === 'ArrowLeft') go((pending ?? current) - 1);
       else if (event.key === 'Home') go(0, true);
       else if (event.key === 'End') go(slides.length - 1, true);
       else return;

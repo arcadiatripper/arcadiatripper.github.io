@@ -1,3 +1,30 @@
+// Both product pages have a zoomable preview. Decode a replacement off
+// screen, then commit the visible image, its description and its link together.
+function makeTripperPreview(link) {
+ let request=0;
+ return async (file,alt,shown)=>{
+  const id=++request,src=new URL(file,document.baseURI).href;
+  const current=link.querySelector('img');
+  if(current.src!==src&&current.naturalWidth){
+   link.setAttribute('aria-busy','true');
+   const next=current.cloneNode(false);
+   next.loading='eager';
+   next.alt=alt;
+   next.src=src;
+   try{await next.decode()}catch{next.setAttribute('data-image-error','')}
+   if(id!==request)return;
+   current.replaceWith(next);
+  }else{
+   // Preserve lazy loading for offscreen previews on the first visit.
+   current.alt=alt;
+   if(current.src!==src||current.hasAttribute('data-image-error'))current.src=src;
+  }
+  link.href=src;
+  link.removeAttribute('aria-busy');
+  shown?.();
+ };
+}
+
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
@@ -42,11 +69,11 @@ function route(){
  if(scrollY>120){
   const sections=all('main section[id],main .ch[id],main h3[id]:not([id^=entry-]),main p#lazy,main #manager,main #root-key,main .rFirst[id],main .rIndex[id]');
   const target=sections.filter(s=>s.offsetHeight&&s.getBoundingClientRect().top<innerHeight*.36).pop();
-  const downloadPanel=body.matches('.product')&&['updater','download'].find(id=>{
+  const downloadPanel=body.matches('.product')&&['updater','direct','download'].find(id=>{
     const section=document.getElementById(id==='download'?'install':id);
     if(!section)return false;
     const r=section.getBoundingClientRect();
-    if(id==='updater'&&innerWidth>820&&location.hash!=='#updater')return false;
+    if(id!=='download'&&innerWidth>820&&location.hash!=='#'+id)return false;
     return r.top<innerHeight*.43&&r.bottom>innerHeight*.30;
   });
   if(downloadPanel)url.hash=downloadPanel;
@@ -61,18 +88,21 @@ if(body.matches('.homeStage')&&scene>0&&!location.hash)window.addEventListener('
  const stage=$('#stage');
  if(!stage.classList.contains('static-stage'))scrollTo({top:Math.min(3,scene)*$('.sticky').offsetHeight,behavior:'instant'});
 },{once:true});
+const skinLink=$('.openShot'),showSkin=skinLink&&makeTripperPreview(skinLink);
 function update(){
- root.dataset.theme=night?(body.matches('.guide,.manual')?'dark':'night'):'light';
+ const theme=night?(body.matches('.guide,.manual')?'dark':'night'):'light';
+ if(root.dataset.theme!==theme)root.dataset.theme=theme;
  look.setAttribute('aria-pressed',String(night));
  look.title=ko?(night?'밝은 화면으로':'어두운 화면으로'):(night?'Switch to light theme':'Switch to dark theme');
  syncLinks();
  if(body.matches('.homeStage'))window.applyTheme(night);
- const poster=$('.heroShot');
- if(poster)poster.href=poster.children[Number(night)].src;
- const a=$('.openShot');if(!a)return;
- const path=a.href.slice(0,a.href.lastIndexOf('/')+1)+'skin'+skin+'-'+(night?'night':'day')+'_'+root.lang+'.webp';
- a.href=path;a.firstElementChild.src=path;
- all('[data-skin-id]').forEach(b=>{const i=Number(b.dataset.skinId);b.setAttribute('aria-pressed',String(i===skin));if(i===skin)a.firstElementChild.alt='flipper · '+b.textContent.trim()});
+ if(!skinLink)return;
+ const path=new URL('skin'+skin+'-'+(night?'night':'day')+'_'+root.lang+'.webp',skinLink.href);
+ all('[data-skin-id]').forEach(b=>{
+  const selected=Number(b.dataset.skinId)===skin;
+  b.setAttribute('aria-pressed',String(selected));
+  if(selected)showSkin(path,'flipper · '+b.textContent.trim());
+ });
 }
 function persist(){
  save('theme',night?'night':'day');save('tripper-look',night?'dark':'light');

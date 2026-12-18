@@ -3,7 +3,7 @@
 
 @font-face {
   font-family: "LINE Seed Sans KR";
-  src: url("../fonts/site-regular.woff2") format("woff2");
+  src: url("../fonts/site-regular.woff2?v=20261219e") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -11,7 +11,7 @@
 
 @font-face {
   font-family: "LINE Seed Sans KR";
-  src: url("../fonts/site-bold.woff2") format("woff2");
+  src: url("../fonts/site-bold.woff2?v=20261219e") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -19,7 +19,7 @@
 
 @font-face {
   font-family: "flipper ui";
-  src: url("../fonts/flipper-ui/site-round.woff2") format("woff2");
+  src: url("../fonts/flipper-ui/site-round.woff2?v=20261219e") format("woff2");
   font-weight: 700 800;
   font-style: normal;
   font-display: swap;
@@ -558,7 +558,7 @@ h2.heading,
 .slides__track .slide {
   min-width: 0;
   text-wrap: pretty;
-  scroll-margin-top: 90px;
+  scroll-margin-top: var(--reading-offset, 90px);
 }
 
 .slide__body h3 { text-wrap: balance; }
@@ -635,6 +635,11 @@ h2.heading,
   scroll-snap-align: center;
 }
 
+.slide__shot.card,
+.slide__panels.card {
+  border-radius: clamp(4px, .6vw, 8px);
+}
+
 .slide__shot {
   overflow: hidden;
   background: var(--well);
@@ -642,10 +647,10 @@ h2.heading,
 
 .slide__n {
   color: var(--pick);
-  font-family: var(--mono);
+  font-family: var(--label-font, var(--font));
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: .025em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -762,26 +767,52 @@ h2.heading,
   --e-line: var(--line);
 }
 
+/* Share a row sized by the longest caption, even at narrow widths and zoom. */
+.band--screens .shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .screen {
+  grid-area: 3 / 1;
+  align-self: start;
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
   gap: 36px;
   align-items: center;
 }
 
-.screen[hidden] {
-  display: none;
+.band--screens .screen[hidden] {
+  display: grid !important;
+  visibility: hidden;
 }
 
 .screen__shot {
   overflow: hidden;
+  aspect-ratio: 1440 / 958;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: clamp(4px, .6vw, 8px);
   box-shadow: var(--shadow);
 }
 
 .screen__shot img {
-  animation: land 380ms ease both;
+  width: 100%;
+  height: 100%;
+}
+
+.product [data-shown="day"] .shot--night,
+.product [data-shown="night"] .shot--day {
+  display: none !important;
+}
+
+.product [data-shown="day"] .shot--day,
+.product [data-shown="night"] .shot--night {
+  display: block !important;
+}
+
+.band--screens[aria-busy] .seg__item,
+.slides[aria-busy] button {
+  cursor: progress;
 }
 
 .screen__text {
@@ -1914,8 +1945,7 @@ h2.heading,
     transition: none;
   }
 
-  .engine__shot img,
-  .screen__shot img {
+  .engine__shot img {
     animation: none;
   }
 
