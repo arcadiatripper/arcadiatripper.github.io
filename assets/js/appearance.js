@@ -6,6 +6,9 @@
  root.classList.add('waitImages');
  document.addEventListener('error',event=>{
   if(event.target instanceof HTMLImageElement)event.target.setAttribute('data-image-error','');
+  if(event.target instanceof HTMLScriptElement&&event.target.hasAttribute('data-cat')){
+   document.getElementById('stage')?.classList.add('static-stage');
+  }
  },true);
  document.addEventListener('load',event=>{
   if(event.target instanceof HTMLImageElement)event.target.removeAttribute('data-image-error');

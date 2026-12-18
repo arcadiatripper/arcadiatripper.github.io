@@ -137,11 +137,39 @@ all('.loadMusic').forEach(b=>{
   }else close();
  };
 });
+// Preserve word boundaries in the widest reference tables and make panning discoverable.
+if(body.matches('.guide,.manual')&&window.ResizeObserver){
+ const measure=entries=>entries.forEach(({target})=>{
+  const wrap=target.closest('.tbl');
+  if(!wrap)return;
+  const wide=wrap.scrollWidth>wrap.clientWidth+1;
+  if(wide===wrap.hasAttribute('data-pan'))return;
+  if(wide){
+   wrap.setAttribute('data-pan','');
+   wrap.setAttribute('role','region');
+   wrap.setAttribute('aria-label',ko?'표를 좌우로 스크롤하세요 ↔':'Scroll sideways to see the full table ↔');
+   wrap.tabIndex=0;
+  }else for(const key of ['data-pan','role','aria-label','tabindex'])wrap.removeAttribute(key);
+ });
+ const bounds=new ResizeObserver(measure);
+ all('.reader .tbl,.reader .tbl table').forEach(el=>bounds.observe(el));
+}
+if(window.HTMLDialogElement)all('.manual .rPhoto img,.manual .fig.shot img').forEach(photo=>{
+ if(photo.closest('a,button'))return;
+ photo.tabIndex=0;
+ photo.setAttribute('role','button');
+ photo.setAttribute('aria-label',photo.alt+(ko?' 크게 보기':' · Enlarge image'));
+ photo.setAttribute('aria-haspopup','dialog');
+ photo.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();if(!event.repeat)photo.click()}
+ });
+});
 document.addEventListener('click',ev=>{
  const a=ev.target.closest('.heroShot,.openShot,.manual .fig.shot img,.manual .rPhoto img');
  if(!a||!window.HTMLDialogElement||ev.metaKey||ev.ctrlKey)return;
  ev.preventDefault();const d=document.createElement('dialog');d.className='zoomer';d.innerHTML='<button>×</button><img>';
  const img=d.lastElementChild;img.src=a.href||a.src;img.alt=a.alt||a.firstElementChild?.alt||'';
+ d.setAttribute('aria-label',img.alt||(ko?'확대 이미지':'Enlarged image'));
  d.firstElementChild.setAttribute('aria-label',ko?'닫기':'Close');
  d.onclick=()=>d.close();d.onclose=()=>d.remove();body.append(d);d.showModal();});
 })();

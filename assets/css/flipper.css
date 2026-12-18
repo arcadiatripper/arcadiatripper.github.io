@@ -3,7 +3,7 @@
 
 @font-face {
   font-family: "LINE Seed Sans KR";
-  src: url("../fonts/site-regular.woff2?v=20261219e") format("woff2");
+  src: url("../fonts/site-regular.woff2?v=20261219f") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -11,7 +11,7 @@
 
 @font-face {
   font-family: "LINE Seed Sans KR";
-  src: url("../fonts/site-bold.woff2?v=20261219e") format("woff2");
+  src: url("../fonts/site-bold.woff2?v=20261219f") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -19,7 +19,7 @@
 
 @font-face {
   font-family: "flipper ui";
-  src: url("../fonts/flipper-ui/site-round.woff2?v=20261219e") format("woff2");
+  src: url("../fonts/flipper-ui/site-round.woff2?v=20261219f") format("woff2");
   font-weight: 700 800;
   font-style: normal;
   font-display: swap;

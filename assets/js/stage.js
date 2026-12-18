@@ -95,7 +95,13 @@ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribu
 geo.setAttribute('aLit',new T.BufferAttribute(lit,1));geo.setAttribute('aWav',new T.BufferAttribute(wav,1));geo.setAttribute('aCell',new T.BufferAttribute(cel,1));
 const U={uT:{value:0},uS:{value:0},uC:{value:0},uLz:{value:lz0},uIn:{value:0},uPR:{value:PR},uF:{value:1},uBL:{value:0},uOn:{value:0},uM:{value:new T.Vector2(999,999)},
   cDot:{value:new T.Color()},cInk:{value:new T.Color()},cAcc:{value:new T.Color()},cBg:{value:new T.Color()}};
-function colours(){U.cDot.value.set(css('--dot'));U.cInk.value.set(css('--ink'));U.cAcc.value.set(css('--accent'));U.cBg.value.set(css('--paper'));}
+function colours(){
+  const night=document.documentElement.dataset.theme==='night';
+  U.cDot.value.set(night?'#eff7ff':css('--dot'));
+  U.uFloor.value=night ? .38 : .85;
+  U.cInk.value.set(css('--ink'));U.cAcc.value.set(css('--accent'));U.cBg.value.set(css('--paper'));
+}
+U.uFloor={value:.85};
 colours();window.__tint.push(colours);window.__tint.push(()=>{U.uBL.value=window.__glow||0;lightAt=-1;});U.uBL.value=window.__glow||0;let lightAt=-1;
 const mat=new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
 vertexShader:`
@@ -123,23 +129,23 @@ void main(){
   gl_Position=projectionMatrix*mv;
   float sz=mix(.42,.82,l)+.06*h;sz=mix(sz,2.5,up);sz*=1.+up*lw*uBL*uOn*.9;   // a lit LCD dot gets a soft halo
   gl_PointSize=sz*uPR*(320./-mv.z);
-  vX=p.x;vLit=up*lw;vGhost=up*(1.-lw);vHi=clamp(h*.35,0.,1.);vFog=smoothstep(150.*uF,40.*uF,-mv.z);
+  vX=p.x;vLit=up*lw;vGhost=up*(1.-lw);vHi=clamp(h*.35,0.,1.);vFog=1.-smoothstep(40.*uF,150.*uF,-mv.z);
 }`,
 fragmentShader:`
-uniform vec3 cDot,cInk,cAcc,cBg;uniform float uBL,uOn,uT;varying float vLit,vFog,vHi,vMark,vGhost,vX;
+uniform vec3 cDot,cInk,cAcc,cBg;uniform float uBL,uOn,uT,uFloor;varying float vLit,vFog,vHi,vMark,vGhost,vX;
 // backlight hue drifts slowly within the blues (cyan to deep blue), spread across the logo
 vec3 glowCol(float x,float t){float h=mix(.66,.52,.5+.5*sin(t*.16-x*.035));
   vec3 c=clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);return mix(vec3(1.),c,.72);}
 void main(){
   vec2 q=gl_PointCoord-.5;float r=length(q);if(r>.5)discard;
-  float a=smoothstep(.5,.38,r);
+  float a=1.-smoothstep(.38,.5,r);
   float g=vLit*uBL*uOn;
-  if(g>0.){float core=smoothstep(.36,.29,r),halo=pow(1.-r*2.,1.6)*.6;
-    vec3 lc=mix(glowCol(vX,uT),vec3(1.),.45*smoothstep(.26,0.,r));
+  if(g>0.){float core=1.-smoothstep(.29,.36,r),halo=pow(1.-r*2.,1.6)*.6;
+    vec3 lc=mix(glowCol(vX,uT),vec3(1.),.45*(1.-smoothstep(0.,.26,r)));
     gl_FragColor=vec4(mix(cInk,lc,g),max(core,halo*g)*max(vFog,1.));return;}
   vec3 c=mix(mix(cDot*(1.-vHi*.12),cInk,vLit),cAcc,vMark);
   c=mix(c,mix(cBg,cInk,.13),vGhost);
-  gl_FragColor=vec4(c,a*max(vFog,max(vLit,vGhost))*mix(.85,1.,vLit));
+  gl_FragColor=vec4(c,a*max(vFog,max(vLit,vGhost))*mix(mix(uFloor,.85,vGhost),1.,vLit));
 }`});
 const field=new T.Points(geo,mat);scene.add(field);
 

@@ -116,3 +116,58 @@
   tick();
  };
 })();
+
+// Shared glossary terms in both the guide and the manual.
+(() => {
+  const pop = document.getElementById('kwpop');
+  if (!pop) return;
+  const rail = document.querySelector('.rail');
+  let cur = null, openedAt = 0;
+  const place = (el) => {
+    const t = pop.querySelector('b');
+    t.textContent = el.textContent;
+    if (el.dataset.en && el.dataset.en.toLowerCase() !== el.textContent.toLowerCase()) {
+      const english = document.createElement('small');
+      english.lang = 'en';
+      english.textContent = el.dataset.en;
+      t.append(' ', english);
+    }
+    pop.querySelector('span').textContent = el.dataset.def;
+    pop.hidden = false;
+    const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    const x = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 12));
+    // Allow space for the raised term label and for either height of the sticky header.
+    const top = (rail?.getBoundingClientRect().bottom || 0) + 20;
+    const above = r.top - h - 12, below = r.bottom + 22;
+    const useBelow = above < top && (below + h + 8 <= innerHeight || innerHeight - below > r.top - top);
+    const y = Math.max(top, Math.min(useBelow ? below : above, innerHeight - h - 8));
+    pop.classList.toggle('is-below', useBelow);
+    pop.style.left = x + scrollX + 'px';
+    pop.style.top = y + scrollY + 'px';
+    pop.style.setProperty('--tip', Math.max(14, Math.min(w - 14, r.left + r.width / 2 - x)) + 'px');
+    openedAt = scrollY;
+    if (cur && cur !== el) cur.setAttribute('aria-expanded', 'false');
+    cur = el; el.setAttribute('aria-expanded', 'true');
+    pop.classList.remove('is-in'); void pop.offsetWidth; pop.classList.add('is-in');
+  };
+  const hide = () => { pop.hidden = true; if (cur) cur.setAttribute('aria-expanded', 'false'); cur = null; };
+  const hover = matchMedia('(hover: hover)').matches;
+  document.querySelectorAll('.kw').forEach((el) => {
+    el.setAttribute('aria-describedby', 'kwpop');
+    el.setAttribute('aria-expanded', 'false');
+    if (hover) {
+      el.addEventListener('mouseenter', () => place(el));
+      el.addEventListener('mouseleave', hide);
+    }
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) place(el); });
+    el.addEventListener('blur', () => { if (cur === el) hide(); });
+    el.addEventListener('click', (e) => { e.stopPropagation(); cur === el && !hover ? hide() : place(el); });
+  });
+  document.addEventListener('click', hide);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  // Focusing a term can queue a scroll event that arrives after the popup opens.
+  addEventListener('scroll', () => {
+    if (cur && !hover && Math.abs(scrollY - openedAt) > 2) hide();
+  }, { passive: true });
+  addEventListener('resize', () => { if (cur) place(cur); });
+})();

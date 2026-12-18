@@ -35,6 +35,8 @@ body.homeStage {
   opacity:0; transition:opacity .28s ease
 }
 .homeStage #gl.on { opacity:1 }
+/* Only the actual fallback needs the static wordmark. Do not flash it over the first WebGL frame. */
+.waitImages .homeStage .stage:not(.static-stage) .hint { display:none }
 .homeStage .stage.static-stage { height:clamp(320px,calc(.7 * var(--short-screen)),620px) }
 .homeStage .static-stage .steps { display:none }
 .homeStage .stage.static-stage .sticky { position:relative; height:100% }
@@ -104,10 +106,9 @@ body.homeStage {
 /* Two products. The manual belongs to the sampler and remains a separate link. */
 .homeStage .appRow,.homeStage .manualRow { align-items:center }
 .homeStage .appRow { padding-block:16px }
-.homeStage .appGroup .appRow { border-bottom:0; padding-bottom:7px }
 .homeStage .appRow .productCell { display:flex; align-items:center; text-decoration:none; overflow:visible }
 .homeStage .appRow .flipperMark { width:min(108px,100%); margin-left:-4px }
-.homeStage .manualRow { padding-top:7px; padding-bottom:14px }
+.homeStage .manualRow { padding-block:12px; min-height:44px }
 .homeStage .manualRow .k:first-child { display:flex; align-items:center; gap:8px }
 .homeStage .manualRow .k:first-child::before {
   content:""; width:9px; height:9px; flex:none; align-self:flex-start; margin:3px 0 0 3px;
@@ -118,9 +119,24 @@ body.homeStage {
 @media(max-width:760px) {
   .homeStage .appRow .flipperMark { width:91px }
   .homeStage .appRow { row-gap:5px }
-  .homeStage .appGroup .appRow { padding-bottom:4px }
-  .homeStage .manualRow { padding-block:8px 15px; min-height:44px }
+  .homeStage .manualRow { padding-block:11px }
   .homeStage .manualRow .k:first-child { gap:5px }
   .homeStage .manualRow .k:first-child::before { margin-left:0; width:8px }
   .homeStage #contact a[href^="mailto:"] .d { display:none }
+}
+.homeStage .row.support .dn { grid-column:2 / -2; flex-wrap:nowrap; align-items:center }
+.homeStage .row.support .donate { min-height:38px; justify-content:center; white-space:nowrap; color:#071f47 }
+@media(max-width:760px) {
+  .homeStage .row.support .donate { min-height:44px }
+}
+@media(max-width:560px) {
+  :root[lang=ko] .homeStage .row.support .d { grid-column:-2; grid-row:1 }
+  :root[lang=ko] .homeStage .row.support .dn { grid-column:1/-1; grid-row:2; margin-top:6px }
+  :root[lang=ko] .homeStage .row.support .donate { flex:1 1 0; padding-inline:8px; gap:6px }
+  :root[lang=ko] .homeStage .row.support .long { display:none }
+}
+@media(max-width:375px) {
+  :root[lang=en] .homeStage .row.support .donate { padding-inline:9px; font-size:12px }
+  :root[lang=en] .homeStage .row.support .d { display:none }
+  :root[lang=en] .homeStage .row.support .dn { grid-column:2/-1 }
 }
