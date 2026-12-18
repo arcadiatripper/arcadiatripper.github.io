@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- tripper · renewal -->
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        var lang = null;
+        try { lang = localStorage.getItem('lang'); } catch (error) {}
+        if (lang !== 'ko' && lang !== 'en') {
+          var list = navigator.languages || [navigator.language || ''];
+          lang = /^ko\b/i.test(list[0] || '') || list.some(function (l) { return /^ko\b/i.test(l); }) ? 'ko' : 'en';
+        }
+        location.replace('../' + lang + '/articles/index.html' + location.search + location.hash);
+      })();
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Articles — tripper</title>
+    <meta name="description" content="Essays and guides by 레네 RENÉ.">
+    <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/articles/">
+    <link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/articles/">
+    <link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/articles/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arcadiatripper.com/articles/">
+    <meta property="og:title" content="Articles — tripper">
+    <meta property="og:description" content="Essays and guides by 레네 RENÉ.">
+    <meta property="og:site_name" content="arcadiatripper">
+    <meta property="og:image" content="https://arcadiatripper.com/assets/images/og-tripper.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../assets/images/favicon.ico" sizes="any">
+  </head>
+  <body>
+    <p><a href="../ko/articles/index.html" lang="ko" hreflang="ko">한국어</a> · <a href="../en/articles/index.html" lang="en" hreflang="en">English</a></p>
+  </body>
+</html>

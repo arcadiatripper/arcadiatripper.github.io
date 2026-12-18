@@ -1,0 +1,54 @@
+/* The section menu is identical on the sampler stage and reading pages. */
+.edition .rail nav{display:flex;align-items:center;gap:clamp(22px,2.8vw,50px);font:700 15px/1.35 Seed,sans-serif;letter-spacing:-.015em}
+.edition .rail a,.edition .rail summary{white-space:nowrap}
+.edition .rail .pluginMenu{position:relative;margin:0;background:none;border:none;box-shadow:none;padding:0;overflow:visible}
+.edition .rail .pluginMenu summary{list-style:none;display:flex;align-items:center;gap:9px;cursor:pointer;padding:9px 0;font:inherit;color:inherit}
+.rail summary::-webkit-details-marker{display:none}
+.edition .rail .pluginMenu summary:after{content:"";display:block;width:6px;height:6px;border-right:1.6px solid;border-bottom:1.6px solid;transform:translateY(-2px) rotate(45deg)}
+.edition .rail .pluginMenu[open] summary:after{transform:translateY(1px) rotate(225deg)}
+.rail .pluginList{position:absolute;top:calc(100% + 8px);left:-16px;padding:7px;min-width:195px;z-index:4;border:1px solid var(--glint);border-radius:17px;background:var(--glass),color-mix(in srgb,var(--sheet) 94%,var(--ice));box-shadow:0 0 0 1px var(--edge),0 14px 30px -12px #10265560}
+.rail .pluginList>div+div{border-top:1px solid var(--edge)}
+.edition .rail .pluginList a{display:block;padding:10px 14px;line-height:1.4;border-radius:10px;text-decoration:none!important}
+.edition .rail .pluginList a:first-child{font:700 20px/1.1 Round,Seed,sans-serif}
+.edition .rail .pluginList a+a{padding-left:29px;position:relative;font:700 14px/1.35 Seed,sans-serif}
+.rail .pluginList a+a:before{content:"";position:absolute;left:15px;top:13px;width:6px;height:7px;border-left:1px solid var(--soft);border-bottom:1px solid var(--soft)}
+.edition .rail .pluginList a:is(:hover,:focus-visible,[aria-current]){background:var(--ice);color:var(--pen)}
+.edition .rail[data-section=plugins] summary,.edition .rail[data-section=articles] nav>a:first-of-type,.edition .rail[data-section=about] nav>a:last-of-type,.edition .rail summary:hover{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.rail .utils a{min-width:2em;text-align:center}
+.edition.guide .articleTools{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
+.edition.guide .rHero .articleTools a{margin:0;white-space:nowrap}
+.edition.guide .rHero .articleTools a:not(:first-child){font:700 15px/1.5 Seed,sans-serif;border:0;text-shadow:none;box-shadow:none;background:none;padding:8px 0;color:var(--blue)}
+.edition.guide .articleTools a:not(:first-child):hover{text-decoration:underline}
+@media(max-width:760px){
+ .edition .rail nav{gap:8px;font-size:14px;height:44px}
+ .edition .rail .pluginList{left:-9px;top:100%}
+ .edition.guide .articleTools{gap:8px 15px}
+ .edition.guide .rHero .articleTools a:first-child{padding:12px 16px;font-size:14px}
+}
+@media(max-width:370px){.edition .rail .utils{gap:6px;padding-left:0}.edition.guide .articleTools{gap:6px 12px}}
+.edition .rail .pluginList .flipperMark{width:74px}
+.edition .rail .utils [data-pause]{
+ width:auto;min-width:72px;border-radius:30px;padding:0 11px;letter-spacing:0;
+ font:700 12px/1 Seed,sans-serif;color:var(--soft);white-space:nowrap
+}
+.edition .rail .utils [data-pause][aria-pressed=true]{color:var(--blue)}
+.edition.product .actions a:first-child,
+.edition.guide .rHero .articleTools a:first-child{
+ color:#183680;text-shadow:none;font-size:15px;
+ background:linear-gradient(165deg,#ffffffed,#dfeefeaa 58%,#d3e5ffa8);
+ border:1px solid #89a9d988;
+ box-shadow:inset 0 1px 1px #fff,0 3px 9px -5px #26519950;
+ transition:background-color .2s,border-color .2s
+}
+:root[data-theme=night] .edition.product .actions a:first-child,
+:root[data-theme=dark] .edition.guide .rHero .articleTools a:first-child{
+ color:#eaf3ff;background:linear-gradient(155deg,#588dce52,#385ea725);
+ box-shadow:inset 0 1px 1px #c8eaff40,0 3px 9px -5px #0006
+}
+.edition.product .actions a:first-child:hover,
+.edition.guide .rHero .articleTools a:first-child:hover{filter:none;border-color:var(--blue)}
+@media(max-width:410px){
+ .edition .rail .utils{gap:7px;padding:0}
+ .edition .rail .utils [data-pause]{min-width:60px;padding:0 6px;font-size:11px}
+ .edition .rail .tripperMark{height:21px}
+}

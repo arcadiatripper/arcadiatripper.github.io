@@ -1,0 +1,303 @@
+/* flipper 2.0 (v0.8.0-beta) documentation theme for Official Manual & "What is a sampler?" E-Book Guide.
+ * Unified to tripper main page "백라이트" palette & LCD micro-dot / backlight depth (Day & Night). */
+
+:root {
+  color-scheme: light;
+  --paper: #eef3f7;
+  --dot: #bccad8;
+  --card: #f8fbfd;
+  --ink: #0b2a6f;
+  --soft: #566785;
+  --well: #dfe8f2;
+  --pick: #1f5fd6;
+  --pick-text: #ffffff;
+  --led: #ff4757;
+  --line: #d6e0ea;
+  --shadow: rgb(11 42 111 / 12%);
+  --wave: #758fb3;
+  --accent: #1f5fd6;
+  --kw: #2f6bff;
+  --hue-yellow: #36b4ff;
+  --hue-mint: #18b8d8;
+  --hue-lilac: #2f6bff;
+  --doc-aurora-a: rgb(120 170 255 / 28%);
+  --doc-aurora-b: rgb(54 180 255 / 16%);
+  --doc-paper-grad: linear-gradient(180deg, #e9f2fa 0%, #f3f7fb 38%, #eaf1f8 76%, #e3edf7 100%);
+  --doc-shadow: 0 12px 30px rgb(11 42 111 / 8%), 0 2px 6px rgb(11 42 111 / 4%);
+  --doc-shadow-sm: 0 4px 12px rgb(11 42 111 / 6%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #071226;
+  --dot: #162b52;
+  --card: #0e1e3d;
+  --ink: #eef5fc;
+  --soft: #8aa2c8;
+  --well: #050d1d;
+  --pick: #36b4ff;
+  --pick-text: #06142a;
+  --led: #ff4757;
+  --line: rgb(138 162 200 / 22%);
+  --shadow: rgb(3 8 20 / 48%);
+  --wave: #486496;
+  --accent: #36b4ff;
+  --kw: #5ac3ff;
+  --hue-yellow: #36b4ff;
+  --hue-mint: #2eeaff;
+  --hue-lilac: #6495ff;
+  --doc-aurora-a: rgb(54 180 255 / 16%);
+  --doc-aurora-b: rgb(47 107 255 / 13%);
+  --doc-paper-grad: linear-gradient(180deg, #061022 0%, #091834 42%, #071226 100%);
+  --doc-shadow: 0 16px 38px rgb(3 8 20 / 54%), 0 2px 8px rgb(3 8 20 / 34%);
+  --doc-shadow-sm: 0 6px 16px rgb(3 8 20 / 38%);
+}
+
+/* Tripper 백라이트 LCD micro-dot & radial backlight page background */
+body {
+  background-color: var(--paper) !important;
+  background-image:
+    radial-gradient(48% 34% at 50% 4%, var(--doc-aurora-a), transparent 70%),
+    radial-gradient(60% 38% at 86% 22%, var(--doc-aurora-b), transparent 68%),
+    radial-gradient(circle, color-mix(in srgb, var(--ink) 7%, transparent) 0.8px, transparent 1.2px),
+    var(--doc-paper-grad) !important;
+  background-size: 100% 100%, 100% 100%, 5px 5px, 100% 100% !important;
+  background-attachment: fixed, fixed, scroll, fixed !important;
+  color: var(--ink) !important;
+}
+
+/* Day-mode bold highlighter: light sky-cyan tint for crisp contrast under dark navy text (night mode untouched) */
+:root:not([data-theme="dark"]) .ch p b,
+:root:not([data-theme="dark"]) .ch li b,
+:root:not([data-theme="dark"]) .deep__body b,
+:root:not([data-theme="dark"]) .ch p > b.ph {
+  background: linear-gradient(transparent 56%, rgb(112 210 255 / 42%) 56%, rgb(112 210 255 / 42%) 92%, transparent 92%);
+}
+
+/* "flipper에서 해 보기" (.try) box: crisp high-contrast glossary keywords & links in both day and night */
+:root:not([data-theme="dark"]) .try .kw,
+:root:not([data-theme="dark"]) .try a {
+  color: #dff6ff !important;
+  font-weight: 800;
+  text-decoration-color: rgb(223 246 255 / 78%) !important;
+}
+
+:root:not([data-theme="dark"]) .try .kw:hover,
+:root:not([data-theme="dark"]) .try .kw[aria-expanded="true"],
+:root:not([data-theme="dark"]) .try a:hover {
+  color: #ffffff !important;
+  background: rgb(255 255 255 / 14%);
+  text-decoration-color: #ffffff !important;
+}
+
+:root:not([data-theme="dark"]) .try__dot {
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 65%) !important;
+}
+
+:root[data-theme="dark"] .try .kw,
+:root[data-theme="dark"] .try a {
+  color: #041024 !important;
+  font-weight: 800;
+  text-decoration-color: rgb(4 16 36 / 70%) !important;
+}
+
+:root[data-theme="dark"] .try .kw:hover,
+:root[data-theme="dark"] .try .kw[aria-expanded="true"],
+:root[data-theme="dark"] .try a:hover {
+  color: #020916 !important;
+  background: rgb(6 20 42 / 12%);
+  text-decoration-color: #020916 !important;
+}
+
+:root[data-theme="dark"] .try__dot {
+  box-shadow: 0 0 0 2px rgb(6 20 42 / 65%) !important;
+}
+
+/* Updated Tripper Glass topbar for docs */
+.tb--butter {
+  --tb-ink: #0b2a6f !important;
+  --tb-soft: #566785 !important;
+  --tb-bg1: rgb(248 251 253 / 62%) !important;
+  --tb-bg2: rgb(238 243 247 / 36%) !important;
+  --tb-edge: rgb(255 255 255 / 74%) !important;
+  --tb-drop: rgb(248 251 253 / 92%) !important;
+  --tb-hover: rgb(31 95 214 / 10%) !important;
+}
+
+:root[data-theme="dark"] .tb--butter[data-night="dark"],
+:root[data-theme="night"] .tb--butter[data-night="night"] {
+  --tb-ink: #eef5fc !important;
+  --tb-soft: #8aa2c8 !important;
+  --tb-bg1: rgb(11 24 52 / 82%) !important;
+  --tb-bg2: rgb(7 16 36 / 58%) !important;
+  --tb-edge: rgb(54 180 255 / 20%) !important;
+  --tb-drop: rgb(13 28 60 / 96%) !important;
+  --tb-hover: rgb(54 180 255 / 16%) !important;
+}
+
+/* Hero badges & typography */
+.badges li {
+  border: 1px solid color-mix(in srgb, var(--pick) 32%, transparent) !important;
+  background: color-mix(in srgb, var(--pick) 12%, var(--card)) !important;
+  color: var(--pick) !important;
+  box-shadow: none !important;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root[data-theme="dark"] .badges li {
+  color: #a8bcff !important;
+  background: rgb(77 107 255 / 18%) !important;
+}
+
+.badges li:last-child {
+  border-color: var(--line) !important;
+  background: var(--card) !important;
+  color: var(--soft) !important;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Cards, figures, TOC, callouts, tips: crisp studio elevation instead of thick comic outlines */
+.toc,
+.card,
+.box,
+.note,
+.tip,
+.warn,
+.callout,
+figure.shot,
+figure.pic,
+figure.demo,
+.demo,
+.player,
+.listen,
+.quiz,
+.table-wrap {
+  border-width: 1px !important;
+  border-color: var(--line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--doc-shadow-sm) !important;
+}
+
+figure img {
+  border-radius: 12px;
+}
+
+/* Tables */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--doc-shadow-sm);
+}
+
+th {
+  background: color-mix(in srgb, var(--pick) 10%, var(--well)) !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+td {
+  border-color: var(--line) !important;
+}
+
+tr:hover td {
+  background: color-mix(in srgb, var(--pick) 4%, transparent);
+}
+
+/* Inline code & kbd */
+code, kbd {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--well) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+/* Interactive audio demo buttons (guide) */
+button.play,
+.ab button,
+.listen button,
+.demo button,
+.chip,
+.pill {
+  border-width: 1px !important;
+  border-color: var(--line) !important;
+  box-shadow: var(--doc-shadow-sm) !important;
+  transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+button.play:hover,
+.ab button:hover,
+.listen button:hover,
+.demo button:hover {
+  border-color: var(--pick) !important;
+}
+
+button.play.on,
+button.play[aria-pressed="true"],
+.ab button.on,
+.ab button[aria-pressed="true"] {
+  background: var(--pick) !important;
+  border-color: transparent !important;
+  color: var(--pick-text) !important;
+}
+
+/* v0.8.0 callout highlight box */
+.v080-box {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--pick) 35%, var(--line));
+  border-left: 4px solid var(--pick);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--pick) 6%, var(--card));
+  box-shadow: var(--doc-shadow-sm);
+}
+
+.v080-box h4 {
+  margin: 0 0 8px;
+  color: var(--pick);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+:root[data-theme="dark"] .v080-box h4 {
+  color: #8fa6ff;
+}
+
+.v080-box p {
+  margin: 6px 0 0;
+}
+
+.v080-shot {
+  margin: 22px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--doc-shadow);
+}
+
+.v080-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.v080-shot figcaption {
+  margin-top: 10px;
+  color: var(--soft);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* Links */
+a:not(.tb a):not(.key):not(.btn) {
+  text-underline-offset: 3px;
+}

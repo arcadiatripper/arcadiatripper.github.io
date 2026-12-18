@@ -1,0 +1,9 @@
+.edition :is(#grain,#grain-pad,#grain-fx,#print,#knobs,#fxkeys,#bpm,#lazy,#ch5-s2){scroll-margin-top:100px}
+.edition .ch .gTerms dt{color:var(--blue);font-weight:700;margin:16px 0 3px}
+.edition .ch .gTerms dd{margin:0;line-height:1.75}
+.edition .ch figure.rPhoto{margin-block:24px}
+.edition .ch .rPhoto img{height:auto}
+.edition .rPhoto figcaption{line-height:1.6}
+.edition .gSteps li+li{margin-top:14px}
+.edition .gSteps li::marker{font-weight:700;color:var(--blue)}
+.edition .gSteps{padding-inline-start:1.45em;list-style:decimal;line-height:1.8}

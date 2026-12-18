@@ -1,0 +1,117 @@
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,ko=root.lang==='ko',body=document.body;
+const pref=(key,fallback='')=>{try{return localStorage.getItem(key)||fallback}catch{return fallback}};
+const save=(key,v)=>{try{localStorage.setItem(key,v)}catch{}};
+const menu=$('.pluginMenu');
+function dismiss(){menu.open=false}
+document.addEventListener('click',ev=>{if(!menu.contains(ev.target)||ev.target.closest('a'))dismiss()});
+document.addEventListener('focusin',ev=>{if(!menu.contains(ev.target))dismiss()});
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'&&menu.open){dismiss();menu.querySelector('summary').focus()}
+});
+addEventListener('pageshow',dismiss);
+const pause=$('[data-pause]'),look=$('.utils [data-look]'),lang=$('[data-lang]');
+save('lang',root.lang);
+let stopped=root.classList.contains('still'),night=['night','dark'].includes(root.dataset.theme),skin=0;
+const local=location.protocol==='file:';
+const destinations=all('a[href]').filter(a=>/^(\.\.\/)+.*index\.html/.test(a.getAttribute('href')));
+function syncLinks(){
+ if(!local)return;
+ for(const a of destinations){
+  const url=new URL(a.href);
+  url.searchParams.set('look',night?'night':'day');
+  url.searchParams.set('motion',stopped?'off':'on');
+  a.href=url.href;
+ }
+}
+function motion(){
+ root.classList.toggle('still',stopped);
+ pause.setAttribute('aria-pressed',String(!stopped));
+ pause.title=ko?(stopped?'화면 애니메이션 켜기':'화면 애니메이션 끄기'):(stopped?'Enable animation':'Disable animation');
+ pause.textContent=(ko?'모션 ':'Motion ')+(stopped?'Off':'On');
+ document.dispatchEvent(new Event('motionchange'));
+ syncLinks();
+}
+motion();pause.onclick=()=>{stopped=!stopped;persist();motion()};
+// Match the section being read, including a chapter reached by scrolling instead of a link.
+function route(){
+ const url=new URL(lang.href);
+ url.hash='';url.searchParams.delete('scene');
+ if(scrollY>120){
+  const sections=all('main section[id],main .ch[id],main h3[id]:not([id^=entry-]),main p#lazy,main #manager,main #root-key,main .rFirst[id],main .rIndex[id]');
+  const target=sections.filter(s=>s.offsetHeight&&s.getBoundingClientRect().top<innerHeight*.36).pop();
+  const downloadPanel=body.matches('.product')&&['updater','download'].find(id=>{
+    const section=document.getElementById(id==='download'?'install':id);
+    if(!section)return false;
+    const r=section.getBoundingClientRect();
+    if(id==='updater'&&innerWidth>820&&location.hash!=='#updater')return false;
+    return r.top<innerHeight*.43&&r.bottom>innerHeight*.30;
+  });
+  if(downloadPanel)url.hash=downloadPanel;
+  else if(target)url.hash=target.querySelector('.slide[aria-current="true"]')?.id || target.id;
+  else if(body.matches('.homeStage'))url.searchParams.set('scene',(scrollY/document.querySelector('.sticky').offsetHeight).toFixed(3));
+ }
+ lang.href=url.href;
+}
+lang.addEventListener('click',route);
+const scene=performance.getEntriesByType('navigation')[0]?.type==='navigate'?Number(new URLSearchParams(location.search).get('scene')):0;
+if(body.matches('.homeStage')&&scene>0&&!location.hash)window.addEventListener('load',()=>{
+ const stage=$('#stage');
+ if(!stage.classList.contains('static-stage'))scrollTo({top:Math.min(3,scene)*$('.sticky').offsetHeight,behavior:'instant'});
+},{once:true});
+function update(){
+ root.dataset.theme=night?(body.matches('.guide,.manual')?'dark':'night'):'light';
+ look.setAttribute('aria-pressed',String(night));
+ look.title=ko?(night?'밝은 화면으로':'어두운 화면으로'):(night?'Switch to light theme':'Switch to dark theme');
+ syncLinks();
+ if(body.matches('.homeStage'))window.applyTheme(night);
+ const poster=$('.heroShot');
+ if(poster)poster.href=poster.children[Number(night)].src;
+ const a=$('.openShot');if(!a)return;
+ const path=a.href.slice(0,a.href.lastIndexOf('/')+1)+'skin'+skin+'-'+(night?'night':'day')+'_'+root.lang+'.webp';
+ a.href=path;a.firstElementChild.src=path;
+ all('[data-skin-id]').forEach(b=>{const i=Number(b.dataset.skinId);b.setAttribute('aria-pressed',String(i===skin));if(i===skin)a.firstElementChild.alt='flipper · '+b.textContent.trim()});
+}
+function persist(){
+ save('theme',night?'night':'day');save('tripper-look',night?'dark':'light');
+ save('tripper-motion',stopped?'off':'on');
+ if(local){
+  const url=new URL(location.href);
+  url.searchParams.set('look',night?'night':'day');
+  url.searchParams.set('motion',stopped?'off':'on');
+  if(url.href!==location.href)try{history.replaceState(history.state,'',url)}catch{}
+ }
+}
+if(local&&location.search.includes('look='))persist();
+function restore(){
+ night=pref('theme',night?'night':'day')==='night';stopped=pref('tripper-motion',stopped?'off':'on')==='off';update();motion()
+}
+window.addEventListener('storage',e=>{if(e.key==='theme'||e.key==='tripper-motion')restore()});
+window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
+update();look.onclick=()=>{night=!night;persist();update()};
+all('[data-skin-id]').forEach(b=>b.onclick=()=>{skin=Number(b.dataset.skinId);update()});
+all('.loadMusic').forEach(b=>{
+ const frame=b.nextElementSibling,label=b.textContent;
+ function close(){
+  frame.removeAttribute('src');frame.hidden=true;b.textContent=label;
+  b.setAttribute('aria-expanded','false');
+ }
+ const group=b.closest('details');
+ group?.addEventListener('toggle',()=>{if(!group.open&&!frame.hidden)close()});
+ b.onclick=()=>{
+  if(frame.hidden){
+   frame.hidden=false;frame.src=frame.dataset.external;b.textContent=ko?'■　닫기':'■　Close';
+   b.setAttribute('aria-expanded','true');
+  }else close();
+ };
+});
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('.heroShot,.openShot,.manual .fig.shot img,.manual .rPhoto img');
+ if(!a||!window.HTMLDialogElement||ev.metaKey||ev.ctrlKey)return;
+ ev.preventDefault();const d=document.createElement('dialog');d.className='zoomer';d.innerHTML='<button>×</button><img>';
+ const img=d.lastElementChild;img.src=a.href||a.src;img.alt=a.alt||a.firstElementChild?.alt||'';
+ d.firstElementChild.setAttribute('aria-label',ko?'닫기':'Close');
+ d.onclick=()=>d.close();d.onclose=()=>d.remove();body.append(d);d.showModal();});
+})();

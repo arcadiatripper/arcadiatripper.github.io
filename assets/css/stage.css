@@ -1,0 +1,22 @@
+html:has(.homeStage){overscroll-behavior-y:none;overflow-anchor:none}
+body.homeStage{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--sans);letter-spacing:normal;word-break:normal}
+.homeStage .rail{position:fixed;inset:0 0 auto;padding-top:env(safe-area-inset-top,0px);letter-spacing:-.018em}
+.homeStage .stage{overflow-anchor:none}
+.homeStage .stage .sticky{contain:layout paint;isolation:isolate}
+.homeStage canvas{touch-action:pan-y pinch-zoom}
+.homeStage .rail .pluginList{--ink:var(--pen)}
+/* Keep the day selection translucent so both metadata and titles retain contrast. */
+:root[data-glow]:not([data-theme=night]) .homeStage a.row::after{background:linear-gradient(100deg,#d0e5fc,#e0effd);box-shadow:inset 3px 0 #377cd4}
+:root[data-glow]:not([data-theme=night]) .homeStage a.row:is(:focus-visible,:hover) :is(.t,.ko,.k,.d,.tag){color:#143672;text-shadow:none}
+:root[data-glow]:not([data-theme=night]) .homeStage .row .tag{color:var(--link);text-shadow:none}
+:root[data-glow]:not([data-theme=night]) .homeStage a.row::before{content:none}
+/* A direct path to the two downloads while the model is on screen. */
+.homeStage .caps .stageGet { pointer-events:auto; position:relative; z-index:2; margin-left:auto; color:var(--pen); background:color-mix(in srgb,var(--sheet) 77%,transparent); font:700 14px/1.25 Seed,sans-serif; border:1px solid color-mix(in srgb,var(--pen) 25%,transparent); border-radius:100px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 17px; white-space:nowrap; text-decoration:none; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px) }
+.homeStage .caps .stageGet:is(:hover,:focus-visible) { color:var(--sheet); background:var(--pen) }
+.homeStage .caps .steps { align-self:center }
+@media(max-width:760px) {
+ .homeStage .sticky .caps { flex-wrap:nowrap; align-items:center; gap:8px }
+ .homeStage .sticky .cap { min-width:0; flex:1 1 auto }
+ .homeStage .sticky .cap .ko { font-size:13px }
+ .homeStage .caps .stageGet { font-size:13px; padding:10px 13px }
+}

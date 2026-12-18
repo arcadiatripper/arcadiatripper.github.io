@@ -1,0 +1,14 @@
+/* Official artwork. Retain the dim pixels, spacing and colours in each SVG. */
+.brandPair{display:block;line-height:0;flex:none}
+.tripperMark{height:28px;aspect-ratio:410/90}
+.flipperMark{width:min(100%,clamp(220px,24vw,416px));aspect-ratio:1232/429}
+.brandPair>img{display:block;width:100%;height:100%;max-width:none}
+.brandPair>img+img,:root:is([data-theme=night],[data-theme=dark]) .brandPair>img:first-child{display:none}
+:root:is([data-theme=night],[data-theme=dark]) .brandPair>img+img{display:block}
+@media(max-width:760px){:is(.rail,.tb-logo) .tripperMark{height:24px}}
+/* No empty scroll sequence on browsers where WebGL is unavailable. */
+.stage.static-stage{height:min(68svh,580px)}
+.stage.static-stage .sticky{height:100%}
+.stage .hint{width:min(53vw,410px);aspect-ratio:410/90;background:url(../brand/tripper-logo.svg) center/contain no-repeat}
+:root[data-theme=night] .stage .hint{background-image:url(../brand/tripper-logo-white.svg)}
+.catsec[hidden]{display:none}

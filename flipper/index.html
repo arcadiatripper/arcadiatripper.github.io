@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- tripper · renewal -->
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-EK4GXNHFLS');
+    </script>
+    <script>
+      (function () {
+        var lang = null;
+        try { lang = localStorage.getItem('lang'); } catch (error) {}
+        if (lang !== 'ko' && lang !== 'en') {
+          var list = navigator.languages || [navigator.language || ''];
+          lang = /^ko\b/i.test(list[0] || '') || list.some(function (l) { return /^ko\b/i.test(l); }) ? 'ko' : 'en';
+        }
+        var target='flipper/';
+        location.replace('../' + lang + '/' + target + 'index.html' + location.search + location.hash);
+      })();
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>flipper 0.9.0 Beta — Mac · Windows</title>
+    <meta name="description" content="모두를 위한 무료 오픈소스 샘플러 플러그인. A free, open-source sampler plug-in for everyone. Chop it. Flip it. Cook it.">
+    <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/flipper/">
+    <link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/flipper/">
+    <link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/flipper/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arcadiatripper.com/flipper/">
+    <meta property="og:title" content="flipper 0.9.0 Beta — Mac · Windows">
+    <meta property="og:description" content="모두를 위한 무료 오픈소스 샘플러 플러그인. A free, open-source sampler plug-in for everyone. Chop it. Flip it. Cook it.">
+    <meta property="og:site_name" content="arcadiatripper">
+    <meta property="og:image" content="https://arcadiatripper.com/assets/grain09/share-en.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../assets/images/favicon.ico" sizes="any">
+  </head>
+  <body>
+    <p><a href="../ko/flipper/index.html" lang="ko" hreflang="ko">한국어</a> · <a href="../en/flipper/index.html" lang="en" hreflang="en">English</a></p>
+  </body>
+</html>
