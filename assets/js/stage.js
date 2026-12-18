@@ -29,6 +29,39 @@ function applyTheme(night){
 }
 
 
+// Some in-app browsers resize even svh and lvh as their toolbars slide.
+// Measure both once per phone layout, before the first WebGL allocation.
+// Leave native scrolling, the sticky caption and desktop resizing alone.
+function keepSceneSizes(){
+  const touch=matchMedia('(pointer: coarse)');
+  const home=document.body;
+  let width=0,height=0;
+  function measure(){
+    const w=innerWidth,h=innerHeight;
+    if(!w||!h)return;
+    // A change in width or a large height change indicates a new layout
+    // (rotation or split screen). Two toolbars can take over 100 CSS pixels.
+    if(w===width&&Math.abs(h-height)<Math.max(160,height*.25))return;
+    width=w;height=h;
+    home.style.removeProperty('--screen');
+    home.style.removeProperty('--short-screen');
+    if(!touch.matches)return;
+    // Read both CSS lengths in a single layout pass.
+    const ruler=document.createElement('div');
+    ruler.style.cssText='position:fixed;visibility:hidden;pointer-events:none;width:var(--short-screen);height:var(--screen)';
+    home.append(ruler);
+    const box=ruler.getBoundingClientRect();
+    ruler.remove();
+    if(box.width&&box.height){
+      home.style.setProperty('--screen',box.height+'px');
+      home.style.setProperty('--short-screen',box.width+'px');
+    }
+  }
+  measure();
+  addEventListener('resize',measure,{passive:true});
+  touch.addEventListener?.('change',()=>{width=0;measure()});
+}
+
 function staticStage(){
   document.getElementById('stage').classList.add('static-stage');
   document.getElementById('hint').hidden=false;
@@ -36,6 +69,7 @@ function staticStage(){
   document.querySelector('.catsec').hidden=true;
 }
 addEventListener('DOMContentLoaded',()=>{
+  keepSceneSizes();
   if(window.THREE&&typeof makeFlipper==='function')start();
   else staticStage();
 });

@@ -1,5 +1,6 @@
 /* Homepage only. Native scrolling owns the viewport. The two views share one pin. */
 body.homeStage {
+  --screen:100vh; --short-screen:100vh;
   --peek:0px; --caption-gap:24px; --caption-edge:var(--caption-gap);
   margin:0; background:var(--paper); color:var(--ink); font:15px/1.65 var(--sans);
   letter-spacing:normal; word-break:normal
@@ -9,19 +10,24 @@ body.homeStage {
 }
 .homeStage .rail .pluginList { --ink:var(--pen) }
 .homeStage .stage {
-  --screen:100vh;
-  --travel:120vh;
-  display:grid; grid-template:1fr / minmax(0,1fr); position:relative;
+  --travel:clamp(500px,calc(1.2 * var(--short-screen)),1300px);
+  display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); position:relative;
   height:calc(var(--screen) + var(--travel)); overflow-anchor:none
 }
-/* The URL bar may resize the visible area while scrolling. Keep the stage,
-   camera and following list in the same coordinate system throughout. */
 @supports (height:100lvh) {
-  .homeStage .stage { --screen:100lvh; --travel:clamp(500px,120svh,1300px) }
+  body.homeStage { --screen:100lvh; --short-screen:100svh }
+}
+.homeStage .stage::before,.homeStage .stage .sticky {
+  grid-area:1/1; align-self:start; position:sticky; top:0
+}
+/* When a toolbar retracts, extend the backdrop without resizing the canvas
+   or pushing the project list down. */
+.homeStage .stage::before {
+  content:""; height:max(100vh,var(--screen)); max-height:100%;
+  background:var(--sbg,var(--paper)); pointer-events:none
 }
 .homeStage .stage .sticky {
-  grid-area:1/1; align-self:start; position:sticky; top:0; height:var(--screen); overflow:hidden;
-  contain:layout paint; isolation:isolate; background:var(--sbg,var(--paper))
+  height:var(--screen); overflow:hidden; contain:layout paint; isolation:isolate
 }
 /* Only the caption follows the bottom of the visible viewport. */
 .homeStage #gl {
@@ -29,7 +35,7 @@ body.homeStage {
   opacity:0; transition:opacity .28s ease
 }
 .homeStage #gl.on { opacity:1 }
-.homeStage .stage.static-stage { height:clamp(320px,70svh,620px) }
+.homeStage .stage.static-stage { height:clamp(320px,calc(.7 * var(--short-screen)),620px) }
 .homeStage .static-stage .steps { display:none }
 .homeStage .stage.static-stage .sticky { position:relative; height:100% }
 :root.still .homeStage .stage { --travel:0px }
@@ -55,8 +61,7 @@ body.homeStage {
 .homeStage .index .in { padding-top:36px }
 @media(max-width:760px) {
   body.homeStage { --caption-gap:17px }
-  .homeStage .stage { --travel:106vh }
-  @supports (height:100svh) { .homeStage .stage { --travel:clamp(420px,106svh,970px) } }
+  .homeStage .stage { --travel:clamp(420px,calc(1.06 * var(--short-screen)),970px) }
   .homeStage .stage .caps {
     padding-inline:max(16px,5vw); flex-wrap:nowrap; align-items:flex-end; gap:10px
   }
@@ -91,11 +96,10 @@ body.homeStage {
 /* Let the project list enter as the hardware finishes turning on tall phones.
    The caption is a separate sticky grid item so the list never covers it. */
 @media(max-width:760px) and (orientation:portrait) {
-  @supports(height:100lvh) {
-    body.homeStage { --peek:clamp(0px,calc(50lvh - 35vw - 124px),16lvh) }
-    .homeStage .index { margin-top:calc(-1 * var(--peek)) }
-  }
+  body.homeStage { --peek:clamp(0px,calc(.5 * var(--screen) - 35vw - 124px),calc(.16 * var(--screen))) }
+  .homeStage .index { margin-top:calc(-1 * var(--peek)) }
 }
+.homeStage .catsec { height:min(calc(.92 * var(--short-screen)),760px) }
 
 /* Two products. The manual belongs to the sampler and remains a separate link. */
 .homeStage .appRow,.homeStage .manualRow { align-items:center }
