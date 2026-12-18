@@ -61,6 +61,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://arcadiatripper.com/ko/updater/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/updater/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/updater/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/updater/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arcadiatripper.com/en/updater/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/updater/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/updater/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/updater/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://arcadiatripper.com/ko/artist/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/artist/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/artist/"/>

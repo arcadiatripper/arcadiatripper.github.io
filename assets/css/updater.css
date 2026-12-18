@@ -1,0 +1,166 @@
+/* The manager keeps the product site's colours, light/dark themes and masthead. */
+.updater main { font-size:clamp(16px,1.15vw,19px); line-height:1.65 }
+.updater main :is(h1,h2,h3,p,ol,figure) { margin:0 }
+.updater main h2,.updater main h3 {
+  color:var(--pen); font:700 clamp(28px,2.6vw,44px)/1.25 Round,Seed,sans-serif;
+  letter-spacing:-.037em; text-wrap:balance
+}
+html[lang=en] .updater main :is(h2,h3),.updater .upPlatforms h3 { font-family:Seed,sans-serif }
+.updater main a { color:var(--blue); text-decoration-thickness:1px; text-underline-offset:.23em }
+.updater main a:hover { text-decoration-thickness:2px }
+.updater main button,#upViewer button { font:inherit; color:inherit; cursor:pointer }
+.upBound { max-width:1560px; margin-inline:auto; padding-inline:var(--cut) }
+.upHero { background:var(--lens); isolation:isolate; position:relative }
+.upHero::before {
+  content:""; position:absolute; inset:0; z-index:-1; background:var(--dots);
+  mask-image:linear-gradient(162deg,#0009,transparent 40%,#0006 68%,transparent 93%)
+}
+.upHero .upBound {
+  display:grid; grid-template-columns:minmax(360px,.85fr) minmax(0,1.15fr);
+  gap:clamp(30px,5vw,88px); align-items:center; min-height:min(80svh,818px);
+  padding-block:clamp(52px,5.5vw,96px)
+}
+.upIntro { min-width:0; container-type:inline-size }
+.updater .upIntro h2 { font-size:clamp(26px,2.65vw,45px); margin:clamp(24px,2.5vw,42px) 0 12px }
+.upIntro p { max-width:29em; line-height:1.7; text-wrap:pretty }
+.upRelease { display:flex; align-items:baseline; gap:.36em; margin:1.65em 0 .64em; font-size:.9em; font-weight:700 }
+.upRelease span { color:var(--soft) }
+.upFiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.updater .upFile {
+  display:flex; align-items:center; justify-content:space-between; gap:4px;
+  padding:16px clamp(13px,1.25vw,22px); border-radius:15px; min-height:76px; text-decoration:none;
+  color:#fff; background:linear-gradient(158deg,#315fda,#193fac); line-height:1.32;
+  box-shadow:0 7px 14px -7px #152d7b70,inset 0 1px 1px #ffffff75,inset 0 0 0 1px #18258242
+}
+.updater .upFile:nth-child(2) { background:linear-gradient(158deg,#284884,#112855) }
+:root[data-theme=night] .upFile:nth-child(2) { background:linear-gradient(158deg,#344c83,#21355c); box-shadow:inset 0 0 0 1px #95c5ff73 }
+.upFile svg { flex-shrink:0 }
+.upFile small { display:block; font:400 clamp(12px,.9vw,15px)/1.38 Seed,sans-serif; margin-top:4px; color:#e9f1ff; letter-spacing:0 }
+.upFile:hover { filter:brightness(1.13) }
+.upLinks,.upResources { display:flex; flex-wrap:wrap; gap:0 clamp(18px,2vw,34px); margin-top:8px; font-size:.9em; font-weight:700 }
+.updater main :is(.upLinks a,.upResources a,.upDirect) {
+  display:inline-flex; align-items:center; min-height:44px; text-decoration:none
+}
+.updater main :is(.upLinks a,.upResources a,.upDirect):hover { text-decoration:underline }
+.upGallery { min-width:0 }
+.upFrame {
+  background:var(--glass); padding:clamp(9px,1vw,17px); border-radius:24px; border:1px solid var(--glint);
+  box-shadow:inset 0 1px var(--glint),0 0 0 1px var(--edge),var(--glow)
+}
+.upZoom { display:block; position:relative; cursor:zoom-in; border-radius:13px }
+.upZoom img { display:block; width:100%; height:auto; border-radius:inherit; box-shadow:0 2px 10px #0d244328 }
+.upZoom span {
+  position:absolute; right:10px; bottom:10px; width:39px; height:39px; border-radius:50%;
+  background:var(--sheet); color:var(--pen); box-shadow:0 2px 10px #13265636,0 0 0 1px var(--edge);
+  display:grid; place-items:center
+}
+.upZoom:hover span { color:var(--blue); box-shadow:0 0 0 2px var(--blue) }
+.upChooser { display:flex; margin-top:13px; gap:6px; justify-content:center }
+.updater .upChooser button {
+  font-size:clamp(14px,1vw,16px); letter-spacing:-.02em; padding:6px clamp(16px,2vw,36px);
+  border-radius:99px; border:0; font-weight:700; background:transparent; min-height:44px
+}
+.upChooser button[aria-pressed=true] { color:var(--sheet); background:var(--pen) }
+.upChooser button[aria-pressed=false]:hover { background:var(--glass); box-shadow:0 0 0 1px var(--edge) }
+.upGallery figcaption { text-align:center; color:var(--soft); margin:16px auto 0; font-size:.86em; min-height:1.6em; text-wrap:balance }
+.upGallery figcaption span:first-child { color:var(--pen); font-weight:700; margin-right:.55em }
+#upViewer { color:var(--pen); background:var(--sheet); padding:0; border:0; max-width:96vw; max-height:94vh; max-height:94dvh; border-radius:16px; box-shadow:0 12px 60px #03071455 }
+#upViewer::backdrop { background:#070f25c9 }
+#upViewer form { display:flex; justify-content:flex-end; background:var(--glass) }
+#upViewer button { width:52px; min-height:46px; border:0; font:26px/1 system-ui; background:none }
+#upViewer :focus-visible { outline-offset:-4px }
+.upPan { overflow:auto; max-height:calc(94vh - 48px); max-height:calc(94dvh - 48px); overscroll-behavior:contain }
+.upPan img { width:clamp(800px,90vw,1200px); height:auto; display:block }
+html:has(#upViewer[open]) { overflow:hidden }
+
+/* A plain reading surface below the product preview. */
+.upGuide,.upWalk,.upFaq { padding-block:clamp(48px,5vw,84px); position:relative; max-width:1410px }
+.upWalk::before,.upFaq::before { content:""; position:absolute; inset:0 var(--cut) auto; height:1px; background:var(--rule) }
+.upPlatforms { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,88px); margin-top:32px }
+.updater .upPlatforms h3 { font-size:1.45em; margin-bottom:6px }
+.upPlatforms .upOS { color:var(--blue); font-weight:700; font-size:.9em; margin-bottom:.9em }
+.upPlatforms .upNote { font-size:.9em; color:var(--soft); margin-top:10px }
+.upResources { margin-top:26px }
+.upWalk,.upFaq { display:grid; grid-template-columns:minmax(240px,.65fr) minmax(0,1.35fr); gap:clamp(20px,5vw,72px) }
+.upDirect { margin-top:10px; font-weight:700; font-size:.92em }
+.upWalk ol { list-style:none; counter-reset:step; padding:0 }
+.upWalk li { position:relative; padding-left:50px; min-height:34px; margin-bottom:1.5em; counter-increment:step }
+.upWalk li::before {
+  content:counter(step); position:absolute; top:-.15em; left:0; display:grid; place-items:center; width:32px; height:32px;
+  color:var(--blue); background:var(--glass),var(--ice); border-radius:50%; box-shadow:inset 0 1px var(--glint),0 0 0 1px var(--edge);
+  font:700 17px/1 Round,Seed,sans-serif
+}
+.upWalk li:last-child { margin-bottom:0 }
+.upWalk li a { display:block; width:fit-content; padding:9px 0; font-size:.9em; font-weight:700 }
+.upFaq summary { display:flex; align-items:center; gap:22px; justify-content:space-between; list-style:none; font-weight:700; cursor:pointer; padding:18px 0; line-height:1.45 }
+.upFaq summary::-webkit-details-marker { display:none }
+.upFaq summary::after { content:"+"; color:var(--blue); font:24px/1 system-ui }
+.upFaq [open] summary::after { content:"−" }
+.upFaq details { border-bottom:1px solid var(--rule) }
+.upFaq details:first-child summary { padding-top:6px }
+.upFaq details p { padding:0 26px 20px 0; color:var(--soft) }
+@media(max-width:1100px) {
+  .upFiles { gap:9px }
+  .upFile small { font-size:11px }
+  .upFile svg { width:18px }
+  .upHero .upBound { gap:3vw }
+  .upLinks { font-size:14px }
+}
+@media(max-width:900px) {
+  .upHero .upBound { grid-template-columns:minmax(0,1fr); max-width:730px; gap:28px; padding-block:40px }
+  .updater .upIntro h2 { font-size:clamp(24px,6.6vw,35px); margin:22px 0 10px }
+  .upIntro p { max-width:36em }
+  .upGallery figcaption { font-size:14px }
+  .upWalk,.upFaq { grid-template-columns:minmax(0,1fr) }
+  .upRelease { margin:20px 0 8px }
+}
+@media(max-width:680px) {
+  .upBound { padding-inline:max(18px,5.5vw) }
+  .upPlatforms { grid-template-columns:1fr; gap:32px; margin-top:26px }
+  .upHero .upBound { padding-block:32px 24px; gap:20px }
+  .upChooser { gap:3px; margin-top:9px }
+  .updater .upChooser button { font-size:14px; flex:1; padding:5px 2px }
+  .upFrame { padding:7px; border-radius:17px }
+  .upZoom { border-radius:10px }
+  .upZoom span { right:6px; bottom:6px; width:32px; height:32px }
+  .upZoom span svg { width:17px; height:17px }
+  .upGallery figcaption { margin-top:13px; min-height:3.3em }
+  .updater .upFile { font-size:15px; min-height:72px; padding:12px 11px; position:relative; gap:0 }
+  .upFile svg { position:absolute; top:14px; right:10px; width:17px; height:17px }
+  .upLinks { margin-top:4px; gap:0 16px }
+  .upResources { gap:0 17px; font-size:14px }
+  .upLinks a { font-size:14px }
+  .upWalk li { padding-left:42px }
+  .upWalk li::before { width:29px; height:29px }
+  .upGuide,.upWalk,.upFaq { padding-block:38px }
+  .upFaq { padding-bottom:60px }
+}
+@media(max-width:420px) {
+  .upFile svg { position:static; margin-left:3px }
+  .updater .upFile { font-size:14px; padding-inline:10px }
+  .upFile small { font-size:11px; letter-spacing:-.02em }
+  .upLinks a { font-size:13px }
+}
+@media(max-width:379px) {
+  .upFile svg { display:none }
+  .upFiles { gap:7px }
+  .upLinks { gap:0 12px }
+  .upLinks a { font-size:12.5px }
+  .updater .upChooser button { font-size:13px }
+  .upGallery figcaption { font-size:13px }
+}
+@media(max-width:315px) {
+  .upFiles { grid-template-columns:minmax(0,1fr) }
+  .upChooser { flex-wrap:wrap }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.still) .upFile { transition:filter .16s ease,transform .16s ease }
+  html:not(.still) .upFile:hover { transform:translateY(-2px) }
+}
+/* Only the reading surface needs clearance below the sticky navigation.
+   Giving the navigation itself this offset makes focus scroll away from the section. */
+html:has(body.updater) { scroll-padding-top:0 }
+.updater :is(main,main section[id],main a,main button,main summary) { scroll-margin-top:95px }
+@media(max-width:760px) {
+  .updater :is(main,main section[id],main a,main button,main summary) { scroll-margin-top:116px }
+}

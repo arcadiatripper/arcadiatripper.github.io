@@ -1,0 +1,21 @@
+@font-face{font-family:ManagerLabel;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAQwAA0AAAAACOAAAAPdAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgUwcNgZgAHQKh2SGWAE2AiQDMAsaAAQgBYJGByAbUwcAngU5mWuKi6hUXqdtseJn3xEPD/f+zr1/r8YiXZalcwu8NLK2cVmayPOh96w3MynTrHjImjq5J/yRKg7iF/M/HKBw7Q+OmS6appkk8wFPpOLWadHWBTSwgW42ausv0DeKEvu3bUioKA0GK+tNr4B/dQG6AIIExeEQ0OYrGreXnFkIm8uRgzphczuoqQM2T3VDumGDA/4/6h6bBnVDDh8Fh0oSclR8KRxoJXmlAloZ0Hk6Bxp4DMHIERRQWQXOQkqEBQwF3Xlk/QWiHdGOeMcxe49WOuhRSCBfaClg398RJ8gMeyA7UkbpwOYAgXfV3nZWHFZCNDQ//5eSRM6GmMRRsk4f125hIIElphiChlP7lUYYjqhOkxZtuvUaZGgpv+A63yZbZbllllpskYXmR3Skrs1LYABxCMTXbenIkooiwC9ZVfWTeajY7id+WweIWp2OqPV6fpbWy0HNu1tBC6VyJrHfqlHq9UStmy9oUGj50GJt4VylapX2KU5YYF40z0xj/orlt81+s19bU2yhtixZwM8y3xYS1xOytc2YWUK5a/xB9uST40R9wpqPYcJRZeVMwoAgeJAIcHM0c9l9p1N7WrROpk42Yd59kz7cclqhqIA+xq4FMhXeeW86AZ8+FaqIbT4PKAzrm/PiSfVpdYjh1Jm73WHZdUVXQvjInJxR4W9PCy522+8mGFQLwkdBqDYQVhRPcXDV0KyChATxREdLOR4ohiVEj8rOJgX9g3Oze1NDppBSldAwJTYiIDs8dXfpgLMVYtzwuIy2pDmD3L2fH4PmxaTMfinmsokFA4yYLMUv1tE/Pi8yzud0gZN/GoZVH+YlDB4dkZ+eU7+m4XyDKG6ws/NcAXVooZXsyFPQLKA0unOc4LWxxMMvvMA361iVb0hRbVNZYtxSw3GVfokZyb+5Y2+j+4Eyt4Dy+sbyPdm4PwEBKWLP/dGx85fUcYpV/QucTqsE4VoSdn3uX0hjFxZ4+Jo9X8238LzyjMrxcYXLf0HAakW9yVZIgA5i/BPgP33SzhrDyF9yxt4Cv3P1WwD++LaJcC77sW76HSFDAQHVlX+fqXzBmVmlGwTt78ZP/h5CPsM5o+DsJ0KJMCYnVrYTsxmhdsXKeWssArpCqrycGkAKrgDQUI4hVQVgC0hAeBIFlIFMAZOvfJyLE0jY2HqqlLPzeIUoUxlRgh6D9HpPqTNEmx7dMqXJlkRUoEmTxhmnTrfB6zPkE8Xr0alROE1aDK2tM4gfb779pgiJ4mSJE5FTZzpTGd7rZRH8+fEVzF+AGr78RCjWZJDB6MbEKsPI7GI6eaUyAQAAAA==) format("woff2")}
+/* tripper plugin manager 0.2.0, default wordmark C.
+   Scale the original 27px logo, 12px gap and 14px descriptor as a single unit. */
+.managerMark {
+  display:flex; align-items:center; width:fit-content; gap:.857142857em; color:#1d0a71;
+  font:700 14px/.94 ManagerLabel,Seed,sans-serif; letter-spacing:-.032142857em;
+  white-space:nowrap; text-align:left; text-transform:none; text-shadow:none;
+}
+.managerMark>img { display:block; width:auto; height:1.928571429em; flex:none; max-width:none }
+.managerMark>span { display:grid; margin:0 }
+:root:is([data-theme=night],[data-theme=dark]) .managerMark { color:#dae5ff }
+:root:is([data-theme=night],[data-theme=dark]) .managerMark>img { filter:brightness(0) invert(.95) }
+
+.upIntro .managerMark { font-size:clamp(18px,2.35vw,38px); font-size:min(7cqi,38px) }
+.homeStage .managerCell,.product #updater .getHead { container-type:inline-size }
+.homeStage .managerCell { display:flex; align-items:center }
+.homeStage .managerMark { font-size:11px; font-size:min(6.95cqi,13px) }
+.product #updater .getHead { align-items:center }
+.product #getManager .managerMark { font-size:14px; font-size:clamp(12px,5.45cqi,18px) }
+
+.homeStage a.row .managerCell { text-decoration:none }

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tripper plugin manager 0.2.0 — 플러그인 업데이터</title>
+<meta name="description" content="Mac과 Windows에서 설치된 플러그인 버전을 확인하고 flipper를 받으세요. 업데이터 다운로드부터 실행, 설치 후 확인까지 안내합니다.">
+<link rel="canonical" href="https://arcadiatripper.com/ko/updater/">
+<link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/updater/">
+<link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/updater/">
+<link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/updater/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arcadiatripper.com/ko/updater/">
+<meta property="og:title" content="tripper plugin manager 0.2.0 — 플러그인 업데이터">
+<meta property="og:description" content="Mac과 Windows에서 설치된 플러그인 버전을 확인하고 flipper를 받으세요. 업데이터 다운로드부터 실행, 설치 후 확인까지 안내합니다.">
+<meta property="og:site_name" content="arcadiatripper">
+<meta property="og:image" content="https://arcadiatripper.com/assets/updater/share-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="tripper plugin manager의 플러그인 목록과 flipper 0.9.0 Beta">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arcadiatripper.com/assets/updater/share-ko.png">
+<meta name="twitter:image:alt" content="tripper plugin manager의 플러그인 목록과 flipper 0.9.0 Beta">
+<meta name="theme-color" content="#eef3f7">
+<link rel="icon" href="../../assets/images/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
+<script src="../../assets/js/appearance.js" data-night="night"></script>
+<link rel="preload" href="../../assets/fonts/LINESeedKR-Bd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/brand.css">
+<link rel="stylesheet" href="../../assets/css/manager-mark.css">
+<link rel="stylesheet" href="../../assets/css/edition.css">
+<link rel="stylesheet" href="../../assets/css/updater.css">
+<script defer src="../../assets/js/edition.js"></script>
+<script defer src="../../assets/js/updater.js"></script>
+<script>if(location.protocol==='https:'&&location.hostname==='arcadiatripper.com'){let el=document.createElement('script');el.src='https://www.googletagmanager.com/gtag/js?id=G-EK4GXNHFLS';document.head.append(el);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EK4GXNHFLS')}</script>
+<style id="intro-fonts">
+@font-face{font-family:IntroTitle;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:IntroBody;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+html[lang] body.edition.updater .upIntro>h2{font-family:IntroTitle,Round,Seed,sans-serif}
+body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
+</style>
+</head>
+<body id="content" class="edition updater">
+<a class="rSkip" href="#main-content">본문으로</a>
+<header class="rail" data-section="plugins"><div>
+ <a class="rLogo" href="../../ko/index.html" aria-label="tripper"><span class="brandPair tripperMark" role="img" aria-label="tripper"><img src="../../assets/brand/tripper-logo.svg" alt=""><img src="../../assets/brand/tripper-logo-white.svg" alt=""></span></a>
+ <nav aria-label="사이트 메뉴">
+  <details class="pluginMenu"><summary>플러그인</summary>
+   <div class="pluginList"><div><a href="../../ko/flipper/index.html"><span class="brandPair flipperMark" role="img" aria-label="flipper"><img src="../../assets/brand/flipper-logo-indigo.svg" alt=""><img src="../../assets/brand/flipper-logo-white.svg" alt=""></span></a><a href="../../ko/flipper/index.html#download">다운로드</a><a href="../../ko/flipper/manual/index.html">사용 설명서</a><a href="../../ko/updater/index.html" aria-current="page">업데이터</a></div></div>
+  </details>
+  <a href="../../ko/articles/index.html">아티클</a>
+  <a href="../../ko/artist/index.html">레네</a>
+ </nav>
+ <div class="utils"><a data-lang href="../../en/updater/index.html" lang="en">EN</a><button type="button" data-look aria-label="어두운 화면" aria-pressed="false">◐</button><button type="button" data-pause aria-label="모션" aria-pressed="true">모션</button></div></div><i id="readline"></i></header>
+<main id="main-content" tabindex="-1">
+<section id="download" class="upHero" aria-labelledby="upTitle">
+ <div class="upBound">
+  <div class="upIntro">
+   <h1 id="upTitle"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><img alt="tripper" src="../../assets/brand/tripper-logo.svg"><span><span>plugin</span> <span>manager</span></span></span></h1>
+   <h2>설치된 플러그인을 한눈에</h2>
+   <p>내 컴퓨터에 있는 악기와 이펙트의 버전을 확인하고, 필요한 업데이트만 골라 받으세요. 설치는 원하실 때 직접 하시면 됩니다.</p>
+   <div class="upRelease">업데이터 <b>0.2.0</b> <span>·</span> 무료</div>
+   <div class="upFiles" role="group" aria-label="업데이터 다운로드">
+     <a class="upFile" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/tripper-plugin-manager-0.2.0-macOS-universal.zip">
+      <span><b>Mac용 받기</b><small>Universal · ZIP · 2.7 MB</small></span>
+      <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+     </a>
+     <a class="upFile" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/tripper-plugin-manager-0.2.0-Windows-x64.zip">
+      <span><b>Windows용 받기</b><small>x64 · ZIP · 1.7 MB</small></span>
+      <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+     </a>
+   </div>
+   <div class="upLinks">
+    <a href="#start">실행 방법과 사양 ↓</a>
+    <a href="../flipper/index.html#download">flipper만 받기 ↗</a>
+   </div>
+  </div>
+  <figure class="upGallery">
+   <div class="upFrame">
+    <a class="upZoom" href="../../assets/updater/catalog-ko-light.webp" aria-label="화면 크게 보기">
+     <img id="upScreen" width="1440" height="1008" fetchpriority="high" alt="모든 플러그인 목록 맨 위에 있는 flipper Beta" src="../../assets/updater/catalog-ko-light.webp">
+     <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span>
+    </a>
+    <div class="upChooser" role="group" aria-label="앱 화면 고르기" hidden>
+     <button type="button" aria-pressed="true" aria-controls="upScreen" data-scene="catalog" data-alt="모든 플러그인 목록 맨 위에 있는 flipper Beta" data-tip="모든 플러그인에서 flipper를 찾으세요.">목록</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="detail" data-alt="flipper 상세 정보와 베타 다운로드 버튼" data-tip="상세 화면에서 베타 다운로드를 선택하세요.">상세 정보</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="save" data-alt="버전, ZIP 파일 이름과 저장 위치를 보여 주는 다운로드 확인 창" data-tip="저장 위치를 확인하고 다운로드를 시작하세요.">파일 확인</button>
+    </div>
+   </div>
+   <figcaption><span>macOS</span> <span class="upTip" aria-live="polite">모든 플러그인에서 flipper를 찾으세요.</span></figcaption>
+  </figure>
+ </div>
+</section>
+<section id="start" class="upGuide upBound" aria-labelledby="startTitle">
+ <h2 id="startTitle">업데이터 시작하기</h2>
+ <div class="upPlatforms">
+  <article>
+   <h3>Mac</h3>
+   <p class="upOS">macOS 12.3 이상 · Apple Silicon 및 Intel</p>
+   <p>ZIP을 풀고 <strong>tripper plugin manager.app</strong>을 여세요. 자주 쓰신다면 응용 프로그램 폴더로 옮겨 두세요.</p>
+   <p class="upNote">이 버전은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다.</p>
+  </article>
+  <article>
+   <h3>Windows</h3>
+   <p class="upOS">Windows 10/11 x64 · .NET Framework 4.8 · <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 런타임 ↗</a></p>
+   <p>ZIP 전체를 풀고 <strong>Tripper.exe</strong>를 실행하세요. DLL 파일과 <strong>ui</strong> 폴더는 같은 위치에 두세요.</p>
+   <p class="upNote">이 버전은 Windows용 코드 서명이 없습니다.</p>
+  </article>
+ </div>
+ <div class="upResources">
+  <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.0">배포 기록 ↗</a>
+  <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/SHA256SUMS.txt">파일 확인 · SHA-256 ↓</a>
+  <a href="https://github.com/arcadiatripper/tripper-plugin-manager">GitHub ↗</a>
+ </div>
+</section>
+<section id="flipper" class="upWalk upBound" aria-labelledby="walkTitle">
+ <div><h2 id="walkTitle">flipper 받는 법</h2>
+  <a class="upDirect" href="../flipper/index.html#download">업데이터 없이 직접 받기 ↗</a>
+ </div>
+ <ol>
+  <li><strong>모든 플러그인</strong>에서 <b>flipper</b>를 검색하고 <strong>자세히</strong>를 누르세요.</li>
+  <li><strong>베타 다운로드</strong>를 선택하세요. 같은 버전이 설치되어 있으면 <strong>다시 받기</strong>로 표시됩니다.</li>
+  <li>파일과 저장 위치를 확인한 뒤 <strong>다운로드 시작</strong>을 누르세요. 완료되면 <strong>다운로드</strong>의 폴더 아이콘으로 ZIP을 찾을 수 있습니다.</li>
+  <li>작업 중인 곡을 저장하고 DAW를 완전히 종료하세요. ZIP을 풀고 <b>README.txt</b>에 따라 설치한 뒤 <strong>다시 스캔</strong>을 누르세요.
+   <a href="../flipper/manual/index.html#ch1">설치와 복원 안내 ↗</a></li>
+ </ol>
+</section>
+<section id="faq" class="upFaq upBound" aria-labelledby="faqTitle">
+ <h2 id="faqTitle">자주 묻는 질문</h2>
+ <div>
+  <details><summary>업데이트할 플러그인은 어디서 보나요?</summary>
+   <p><strong>내 플러그인</strong>에서 설치된 버전을 살펴보세요. 공개 목록과 비교해 새 버전이 있는 제품은 <strong>업데이트 필요</strong>에 모입니다. <strong>검토</strong>를 누르면 받을 파일을 확인할 수 있습니다.</p></details>
+  <details><summary>설치한 플러그인이 보이지 않아요.</summary>
+   <p>기본 경로 밖에 설치하셨다면 설정에서 <strong>폴더 추가</strong>를 누르고 해당 플러그인이 있는 폴더를 선택하세요. <strong>다시 스캔</strong>을 누르면 목록을 새로 읽습니다.</p></details>
+  <details><summary>업데이터가 플러그인을 자동으로 바꾸나요?</summary>
+   <p>아니요. 설치된 버전을 확인하고 선택한 파일만 받습니다. flipper는 파일 크기와 SHA-256을 확인한 뒤 저장합니다. 설치 시점은 직접 정하실 수 있습니다.</p></details>
+  <details><summary>베타를 받으려면 정식판 알림을 켜야 하나요?</summary>
+   <p>아니요. flipper 0.9.0 Beta는 바로 받으실 수 있습니다. 첫 정식판 알림은 flipper 상세 화면에서 원하실 때 켜세요.</p></details>
+  <details><summary>설치된 플러그인 목록이 외부로 전송되나요?</summary>
+   <p>아니요. 설치된 플러그인 목록은 컴퓨터 안에서만 확인합니다. 공개 목록과 새 버전 정보는 기본적으로 하루에 한 번 온라인으로 확인하며, 설정에서 수동으로 바꿀 수 있습니다.</p></details>
+ </div>
+</section>
+</main>
+<footer class="rFoot"><div><div class="signature"><a aria-label="tripper" href="../../ko/index.html"><span class="brandPair tripperMark" role="img" aria-label="tripper"><img src="../../assets/brand/tripper-logo.svg" alt=""><img src="../../assets/brand/tripper-logo-white.svg" alt=""></span></a><small>© tripper / <i>@arcadiatripper</i></small></div><span class="makerLinks"><a href="https://www.youtube.com/@arcadiatripper" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.instagram.com/arcadiatripper" target="_blank" rel="noopener noreferrer">Instagram ↗</a></span><a href="mailto:contact@arcadiatripper.com">contact@arcadiatripper.com</a><a href="#content">맨 위로 ↑</a></div></footer>
+<dialog id="upViewer" aria-label="앱 화면 크게 보기">
+ <form method="dialog"><button type="submit" aria-label="닫기" autofocus>×</button></form>
+ <div class="upPan" tabindex="0" role="region" aria-label="확대된 화면을 좌우로 이동"><img width="1440" height="1008" alt=""></div>
+</dialog>
+</body>
+</html>

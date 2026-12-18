@@ -9,8 +9,8 @@
 
 ## flipper 0.9.0 Beta
 
-- [다운로드와 업데이터](https://arcadiatripper.com/ko/flipper/#download) · [매뉴얼](https://arcadiatripper.com/ko/flipper/manual/) · [소리로 배우는 샘플링](https://arcadiatripper.com/ko/flipper/guide/)
-- [Downloads and updater](https://arcadiatripper.com/en/flipper/#download) · [Manual](https://arcadiatripper.com/en/flipper/manual/) · [Audio guide](https://arcadiatripper.com/en/flipper/guide/)
+- [flipper 다운로드](https://arcadiatripper.com/ko/flipper/#download) · [업데이터](https://arcadiatripper.com/ko/updater/) · [매뉴얼](https://arcadiatripper.com/ko/flipper/manual/) · [소리로 배우는 샘플링](https://arcadiatripper.com/ko/flipper/guide/)
+- [Download flipper](https://arcadiatripper.com/en/flipper/#download) · [Updater](https://arcadiatripper.com/en/updater/) · [Manual](https://arcadiatripper.com/en/flipper/manual/) · [Audio guide](https://arcadiatripper.com/en/flipper/guide/)
 - [flipper 소스](https://github.com/arcadiatripper/flipper-sampler) · [tripper plugin manager 소스](https://github.com/arcadiatripper/tripper-plugin-manager)
 
 ## 로컬 확인

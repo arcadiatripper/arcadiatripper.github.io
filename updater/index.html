@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tripper plugin manager 0.2.0 — Plug-in updater</title>
+<meta name="description" content="Check installed plug-in versions and download flipper on Mac and Windows. Get the free updater and learn how to use it.">
+<link rel="canonical" href="https://arcadiatripper.com/updater/">
+<link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/updater/">
+<link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/updater/">
+<link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/updater/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arcadiatripper.com/updater/">
+<meta property="og:title" content="tripper plugin manager 0.2.0 — Plug-in updater">
+<meta property="og:description" content="Check installed plug-in versions and download flipper on Mac and Windows. Get the free updater and learn how to use it.">
+<meta property="og:site_name" content="arcadiatripper">
+<meta property="og:image" content="https://arcadiatripper.com/assets/updater/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The plug-in list in tripper plugin manager with flipper 0.9.0 Beta">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arcadiatripper.com/assets/updater/share-en.png">
+<meta name="twitter:image:alt" content="The plug-in list in tripper plugin manager with flipper 0.9.0 Beta">
+<script>
+(function () {
+  let lang;
+  try { lang = localStorage.getItem('lang'); } catch (error) {}
+  if (lang !== 'ko' && lang !== 'en') {
+    const list = navigator.languages || [navigator.language || ''];
+    lang = list.some(l => /^ko\b/i.test(l)) ? 'ko' : 'en';
+  }
+  location.replace('../' + lang + '/updater/index.html' + location.search + location.hash);
+})();
+</script>
+</head>
+<body>
+<main><h1>tripper plugin manager</h1>
+<p><a href="../ko/updater/index.html" lang="ko">한국어 · 업데이터 받기</a></p>
+<p><a href="../en/updater/index.html" lang="en">English · Download the updater</a></p></main>
+</body>
+</html>
