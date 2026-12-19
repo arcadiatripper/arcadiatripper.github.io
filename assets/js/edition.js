@@ -123,7 +123,73 @@ window.addEventListener('storage',e=>{if(e.key==='theme'||e.key==='tripper-motio
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 update();look.onclick=()=>{night=!night;persist();update()};
 all('[data-skin-id]').forEach(b=>b.onclick=()=>{skin=Number(b.dataset.skinId);update()});
-all('.loadMusic').forEach(b=>{
+// Only prepare the two featured albums as the listener approaches Music.
+// The archive and videos remain click-to-load.
+function featuredPlayer(b){
+ const player=document.getElementById(b.getAttribute('aria-controls'));
+ const status=player.querySelector('.playerStatus'),label=b.textContent;
+ let frame,delay;
+ function prepare(){
+  if(frame)return;
+  const next=player.querySelector('template').content.firstElementChild.cloneNode();
+  frame=next;
+  next.setAttribute('aria-busy','true');
+  next.onload=()=>{
+   if(frame!==next)return;
+   clearTimeout(delay);
+   status.textContent='';
+   next.removeAttribute('aria-busy');
+  };
+  player.append(next);
+ }
+ function warm(){
+  const connection=navigator.connection;
+  if(!local&&!document.hidden&&navigator.onLine!==false&&!connection?.saveData&&
+     !/2g/.test(connection?.effectiveType))prepare();
+ }
+ b.hidden=false;
+ b.addEventListener('pointerenter',warm);
+ b.addEventListener('focus',warm);
+ b.onclick=()=>{
+  const open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',String(open));
+  b.textContent=open?(ko?'플레이어 닫기':'Close player'):label;
+  player.toggleAttribute('inert',!open);
+  player.setAttribute('aria-hidden',String(!open));
+  clearTimeout(delay);
+  if(!open){
+   // Removing the frame also stops any audio, including on a rapid reopen.
+   frame?.remove();frame=null;
+   status.textContent='';
+   return;
+  }
+  prepare();
+  if(frame.hasAttribute('aria-busy')){
+   status.textContent=ko?'Bandcamp에서 곡 목록을 불러오고 있어요.':'Loading tracks from Bandcamp…';
+   delay=setTimeout(()=>{
+    status.textContent=ko?'조금 늦어지고 있어요. 위의 Bandcamp 링크에서도 들을 수 있어요.':'Taking a while? Listen using the Bandcamp link above.';
+   },8000);
+  }
+ };
+ return warm;
+}
+const releases=$('.featured-release-list');
+if(releases){
+ const prepare=all('.releaseLinks .loadMusic').map(featuredPlayer);
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting)){
+    observer.disconnect();
+    prepare.forEach(warm=>warm());
+   }
+  },{rootMargin:'200px 0px'});
+  // A slow embedded site must not hold up the artist page's own load event.
+  const watch=()=>observer.observe(releases);
+  if(document.readyState==='complete')watch();
+  else window.addEventListener('load',watch,{once:true});
+ }
+}
+all('.loadMusic:not([aria-controls])').forEach(b=>{
  const frame=b.nextElementSibling,label=b.textContent;
  function close(){
   frame.removeAttribute('src');frame.hidden=true;b.textContent=label;

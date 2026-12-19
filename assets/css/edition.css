@@ -3,9 +3,9 @@
 /* Newly typed Korean text can still fall back to the full original font. */
 @font-face{font-family:Seed;src:url(../fonts/LINESeedKR-Rg.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-display:swap}
 @font-face{font-family:Seed;src:url(../fonts/LINESeedKR-Bd.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-weight:700 1000;font-display:swap}
-@font-face{font-family:Seed;src:url(../fonts/site-regular.woff2?v=20261219f) format("woff2");font-display:swap}
+@font-face{font-family:Seed;src:url(../fonts/site-regular.woff2?v=20261219h) format("woff2");font-display:swap}
 /* Keep menu and footer metrics if WebKit rejects a local font preload. */
-@font-face{font-family:Seed;src:url(../fonts/site-bold.woff2?v=20261219f) format("woff2"),url(../fonts/LINESeedKR-Bd.woff2) format("woff2");font-weight:700 1000;font-display:swap}
+@font-face{font-family:Seed;src:url(../fonts/site-bold.woff2?v=20261219h) format("woff2"),url(../fonts/LINESeedKR-Bd.woff2) format("woff2");font-weight:700 1000;font-display:swap}
 :root{--sheet:#fff;--pen:#152952;--rule:#d5e0ee;--blue:#1d419c;--hot:#ff4737;--cut:clamp(20px,5.5vw,104px);--label-font:Seed,"Segoe UI",system-ui,sans-serif}
 :root:is([data-theme=night],[data-theme=dark]){--sheet:#111024;--pen:#f6f4ff;--rule:#434159;--blue:#a7b5ff;--hot:#ff695d;color-scheme:dark}
 /* Reserve space for content targets only. Root scroll padding also moves
@@ -70,7 +70,11 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .edition:is(.manual,.guide){font:17px/1.77 Seed,sans-serif;--ink:var(--pen);--paper:var(--sheet);--pick:var(--blue);--line:var(--rule);--card:var(--sheet);--kw:var(--blue);--well:color-mix(in srgb,var(--pen) 6%,var(--sheet));--doc-shadow:none;--doc-shadow-sm:none}
 .edition:is(.manual,.guide) main{padding:0;margin:0;max-width:none}
 .edition:is(.manual,.guide) #readline{position:absolute;bottom:-2px;height:3px;width:100%;display:block;background:var(--hot);transform-origin:left;left:0}
-.rHero,.rIndex,.reader{width:min(89vw,1160px);margin:auto}
+/* Keep the old page margins and grid proportions. Limit the line length
+   in proportion to the smaller body text, including on a large monitor. */
+.edition:is(.guide,.manual){--reading-size:1rem}
+@media(min-width:1100px) and (min-height:810px){.edition.guide{--reading-size:1.0625rem}}
+.rHero,.rIndex,.reader{width:min(88vw,calc(65 * var(--reading-size,1rem)));margin:auto}
 .rHero{display:grid;grid-template-columns:1.34fr 1fr;gap:5%;padding:clamp(28px,3vw,44px) 0;align-items:center;text-align:left}
 .rHero h1{font:700 clamp(36px,3.6vw,52px)/1.18 Round,Seed,sans-serif;color:var(--pen);margin:13px 0}
 .rHero p{font:400 1.0625rem/1.64 Seed,sans-serif;color:var(--pen);letter-spacing:-.015em;max-width:34em}
@@ -89,9 +93,8 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .rIndex{display:flex;gap:13px 2.5vw;flex-wrap:wrap;padding-block:14px;border-block:1px solid var(--rule);font:700 16px Seed,sans-serif}
 .rIndex a:hover{text-decoration:underline!important}
 /* The guide is read in sequence. The manual also has many short lookup tables. */
-.reader{--reading-size:1rem;--leading:1.65;display:grid;grid-template-columns:minmax(205px,.34fr) minmax(0,1fr);gap:5%;align-items:start;padding-top:36px}
+.reader{--leading:1.65;display:grid;grid-template-columns:minmax(205px,.35fr) minmax(0,1fr);gap:6%;align-items:start;padding-top:36px}
 :lang(en) .reader{--leading:1.58}
-@media(min-width:1100px) and (min-height:810px){.guide .reader{--reading-size:1.0625rem}}
 .edition .reader .toc{position:sticky;top:89px;margin:0;padding:0 8px 12px 0;max-height:calc(100svh - 106px);overflow:auto;background:none;border:0;border-radius:0;box-shadow:none;scrollbar-width:thin}
 .edition .reader .toc ol{columns:1}
 .reader .toc li{border-bottom:1px solid var(--rule)}
@@ -146,6 +149,7 @@ html[lang=ko] .reader .ch .tbl :is(td,th){word-break:keep-all}
 .reader :target:not(.ch){outline:2px solid var(--hot);outline-offset:4px}
 @media(max-width:940px){
 
+ .edition:is(.guide,.manual) :is(.rHero,.rIndex,.reader){max-width:45rem}
  .reader{display:block;padding-top:23px}.edition .reader .toc{position:static;max-height:none;margin-bottom:24px;padding:0}.edition .reader .toc ol{columns:2}
  .prod{grid-template-columns:1fr 1.3fr;gap:4%}
 }
@@ -160,7 +164,6 @@ html[lang=ko] .reader .ch .tbl :is(td,th){word-break:keep-all}
  .actions{margin-top:19px}.actions a:first-child{padding:14px}
  .pitch h1{margin:15px 0}.pitch h2 br{display:none}.pitch h2{font-size:27px}
  .rSkins{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.edition .rSkins button{justify-content:center;font-size:14px}
- .rHero,.rIndex,.reader{width:min(91vw,680px)}
  .rHero h1,.guide .rHero h1{font-size:clamp(29px,9.3vw,44px);margin:10px 0}
  .rHero p{font-size:1rem}
  .waveArt{margin-inline:auto}
@@ -207,9 +210,36 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
 .edition :is(.rSearch,.waveArt,.preview,.rSkins button[aria-pressed=true]){
  background:var(--glass);border:1px solid var(--glint);box-shadow:inset 0 1px var(--glint),0 0 0 1px var(--edge),var(--glow)
 }
-/* Use the same base behind the glass on the stage and the reading pages. */
+/* Opaque fallback for printing, high contrast and browsers without backdrop blur. */
 .edition .rail,.edition .rFoot{background-color:var(--sheet)}
 .edition .rail{border-inline:none}
+/* Keep the blur on a separate layer. The links and their focus rings stay sharp
+   even when WebKit composites the sticky bar over moving text. */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ @media screen{
+  .edition .rail{background:transparent}
+  .edition .rail::before{
+   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+   background-image:linear-gradient(174deg,#ffffffd9,#f4fbffa8 45%,#dceefdc2);
+   -webkit-backdrop-filter:blur(20px) saturate(1.55);backdrop-filter:blur(20px) saturate(1.55)
+  }
+  :root:is([data-theme=night],[data-theme=dark]) .edition .rail::before{
+   background-image:linear-gradient(170deg,#1b365bd6,#10264bbd 48%,#0b1938d1)
+  }
+ }
+}
+/* Some WebKit and software-rendered Firefox surfaces flatten a backdrop
+   without blurring it. Tint the glass so text remains legible there too. */
+@supports (-webkit-backdrop-filter:blur(1px)){
+ .edition .rail::before{background-color:color-mix(in srgb,var(--sheet) 64%,transparent)}
+}
+@supports (-moz-appearance:none){
+ .edition .rail::before{background-color:color-mix(in srgb,var(--sheet) 52%,transparent)}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+ .edition .rail{background:var(--sheet)}
+ .edition .rail::before{content:none}
+}
 .edition .rail [aria-current=page]{text-decoration-color:var(--blue)!important;text-decoration-thickness:2px!important}
 /* The two social links share the same spacing as email and back to top. */
 .rFoot{--link-gap:clamp(20px,2.1vw,34px);letter-spacing:0;font-synthesis:none}
@@ -269,9 +299,13 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
  .edition.guide .rHero .articleTools a{min-height:40px}
  .edition.guide .rHero .articleTools a:not(:first-child){font-size:14px;line-height:24px}
 }
-@media(max-width:355px){
+@media(max-width:370px){
  .edition.guide .articleTools{column-gap:9px}
  .edition.guide .rHero .articleTools a:first-child{padding-inline:10px;font-size:14px}
+}
+@media(max-width:330px){
+ .edition.guide .articleTools{column-gap:6px}
+ .edition.guide .rHero .articleTools a:first-child{padding-inline:8px}
 }
 .edition .waveArt{border-radius:8% / 9%;padding:2% 4% 4%;background:var(--glass),var(--dots)}
 .edition .waveArt .tiny{font-size:12px;color:var(--blue);letter-spacing:.03em}

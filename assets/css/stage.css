@@ -35,12 +35,12 @@ body.homeStage {
   opacity:0; transition:opacity .28s ease
 }
 .homeStage #gl.on { opacity:1 }
-/* The HTML carries both captions so the first frame already matches the selected motion mode. */
+/* The opening shot is tripper, even when it is still. Only the scene changes the caption. */
 .homeStage .stageCue,.homeStage .stageModel { display:none }
-.waitImages:not(.still) .stage:not(.static-stage,.showFlipper) .stageCue { display:inline }
-.waitImages:not(.still) .stage:not(.static-stage,.showFlipper) .stageInfo { display:none }
-:is(.still .stage,.stage.showFlipper):not(.static-stage) .stageBrand { display:none }
-:is(.still .stage,.stage.showFlipper):not(.static-stage) .stageModel { display:inline }
+.waitImages .stage:not(.static-stage,.showFlipper) .stageCue { display:inline }
+.waitImages .stage:not(.static-stage,.showFlipper) .stageInfo { display:none }
+.stage.showFlipper:not(.static-stage) .stageBrand { display:none }
+.stage.showFlipper:not(.static-stage) .stageModel { display:inline }
 /* Match the button label before the shared controls initialize. */
 .waitImages .homeStage [data-pause]:not([title])::after { content:"\00a0On" }
 .waitImages.still .homeStage [data-pause]:not([title])::after { content:"\00a0Off" }
@@ -48,7 +48,6 @@ body.homeStage {
 .homeStage .stage.static-stage { height:clamp(320px,calc(.7 * var(--short-screen)),620px) }
 .homeStage .static-stage .steps,.homeStage .static-stage ~ .index .catsec { display:none }
 .homeStage .stage.static-stage .sticky { position:relative; height:100% }
-:root.still .homeStage .stage { --travel:0px }
 .homeStage canvas { touch-action:pan-y pinch-zoom }
 .homeStage .stage .caps {
   grid-area:1/1; align-self:end; position:sticky; bottom:var(--caption-edge);

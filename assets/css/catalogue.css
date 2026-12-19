@@ -44,23 +44,33 @@
 .folio .release__meta{display:flex;flex-wrap:wrap;gap:3px 18px;color:var(--soft);font-size:13px;margin-bottom:12px}
 .folio .release__meta time{white-space:nowrap}
 .artist main :is(.text-link,.section-cta){display:inline-block;margin-top:18px;color:var(--blue);font-size:15px;font-weight:700}
-.lead,.credit-feature{display:grid;grid-template-columns:min(40%,460px) 1fr;align-items:center;gap:clamp(30px,6.5vw,118px)}
+.featured-release-list{--art:min(40%,460px);--release-gap:clamp(30px,6.5vw,118px)}
+.featured-release{display:grid;align-items:start}
+.lead{grid-template-columns:var(--art) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--release-gap)}
+.lead picture{grid-row:1/3}
+.lead .featured-release__body{margin-top:clamp(20px,8vw,117px)}
+.credit-feature{display:grid;align-items:center;gap:clamp(30px,6.5vw,118px)}
 .lead picture,.credit-feature__cover,.media-card__visual>img{display:block;box-shadow:0 0 0 1px var(--edge),0 18px 40px -24px #213a8b70}
 .folio .lead h3{font:italic clamp(38px,5.6vw,90px)/1.16 Georgia,serif;letter-spacing:-.06em}
 .loadMusic{display:block;cursor:pointer;color:var(--blue);border:1px solid var(--edge);background:var(--glass);padding:12px 19px;border-radius:24px;font:700 14px/1.25 Seed,sans-serif;box-shadow:inset 0 1px var(--glint)}
-.lead .loadMusic{margin-top:28px}
 .loadMusic:hover,.loadMusic[aria-expanded=true]{background:var(--blue);color:var(--sheet)}
 .folio iframe{display:block;border:0;margin-top:16px;width:100%;max-width:100%}
 .bandcamp-player--small{height:120px}
-.moreMusic{border-top:1px solid var(--rule);margin-top:40px}
-.moreMusic summary{display:flex;align-items:center;padding-block:18px;font-weight:700;color:var(--blue)}
-.other{display:grid;grid-template-columns:100px 1fr;gap:28px;align-items:start;padding-top:12px}
-.other .featured-release__body{display:grid;grid-template-columns:1fr auto;column-gap:20px;align-items:center}
-.other :is(.release__meta,h3,.release__artist){grid-column:1}
-.other .loadMusic{grid-column:2;grid-row:1/3;justify-self:start}
-.other iframe{grid-column:1/-1;grid-row:4}
-.other .text-link{grid-column:2;grid-row:3;margin:0 0 6px}
+.other{grid-template-columns:100px minmax(0,1fr) minmax(0,calc(100% - var(--art) - var(--release-gap)));column-gap:24px;border-top:1px solid var(--rule);padding-top:32px;margin-top:40px}
 .other h3{font-size:clamp(21px,1.8vw,29px)}
+.other .releaseActions{margin-top:25px}
+.releaseActions{width:min(100%,700px)}
+.releaseLinks{display:flex;align-items:center;flex-wrap:wrap;gap:6px clamp(14px,2vw,28px)}
+.releaseLinks .loadMusic{min-width:148px;min-height:44px;padding-inline:14px}
+.releaseLinks .loadMusic:before{content:"";display:inline-block;margin-right:10px;border-block:5px solid transparent;border-left:8px solid currentColor}
+.releaseLinks .loadMusic[aria-expanded=true]:before{border:0;background:currentColor;width:8px;height:8px}
+.artist .releaseLinks .text-link{display:inline-flex;gap:6px;align-items:center;min-height:44px;margin:0;white-space:nowrap}
+/* Keep the embed at its final width while Bandcamp prepares the track list. */
+.releasePlayer{position:relative;overflow:hidden}
+.releasePlayer[aria-hidden=true]{height:0;visibility:hidden}
+.playerStatus:not(:empty){position:absolute;inset:16px 0 0;background:var(--glass);border:1px solid var(--edge);border-radius:8px;color:var(--soft);padding:20px;font-size:15px}
+.playerStatus:not(:empty):after{content:"";display:block;height:65%;margin-top:36px;opacity:.1;background:repeating-linear-gradient(currentColor 0 7px,transparent 7px 32px);mask-image:linear-gradient(100deg,#000,transparent 85%)}
+.releasePlayer iframe[aria-busy=true]{visibility:hidden}
 .shelfPair,.playlist-grid,.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(35px,6vw,100px)}
 .media-card{display:grid;grid-template-columns:29% 1fr;align-items:start;gap:7%}
 .media-card__visual>img{border-radius:9px;width:100%;aspect-ratio:1;object-fit:cover}
@@ -129,8 +139,8 @@
  .legacy-grid .release__meta span{display:none}
  .jump{gap:10px}
  .jump a:after{display:none}
- .other .featured-release__body{display:block}
- .other .text-link{margin-top:15px}
+ .other{grid-template-columns:100px minmax(0,1fr)}
+ .other .releaseActions{grid-column:2;margin:0}
 }
 @media(max-width:760px){
  .sky,.jump,.folio,.readingList,.articles .rHero{width:88%}
@@ -144,10 +154,14 @@
  .jump a,.social-links a{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding-block:5px}
  .section-heading{margin-bottom:24px}
  .folio>.section-shell,.shelfPair{padding-block:44px}
- .shelfPair,.playlist-grid,.about-grid,.lead,.credit-feature{grid-template-columns:1fr;gap:32px}
+ .shelfPair,.playlist-grid,.about-grid,.credit-feature{grid-template-columns:1fr;gap:32px}
+ .lead{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+ .lead picture{grid-row:auto}
+ .lead .featured-release__body{margin-top:24px}
  .lead picture,.credit-feature__cover{max-width:340px}
  .folio .lead h3{font-size:11vw}
- .other{gap:18px;grid-template-columns:20% 1fr}
+ .other{column-gap:18px;grid-template-columns:clamp(64px,20vw,92px) minmax(0,1fr);padding-top:24px;margin-top:28px}
+ .other .releaseActions{grid-column:1/-1}
  .folio .release__meta{font-size:12px;gap:2px 12px}
  .other h3{font-size:21px}
  .legacy-grid summary{grid-template-columns:46px minmax(0,1fr) auto 17px;gap:3px 12px;padding-inline:0}

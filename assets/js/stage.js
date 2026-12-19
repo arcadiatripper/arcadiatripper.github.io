@@ -193,7 +193,7 @@ cv.addEventListener('pointermove',e=>{if(reduce||e.pointerType==='touch')return;
   tmx=(e.clientX-rect.left)/rect.width*2-1;tmy=(e.clientY-rect.top)/rect.height*2-1;
   nd.set(tmx,-tmy);ray.setFromCamera(nd,cam);if(ray.ray.intersectPlane(plane,hit))U.uM.value.set(hit.x,hit.z);});
 const sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));
-let elapsed=0,shown=false;
+let elapsed=reduce ? .9 : 0,shown=false;
 // Assemble the physical sampler from the same dot field as the wordmark.
 const FL={y:10,z:6},flip=new T.Group();
 flip.position.set(0,FL.y,FL.z);scene.add(flip);
@@ -256,8 +256,8 @@ function updateFlipper(t,prog){
   flip.rotation.set(-.12-.29*tilt+my*.065,-.18+.51*tilt+mx*.095,-.04*tilt);
   cut.normal.set(0,1,0).applyQuaternion(flip.quaternion);
   cut.constant=34*solid-17-cut.normal.dot(flip.position);
-  const playing=prog>.74&&!reduce;
-  if(playing){
+  const playing=prog>.74;
+  if(playing&&!reduce){
     const step=Math.floor(t*3);
     if(step!==updateFlipper.last){updateFlipper.last=step;hitPad(SEQ[step%16],t)}
   }
@@ -276,6 +276,11 @@ cv.addEventListener('pointermove',e=>{if(!reduce&&e.pointerType!=='touch')cv.sty
 // Let the browser own scrolling. The sticky canvas and the transition use
 // the same box. No wheel handlers or snapping.
 let request=0,lastTime=0,inView=true,progress=0,viewportY=scrollY;
+// With motion off, scroll between two stills without tweening. A little
+// hysteresis avoids flicker if a touch rests on the boundary.
+function stillAt(y){
+  return (y-stageTop)/travel >= (progress===1 ? .36 : .42) ? 1 : 0;
+}
 const hiddenForModel=[];
 function schedule(){
   if(!request&&inView&&!document.hidden)request=requestAnimationFrame(frame);
@@ -285,12 +290,14 @@ function frame(now){
   if(!inView||document.hidden)return;
   const dt=lastTime?Math.min(.05,(now-lastTime)/1000):0;
   lastTime=now;
-  if(!reduce)elapsed+=dt;
-  const t=reduce?0:elapsed;
-  // Soften wheel steps on the model only. Never change the document's scroll position.
-  const target=reduce?1:cl((viewportY-stageTop)/travel);
-  if(!dt||reduce||Math.abs(target-progress)<.0005)progress=target;
-  else progress+=(target-progress)*(1-Math.exp(-dt/.045));
+  if(!reduce){
+    elapsed+=dt;
+    // Soften wheel steps on the model only. Never change the document's scroll position.
+    const target=cl((viewportY-stageTop)/travel);
+    if(!shown||Math.abs(target-progress)<.0005)progress=target;
+    else progress+=(target-progress)*(1-Math.exp(-dt/.045));
+  }else if(!shown)progress=stillAt(viewportY);
+  const t=elapsed;
   const prog=progress;
   const s=sm(cl((prog-.01)/.26));
   // Leave a small return margin so a finger resting at the transition
@@ -303,10 +310,10 @@ function frame(now){
     steps.forEach((e,j)=>e.classList.toggle('on',j===ci));
   }
   const damping=1-Math.exp(-2.45*dt);
-  mx=reduce?0:mx+(tmx-mx)*damping;my=reduce?0:my+(tmy-my)*damping;
-  U.uT.value=reduce?0:t;
+  if(!reduce){mx+=(tmx-mx)*damping;my+=(tmy-my)*damping}
+  U.uT.value=t;
   U.uOn.value=U.uBL.value?1:0;   // backlight is simply on (no switch-on flicker)
-  U.uS.value=s;U.uIn.value=reduce?1:sm(cl(t/.9));
+  U.uS.value=s;U.uIn.value=sm(cl(t/.9));
   // camera: low and slanted like the mixtape, rising to look down on the waveform
   const tf=Math.tan(cam.fov*Math.PI/360),kz=Math.max(1,.43/(tf*cam.aspect)),go=sm(cl((prog-.15)/.59));
   const dF=Math.max(89*.287/tf,30/(tf*cam.aspect)+6);U.uF.value=kz*(1-go)+go*Math.max(1,dF/84);           // distance that fits the whole plug-in with room for the caption
@@ -319,7 +326,7 @@ function frame(now){
   const fv=parts.ready&&prog>.18;flip.visible=false;renderer.render(scene,cam);
   if(fv){flip.visible=true;const hide=hiddenForModel;hide.length=0;scene.children.forEach(o=>{if(o!==flip&&o.visible&&!o.isLight){o.visible=false;hide.push(o);}});
     renderer.autoClear=false;renderer.clearDepth();renderer.render(scene,cam);renderer.autoClear=true;hide.forEach(o=>o.visible=true);}
-  if(!shown&&(!reduce||parts.ready)){shown=true;cv.classList.add('on');document.getElementById('hint').hidden=true;}
+  if(!shown&&(!reduce||prog===0||parts.ready)){shown=true;cv.classList.add('on');document.getElementById('hint').hidden=true;}
   if(!reduce)schedule();
 }
 new IntersectionObserver(entries=>{
@@ -331,27 +338,26 @@ sizing.observe(cv);
 sizing.observe(stage);
 sizing.observe(sticky);
 document.addEventListener('visibilitychange',()=>{lastTime=0;schedule()});
-// Changing the motion setting collapses the pinned area. Keep the same
-// subject in view while toggling, and leave scroll anchoring to the browser below it.
-let resumePosition=0;
+// Freeze the current pose, including the camera and the lights. The pin,
+// document height and reading position stay the same on both settings.
 document.addEventListener('motionchange',()=>{
   const paused=document.documentElement.classList.contains('still');
   if(paused===reduce)return;
-  const here=viewportY-stageTop;
-  if(paused){
-    resumePosition=here>0&&here<=travel ? here/travel : 0;
-    if(resumePosition)scrollTo({top:stageTop,behavior:'instant'});
-  }else if(resumePosition&&Math.abs(here)<1){
-    size();
-    scrollTo({top:stageTop+resumePosition*travel,behavior:'instant'});
-  }
   reduce=paused;
-  if(reduce){cv.style.cursor='';press.fill(-9)}
-  if(shown)elapsed=Math.max(elapsed,.9);
+  if(reduce){cv.style.cursor='';elapsed=Math.max(elapsed,.9)}
   lastTime=0;schedule()
 });
 window.__tint.push(schedule);
-addEventListener('scroll',()=>{viewportY=scrollY;if(!reduce)schedule()},{passive:true});
+addEventListener('scroll',()=>{
+  if(viewportY===scrollY)return;
+  viewportY=scrollY;
+  if(reduce){
+    const next=stillAt(viewportY);
+    if(progress===next)return;
+    progress=next;
+  }
+  schedule();
+},{passive:true});
 schedule();
 }
 
