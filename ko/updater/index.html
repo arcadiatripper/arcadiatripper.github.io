@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>tripper plugin manager 0.2.0 — 플러그인 업데이터</title>
+<title>tripper plugin manager 0.2.1 — 플러그인 업데이터</title>
 <meta name="description" content="Mac과 Windows에서 설치된 플러그인을 관리하고 flipper와 서드파티 오픈소스 악기·이펙트를 다운로드하세요.">
 <link rel="canonical" href="https://arcadiatripper.com/ko/updater/">
 <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/updater/">
@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/updater/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arcadiatripper.com/ko/updater/">
-<meta property="og:title" content="tripper plugin manager 0.2.0 — 플러그인 업데이터">
+<meta property="og:title" content="tripper plugin manager 0.2.1 — 플러그인 업데이터">
 <meta property="og:description" content="Mac과 Windows에서 설치된 플러그인을 관리하고 flipper와 서드파티 오픈소스 악기·이펙트를 다운로드하세요.">
 <meta property="og:site_name" content="arcadiatripper">
 <meta property="og:image" content="https://arcadiatripper.com/assets/updater/share-ko.png">
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../assets/css/manager-mark.css?v=20261218c">
 <link rel="stylesheet" href="../../assets/css/platforms.css?v=20261219f">
 <link rel="stylesheet" href="../../assets/css/edition.css?v=20261219h">
-<link rel="stylesheet" href="../../assets/css/updater.css?v=20261219e">
+<link rel="stylesheet" href="../../assets/css/updater.css?v=20261222a">
 <script defer src="../../assets/js/edition.js?v=20261219h"></script>
 <script defer src="../../assets/js/updater.js?v=20261219e"></script>
 <script>if(location.protocol==='https:'&&location.hostname==='arcadiatripper.com'){let el=document.createElement('script');el.src='https://www.googletagmanager.com/gtag/js?id=G-EK4GXNHFLS';document.head.append(el);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EK4GXNHFLS')}</script>
@@ -60,19 +60,20 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
    <h1 id="upTitle"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><span class="managerSymbol" aria-hidden="true"></span><span><span>plugin</span> <span>manager</span></span></span></h1>
    <h2>플러그인 관리와 다운로드</h2>
    <p>flipper 설치에는 매니저를 권장합니다. 설치된 버전을 확인하고 최신 베타를 받으세요. Dexed, Surge&nbsp;XT 같은 서드파티 오픈소스 플러그인도 받을 수 있습니다.</p>
-   <div class="upRelease">업데이터 <b>0.2.0</b> <span>·</span> 무료</div>
+   <div class="upRelease">업데이터 <b>0.2.1</b> <span>·</span> 무료</div>
    <div class="upFiles" role="group" aria-label="업데이터 다운로드">
-     <a class="upFile" data-os="mac" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/tripper-plugin-manager-0.2.0-macOS-universal.zip">
+     <a class="upFile" data-os="mac" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-macOS-universal.zip">
       <span><b>Mac용 받기</b><small>Universal · ZIP · 2.8 MB</small></span>
       <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
      </a>
-     <a class="upFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/tripper-plugin-manager-0.2.0-Windows-x64.zip">
-      <span><b>Windows용 받기</b><small>x64 · ZIP · 1.7 MB</small></span>
+     <a class="upFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.zip">
+      <span><b>Windows용 받기</b><small>x64 · ZIP · 1.8 MB</small></span>
       <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
      </a>
    </div>
    <div class="upLinks">
     <a href="#start">실행 방법과 사양 ↓</a>
+    <a href="#manual-update">Windows 연결 오류 ↓</a>
     <a href="../flipper/index.html#direct">flipper만 받기 ↗</a>
    </div>
   </div>
@@ -87,9 +88,10 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
      <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="opensource" data-alt="오픈소스 목록에서 선택한 Dexed의 버전과 다운로드 버튼" data-tip="오픈소스 목록에서 Dexed를 선택한 화면입니다.">오픈소스</button>
      <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="detail" data-alt="flipper 상세 정보와 베타 다운로드 버튼" data-tip="상세 화면에서 베타 다운로드를 선택하세요.">flipper</button>
      <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="save" data-alt="버전, ZIP 파일 이름과 저장 위치를 보여 주는 다운로드 확인 창" data-tip="저장 위치를 확인하고 다운로드를 시작하세요.">파일 확인</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="report" data-alt="문제 설명과 선택 항목, 전송 동의란이 있는 매니저 버그 제보 창" data-tip="오른쪽 아래 버그 제보에서 문제를 알려 주세요.">제보</button>
     </div>
    </div>
-   <figcaption><span>macOS</span> <span class="upTip" aria-live="polite">악기와 이펙트를 이름이나 제작자로 검색하세요.</span></figcaption>
+   <figcaption><span>macOS 예시</span> <span class="upTip" aria-live="polite">악기와 이펙트를 이름이나 제작자로 검색하세요.</span></figcaption>
   </figure>
  </div>
 </section>
@@ -102,16 +104,18 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
    <p>ZIP을 풀고 <strong>tripper plugin manager.app</strong>을 여세요. 자주 쓰신다면 응용 프로그램 폴더로 옮겨 두세요.</p>
    <p class="upNote">이 버전은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다.</p>
   </article>
-  <article>
+  <article id="manual-update">
    <h3 data-os="windows">Windows</h3>
    <p class="upOS">Windows 10/11 x64 · .NET Framework 4.8 · <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 런타임 ↗</a></p>
    <p>ZIP 전체를 새 폴더에 풀고 <strong>tripper plugin manager.exe</strong>를 실행하세요. DLL 파일과 <strong>ui</strong> 폴더는 같은 위치에 두세요.</p>
    <p class="upNote">이 버전은 Windows용 코드 서명이 없습니다.</p>
+   <p class="upFix"><strong>0.2.0에서 연결 오류가 나거나 알림이 오지 않나요?</strong> 기존 앱을 종료하고 <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.zip">Windows용 0.2.1 ZIP</a>을 새 폴더에 풀어 실행하세요. 설정과 즐겨찾기는 유지됩니다. 바로가기를 쓰신다면 새 실행 파일로 연결해 주세요.</p>
   </article>
  </div>
  <div class="upResources">
-  <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.0">배포 기록 ↗</a>
-  <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.0/SHA256SUMS.txt">파일 확인 · SHA-256 ↓</a>
+  <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1">배포 기록 ↗</a>
+  <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt">파일 확인 · SHA-256 ↓</a>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform" rel="noreferrer">매니저 버그 제보 ↗</a>
   <a href="https://github.com/arcadiatripper/tripper-plugin-manager">GitHub ↗</a>
  </div>
 </section>
@@ -144,6 +148,9 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
   <details><summary>매니저와 플러그인은 어떻게 업데이트하나요?</summary>
    <p>매니저를 업데이트하려면 <strong>설정 → 업데이트 → 매니저 업데이트</strong>에서 <strong>업데이트 확인</strong>을 누르세요. 새 버전이 있을 때 <strong>업데이트</strong>를 선택하고 동의하면, 파일 검사를 마친 뒤 매니저만 다시 열립니다.</p>
    <p>설치된 플러그인 버전은 <strong>내 플러그인</strong>에서 확인할 수 있습니다. 새 버전이 있으면 <strong>업데이트 필요</strong> 목록에 표시됩니다. <strong>검토</strong>를 눌러 파일을 받은 뒤 직접 설치하세요.</p></details>
+  <details id="report"><summary>매니저 버그는 어디에 제보하나요?</summary>
+   <p>앱 오른쪽 아래 <strong>버그 제보</strong> 또는 <strong>설정 → 정보 → 버그 제보</strong>에서 문제가 생긴 순서와 오류 메시지를 알려 주세요. 이메일과 화면에 표시된 환경 정보는 선택 사항입니다. 동의 후 <strong>제보 보내기</strong>를 누르면 Google 설문지로 접수합니다.</p>
+   <p>앱이 열리지 않으면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform" rel="noreferrer">매니저 전용 설문지</a>를 이용하세요. 개인 파일 경로, 비밀번호, 라이선스 키는 적지 마세요.</p></details>
   <details><summary>설치한 플러그인이 보이지 않아요.</summary>
    <p>기본 경로 밖에 설치하셨다면 설정에서 <strong>폴더 추가</strong>를 누르고 해당 플러그인이 있는 폴더를 선택하세요. <strong>다시 스캔</strong>을 누르면 목록을 새로 읽습니다.</p></details>
   <details><summary>업데이터가 플러그인을 자동으로 바꾸나요?</summary>

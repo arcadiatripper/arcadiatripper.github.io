@@ -13,7 +13,8 @@
 - [Download flipper](https://arcadiatripper.com/en/flipper/#download) · [Updater](https://arcadiatripper.com/en/updater/) · [Manual](https://arcadiatripper.com/en/flipper/manual/) · [Audio guide](https://arcadiatripper.com/en/flipper/guide/)
 - [flipper 소스](https://github.com/arcadiatripper/flipper-sampler) · [tripper plugin manager 소스](https://github.com/arcadiatripper/tripper-plugin-manager)
 
-- Windows용 매니저는 ZIP 전체를 풀고 `tripper plugin manager.exe`를 실행합니다.
+- Windows 0.2.0에서 연결 오류가 나면 [0.2.1 수동 업데이트](https://arcadiatripper.com/ko/updater/#manual-update) 안내에 따라 새 폴더에 ZIP 전체를 풀고 `tripper plugin manager.exe`를 실행합니다.
+- [매니저 버그 제보](https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform)는 flipper 플러그인 제보와 별도로 접수합니다.
 - 다운로드 버튼의 [Apple 실루엣](https://icons.getbootstrap.com/icons/apple/)은 [Bootstrap Icons 1.13.1](assets/icons/Bootstrap-Icons-LICENSE.txt)을 사용합니다. [Windows 깃발](assets/icons/windows.svg)은 이 사이트용으로 그렸습니다.
 
 ## 로컬 확인
