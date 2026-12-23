@@ -447,15 +447,15 @@ a.bar__logo{color:inherit;text-decoration:none}
 <li><b>패드로 리듬을 바꿔 보세요.</b> 1번과 2번 패드를 번갈아 누르세요. 이번에는 1번을 두 번, 2번을 한 번 눌러 보세요. 같은 루프에서 다른 리듬을 만들 수 있습니다.</li></ol>
 <a href="#lazy">들으면서 직접 자르려면 레이지 찹으로 →</a></section><section class="ch" id="ch1" style="--pad:var(--hue-yellow)"><header class="ch__head"><span class="ch__num">1</span><h2>시작하기</h2></header><p class="q"><span>이 장에서</span>설치부터 첫 연주까지</p>
 <p>이 설명서는 <b>flipper 0.9.0 Beta</b>를 기준으로 합니다. 리피치, 스트레치, 그레인을 한 악기에서 쓸 수 있습니다.</p>
-<p id="manager"><b class="ph">매니저로 받기 (권장)</b> <a href="../../updater/index.html">tripper plugin manager 0.2.1</a>에서 설치된 버전을 확인하고 최신 베타를 받으세요. Mac(macOS 12.3 이상)에서는 ZIP을 풀고 앱을 엽니다. Windows에서는 ZIP을 모두 푼 뒤 같은 폴더에 있는 <code>tripper plugin manager.exe</code>를 실행하세요. .NET Framework 4.8과 WebView2 Runtime이 필요합니다.</p>
-<p><b>모든 플러그인</b>에서 <b>flipper</b>를 검색하고 <b>자세히 → 베타 다운로드</b>를 선택하세요. 같은 버전이 설치돼 있으면 <b>다시 받기</b>로 표시됩니다. 매니저가 파일 크기와 SHA-256을 확인합니다. 베타는 정식판 알림을 켜지 않아도 받을 수 있습니다.</p>
+<p id="manager"><b class="ph">매니저로 설치하기</b> <a href="../../updater/index.html">tripper plugin manager 0.2.1 빌드 26</a>을 받으세요. Windows 10·11 x64에서는 EXE를 두 번 클릭합니다. .NET Framework 4.8과 WebView2 Runtime이 필요합니다. Mac(macOS 12.3 이상)에서는 매니저 ZIP을 풀고 앱을 엽니다.</p>
+<p>곡을 저장하고 DAW와 flipper를 종료하세요. <b>모든 플러그인 → flipper → 자세히</b>를 여세요. Windows에서는 <b>설치</b> 또는 <b>업데이트</b>를 누르세요. 매니저가 파일 크기와 SHA-256을 확인합니다. 관리자 승인 요청을 확인하고 승인하면 VST3를 설치한 뒤 다시 스캔합니다. 취소하면 이전 설치가 유지됩니다.</p>
 <p><b class="ph">단독 다운로드</b> <a href="../index.html#direct">flipper만 받으셔도</a> 모든 기능을 쓸 수 있습니다. 이 경우 새 버전이 나올 때마다 다운로드 페이지에서 직접 최신 ZIP 파일을 받아 설치하세요.</p>
-<p>두 방법 모두 flipper 설치는 직접 진행합니다. 작업 중인 곡을 저장한 뒤 DAW와 flipper를 완전히 종료하고 ZIP을 푸세요. 설치 후에는 곡의 복사본으로 먼저 확인하세요.</p>
+<p><b class="ph">ZIP으로 직접 설치하기</b> 매니저에서 Mac은 <b>베타 다운로드</b> 또는 <b>다시 받기</b>, Windows는 <b>수동 다운로드</b>를 선택하세요. 매니저 없이 받은 ZIP도 같은 방법으로 설치합니다. 곡을 저장하고 DAW와 flipper를 종료한 뒤 ZIP을 푸세요. 설치 후에는 곡의 복사본으로 먼저 확인하세요.</p>
 <p><b class="ph">Mac</b>　macOS 11 이상에서 Apple Silicon과 Intel을 지원합니다. 임시 서명 상태이며 Apple 공증 전이어서 실행이 차단될 수 있습니다. <a href="https://support.apple.com/ko-kr/102445">Apple의 보안 안내</a>를 확인하세요.</p>
 <ol class="list"><li>압축을 푼 폴더에서 <code>README.txt</code>를 읽고 <code>install.command</code>를 엽니다. 현재 사용자 계정에 AU, VST3, 독립 실행 앱이 설치됩니다.</li><li>Logic Pro에서는 소프트웨어 악기 트랙을 만들고 AU를 선택하세요. VST3를 지원하는 DAW에서는 VST3를 선택합니다. 악기 목록에서 <b>tripper → flipper</b>를 찾으세요.</li><li>DAW 없이 소리를 듣거나 컨트롤러를 확인하려면 <code>~/Applications/flipper.app</code>을 여세요.</li></ol>
 <details class="deep faq"><summary>Mac 설치 위치와 이전 버전 복원</summary><div class="deep__body"><p>한 가지 형식만 쓰신다면 압축을 푼 폴더에서 해당 플러그인이나 앱을 통째로 아래 위치에 복사해도 됩니다. 물결표(~)는 사용자 홈 폴더를 뜻합니다.</p>
 <ul class="list"><li>AU　<code>~/Library/Audio/Plug-Ins/Components/flipper.component</code></li><li>VST3　<code>~/Library/Audio/Plug-Ins/VST3/flipper.vst3</code></li><li>앱　<code>~/Applications/flipper.app</code></li></ul><p>설치기가 기존 버전을 교체하면 이전 파일은 <code>~/Library/Application Support/tripper/Flipper Backups</code>에 보관됩니다. 복원하려면 먼저 DAW와 flipper를 종료하세요. 교체한 파일만 다른 곳으로 옮긴 뒤 이전 파일을 원래 위치에 돌려놓으세요. 음악 폴더와 플립 폴더는 그대로 두세요.</p></div></details>
-<p><b class="ph">Windows</b>　Windows 10·11 x64용 VST3입니다. 베타 파일은 서명되지 않았습니다.</p>
+<p><b class="ph">Windows 수동 설치</b>　Windows 10·11 x64용 VST3입니다. 베타 파일은 서명되지 않았습니다.</p>
 <ol class="list"><li>이전 버전이 설치돼 있다면 DAW를 종료한 뒤 기존 flipper.vst3 폴더를 VST3 검색 경로 밖으로 옮겨 보관하세요.</li><li>압축을 푼 <code>flipper.vst3</code> 폴더를 통째로 <code>C:\Program Files\Common Files\VST3</code>에 복사합니다. 관리자 권한을 요청할 수 있습니다.</li><li>DAW를 열고 악기 트랙에서 tripper → flipper를 선택하세요. 이전 버전이 보이면 DAW의 플러그인 관리 화면에서 flipper만 다시 스캔하세요.</li></ol>
 <p><b class="ph">시작 화면</b> 샘플을 불러오기 전에는 가운데에 카드 두 장이 보입니다.</p>
 <ul class="list"><li><b>찹할 샘플을 여기에 끌어다 놓으세요</b> 카드에 오디오 파일을 놓으면 샘플러가 열립니다. 카드를 눌러 파일을 선택해도 됩니다.</li><li><b>드럼 킷 만들기</b> 카드를 누르면 드럼 화면이 열립니다. <button class="kw" data-def="한 번 울리고 끝나는 소리입니다. 템포가 없습니다." data-en="One-shot" type="button">원샷</button> 파일을 여러 개 놓으면 1번 셀부터 차례로 채워집니다.</li></ul>

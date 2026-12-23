@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>tripper plugin manager 0.2.1 — Plug-in updater</title>
-<meta name="description" content="Manage installed plug-ins and download flipper, third-party open-source instruments and effects for Mac and Windows.">
+<meta name="description" content="Check plug-in versions and download open-source instruments and effects on Mac and Windows. Install and update flipper VST3 with the portable Windows EXE.">
 <link rel="canonical" href="https://arcadiatripper.com/en/updater/">
 <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/updater/">
 <link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/updater/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arcadiatripper.com/en/updater/">
 <meta property="og:title" content="tripper plugin manager 0.2.1 — Plug-in updater">
-<meta property="og:description" content="Manage installed plug-ins and download flipper, third-party open-source instruments and effects for Mac and Windows.">
+<meta property="og:description" content="Check plug-in versions and download open-source instruments and effects on Mac and Windows. Install and update flipper VST3 with the portable Windows EXE.">
 <meta property="og:site_name" content="arcadiatripper">
 <meta property="og:image" content="https://arcadiatripper.com/assets/updater/share-en.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../assets/css/manager-mark.css?v=20261218c">
 <link rel="stylesheet" href="../../assets/css/platforms.css?v=20261219f">
 <link rel="stylesheet" href="../../assets/css/edition.css?v=20261219h">
-<link rel="stylesheet" href="../../assets/css/updater.css?v=20261222a">
+<link rel="stylesheet" href="../../assets/css/updater.css?v=20261223b">
 <script defer src="../../assets/js/edition.js?v=20261219h"></script>
 <script defer src="../../assets/js/updater.js?v=20261219e"></script>
 <script>if(location.protocol==='https:'&&location.hostname==='arcadiatripper.com'){let el=document.createElement('script');el.src='https://www.googletagmanager.com/gtag/js?id=G-EK4GXNHFLS';document.head.append(el);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EK4GXNHFLS')}</script>
@@ -59,23 +59,25 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
   <div class="upIntro">
    <h1 id="upTitle"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><span class="managerSymbol" aria-hidden="true"></span><span><span>plugin</span> <span>manager</span></span></span></h1>
    <h2>Find and update plug-ins</h2>
-   <p>We recommend the manager for flipper. Check installed versions, get the latest beta and download third-party open-source plug-ins like Dexed and Surge&nbsp;XT.</p>
-   <div class="upRelease">Updater <b>0.2.1</b> <span>·</span> Free</div>
+   <p>Check installed versions and download open-source plug-ins like Dexed and Surge&nbsp;XT. On Windows, the manager can also install and update flipper VST3.</p>
+   <div class="upRelease">Updater <b>0.2.1</b> <span>·</span> Build 26 <span>·</span> Free</div>
    <div class="upFiles" role="group" aria-label="Download the updater">
      <a class="upFile" data-os="mac" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-macOS-universal.zip">
-      <span><b>Get for Mac</b><small>Universal · ZIP · 2.8 MB</small></span>
+      <span><b>Get for Mac</b><small>Universal · ZIP · 7.3 MB</small></span>
       <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
      </a>
-     <a class="upFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.zip">
-      <span><b>Get for Windows</b><small>x64 · ZIP · 1.8 MB</small></span>
+     <a class="upFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.exe">
+      <span><b>Get for Windows</b><small>x64 · EXE · 2.3 MB</small></span>
       <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
      </a>
    </div>
    <div class="upLinks">
-    <a href="#start">Setup and requirements ↓</a>
-    <a href="#manual-update">Windows connection fix ↓</a>
+    <a href="../../assets/updater/00-Mac-Start-KO.png" type="image/png" hreflang="ko">Mac guide (KO) ↗</a>
+    <a href="../../assets/updater/00-Windows-Start-KO.png" type="image/png" hreflang="ko">Windows guide (KO) ↗</a>
+    <a href="#start">Requirements ↓</a>
     <a href="../flipper/index.html#direct">Get flipper only ↗</a>
    </div>
+   <p class="upMigration">Double-click the Windows EXE. <a href="#manual-update">Switch from ZIP ↓</a></p>
   </div>
   <figure class="upGallery">
    <div class="upFrame">
@@ -107,9 +109,9 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
   <article id="manual-update">
    <h3 data-os="windows">Windows</h3>
    <p class="upOS">Windows 10/11 x64 · .NET Framework 4.8 · <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime ↗</a></p>
-   <p>Extract the entire ZIP to a new folder and run <strong>tripper plugin manager.exe</strong>. Keep the DLL files and the <strong>ui</strong> folder alongside it.</p>
-   <p class="upNote">This Windows build is unsigned.</p>
-   <p class="upFix"><strong>Can't connect or see an update in 0.2.0?</strong> Long paths can also prevent the old app from saving files. Quit the manager and extract the entire <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.zip">Windows 0.2.1 ZIP</a> to a new folder directly under Downloads. Open the new copy. Your settings and favorites carry over. Point any shortcuts to the new executable.</p>
+   <p>Save the <strong>single EXE</strong> wherever you want to keep it and double-click it. There is nothing to unzip or install.</p>
+   <p class="upNote">The EXE is unsigned. If SmartScreen appears, verify the source and SHA-256. Stop if the source is unclear or malware is detected.</p>
+   <p class="upFix"><strong>Using a Windows ZIP build?</strong>Make this switch manually once. Quit the manager, save the <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.exe">build 26 EXE</a> outside the old folder, run it and update any shortcuts. Your preferences and favorites stay with the same account on this PC. This also works if 0.2.0 cannot connect or show an update.</p>
   </article>
  </div>
  <div class="upResources">
@@ -127,7 +129,8 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
  <ol>
   <li>Select <strong>Open source</strong> in the sidebar. Browse by category or search for <b>Dexed</b>, <b>Surge XT</b> or <b>ZL Compressor</b>.</li>
   <li>Open <strong>Details → Download</strong> and check the format for your computer and DAW. If no verified package matches, check the developer’s website.</li>
-  <li>Check the destination and select <strong>Start download</strong>. Save your song and close your DAW. Follow the developer’s installation instructions, then select <strong>Rescan</strong>.</li>
+  <li>Select <strong>Start download</strong>. Save your work and close your DAW. On Windows, open <strong>Downloads</strong> and choose <strong>Run installer</strong> or <strong>Open ZIP</strong>. On Mac, open the file in Finder.</li>
+  <li>Follow the developer’s instructions, then choose <strong>Rescan after installation</strong> on Windows or <strong>Rescan</strong> on Mac.</li>
  </ol>
 </section>
 <section id="flipper" class="upWalk upBound" aria-labelledby="walkTitle">
@@ -135,10 +138,10 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
   <a class="upDirect" href="../flipper/index.html#direct">Get flipper only · manual updates ↗</a>
  </div>
  <ol>
-  <li>Search for <b>flipper</b> in <strong>All plugins</strong> and select <strong>Details</strong>.</li>
-  <li>Select <strong>Download beta</strong>. If you already have that version, choose <strong>Download again</strong>.</li>
-  <li>Review the file and destination, then select <strong>Start download</strong>. Open the folder icon in <strong>Downloads</strong> to find the ZIP.</li>
-  <li>Save your song and quit your DAW. Unzip the file, follow <b>README.txt</b>, then rescan your plug-ins.
+  <li>Save your work and quit your DAW. Find <b>flipper</b> in <strong>All plugins</strong> and select <strong>Details</strong>.</li>
+  <li><strong>On Windows</strong>, choose <strong>Install</strong> or <strong>Update</strong>. The manager verifies the files, requests administrator approval if needed, installs the VST3 and rescans.</li>
+  <li><strong>On Mac</strong>, choose <strong>Download beta</strong> or <strong>Download again</strong>. To install by hand on Windows, choose <strong>Manual download</strong>.</li>
+  <li>For a manual install, choose <strong>Start download</strong>, extract the ZIP, follow <b>README.txt</b> and rescan.
    <a href="../flipper/manual/index.html#ch1">Installation and recovery ↗</a></li>
  </ol>
 </section>
@@ -146,15 +149,15 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
  <h2 id="faqTitle">Questions</h2>
  <div>
   <details><summary>How do I update the manager and my plug-ins?</summary>
-   <p>For the <strong>manager</strong>, open <strong>Settings → Updates → Manager update</strong> and select <strong>Check for updates</strong>. If a new version is available, choose <strong>Update</strong> and confirm. Once the files are verified, only the manager restarts.</p>
-   <p>For <strong>plug-ins</strong>, open <strong>My plugins</strong> to see installed versions. Select <strong>Updates</strong> to find newer releases and <strong>Review</strong> to choose files. Install the downloaded plug-ins yourself.</p></details>
+   <p>For the <strong>manager</strong>, open <strong>Settings → Updates → Manager update</strong> and select <strong>Check for updates</strong>. If a new version is available, choose <strong>Update</strong> and confirm. Once the files are verified, only the manager restarts. If you have a Windows ZIP build, <a href="#manual-update">switch to the EXE manually once</a>.</p>
+   <p>Check <strong>My plugins</strong> for installed versions and <strong>Updates</strong> for new releases. On Windows, update flipper from its details screen. For other products, follow the developer’s instructions and rescan.</p></details>
   <details id="report"><summary>How can I report a manager bug?</summary>
    <p>Choose <strong>Report a bug</strong> at the bottom right or under <strong>Settings → About</strong>. Include the steps and any error message. Email and the displayed system details are optional. Agree and select <strong>Send report</strong> to submit through Google Forms.</p>
    <p>If you cannot open the app, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform" rel="noreferrer">manager report form</a>. Leave out personal paths, passwords and license keys.</p></details>
   <details><summary>Why is a plug-in missing?</summary>
    <p>For plug-ins outside the standard locations, choose <strong>Add folder</strong> in Settings and select the plug-in folder. Use <strong>Rescan</strong> to refresh the list.</p></details>
   <details><summary>Will the updater replace my plug-ins?</summary>
-   <p>No. The app checks versions and downloads only what you choose. For flipper, it checks the file size and SHA-256 before saving the ZIP. You decide when to install it.</p></details>
+   <p>Only when you choose to do so. For flipper on Windows, choose <strong>Install</strong> or <strong>Update</strong>. The manager checks the size and SHA-256 first. Cancelling administrator approval leaves the existing installation in place.</p></details>
   <details><summary>Do I need release alerts to get the beta?</summary>
    <p>No. You can get flipper 0.9.0 Beta right away. Switch on alerts in the flipper details window if you want to hear about the first stable release.</p></details>
   <details><summary>Does my plug-in list leave my computer?</summary>

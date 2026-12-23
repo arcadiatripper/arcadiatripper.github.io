@@ -23,6 +23,12 @@ html[lang=en] .updater main :is(h2,h3),.updater .upPlatforms h3 { font-family:Se
 .upIntro { min-width:0; container-type:inline-size }
 .updater .upIntro h2 { font-size:clamp(26px,2.65vw,45px); margin:clamp(24px,2.5vw,42px) 0 12px }
 .upIntro p { max-width:29em; line-height:1.7; text-wrap:pretty }
+.updater .upIntro .upMigration {
+  margin-top:6px; font-size:14px; line-height:1.7; max-width:36em; color:var(--soft)
+}
+.upMigration a { display:inline-block; font-weight:700; padding-block:3px }
+html:lang(ko) .upIntro p { word-break:keep-all; overflow-wrap:anywhere }
+html:lang(ko) .upWalk li { word-break:keep-all; overflow-wrap:anywhere }
 .upRelease { display:flex; align-items:baseline; gap:.36em; margin:1.65em 0 .64em; font-size:.9em; font-weight:700 }
 .upRelease span { color:var(--soft) }
 .upFiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
@@ -35,6 +41,11 @@ html[lang=en] .updater main :is(h2,h3),.updater .upPlatforms h3 { font-family:Se
 .upFile>svg { grid-area:1 / 2; opacity:.92 }
 .upFile small { display:block; font:400 clamp(12px,.9vw,15px)/1.38 Seed,sans-serif; margin-top:4px; letter-spacing:0 }
 .upLinks,.upResources { display:flex; flex-wrap:wrap; gap:0 clamp(18px,2vw,34px); margin-top:8px; font-size:.9em; font-weight:700 }
+.upIntro .upLinks { column-gap:clamp(12px,3cqw,20px); font-size:14px }
+@container (max-width:480px) {
+  .upIntro .upLinks { display:grid; grid-template-columns:1fr 1fr }
+  .upLinks a { justify-self:start }
+}
 .updater main :is(.upLinks a,.upResources a,.upDirect) {
   display:inline-flex; align-items:center; min-height:44px; text-decoration:none
 }
