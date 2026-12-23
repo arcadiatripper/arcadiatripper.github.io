@@ -129,7 +129,7 @@
 .readingList .thumb svg,.readingList li:last-child img{width:76%}
 .readingList .arrow{font:30px Seed,sans-serif;color:var(--blue);transition:transform .2s}
 .articles .readingList h2{margin-block:8px 11px}
-.readingList p{max-width:41em;color:var(--soft);font-size:clamp(16px,1.25vw,21px)}
+.readingList p{max-width:41em;color:var(--soft);font-size:clamp(16px,1.25vw,21px);line-height:1.68}
 .readingList a:hover h2{color:var(--blue)}
 .readingList a:hover .arrow{transform:translateX(5px)}
 @media(max-width:1000px){
@@ -177,7 +177,7 @@
  .readingList a{grid-template-columns:18% 1fr;gap:20px;align-items:start;padding:26px 0}
  .readingList .arrow{display:none}
  .articles .readingList h2{font-size:23px}
- .readingList p{font-size:15px;line-height:1.55}
+ .readingList p{font-size:15px;line-height:1.68}
  .readingList .type{font-size:12px}
 }
 @media(max-width:560px){
