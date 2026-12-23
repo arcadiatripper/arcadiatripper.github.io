@@ -4,6 +4,7 @@
   "publisher": {
     "name": "arcadiatripper",
     "brand": "tripper",
+    "artist": "RENÉ",
     "website": "https://arcadiatripper.com/",
     "githubOrg": "https://github.com/arcadiatripper",
     "contactEmail": "contact@arcadiatripper.com",
@@ -60,15 +61,17 @@
           "downloadUrl": "https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-macOS-universal.zip",
           "filename": "flipper-0.9.0-beta-macOS-universal.zip",
           "packaging": "zip",
-          "checksumVerification": "Verify against sha256SumsUrl in this release.",
+          "bytes": 47540704,
+          "sha256": "45183a6ada8dda4168013eb6971951cea1b2187fe2ad22b74e1462622dd7a42b",
           "signing": {
             "signed": true,
             "signingType": "ad-hoc",
             "appleNotarized": false,
             "firstRunNote": "macOS Gatekeeper may block first launch. Allow once via System Settings -> Privacy & Security -> Open Anyway."
           },
-          "installMethod": "manual-script-or-copy",
-          "installCommand": "Extract ZIP, review README.txt, run install.command (or copy bundles manually).",
+          "installMethod": "manager-recommended-or-manual-script",
+          "recommendedManagerProductId": "tripper-plugin-manager",
+          "installCommand": "Recommended: one-click Install/Update in tripper plugin manager 0.2.1 build 27. Manual: extract ZIP, review README.txt, run install.command.",
           "installPaths": {
             "AU": "~/Library/Audio/Plug-Ins/Components/flipper.component",
             "VST3": "~/Library/Audio/Plug-Ins/VST3/flipper.vst3",
@@ -91,7 +94,8 @@
           "downloadUrl": "https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-Windows-x64.zip",
           "filename": "flipper-0.9.0-beta-Windows-x64.zip",
           "packaging": "zip",
-          "checksumVerification": "Verify against sha256SumsUrl in this release.",
+          "bytes": 8206853,
+          "sha256": "160ec2658cf620200409d6f6b06bedf8c6cfffb9e73739508f702af796cf82d6",
           "signing": {
             "signed": false,
             "signingType": "unsigned",
@@ -113,8 +117,8 @@
       "name": "tripper plugin manager",
       "category": "AudioPluginManager",
       "version": "0.2.1",
-      "build": 26,
-      "displayVersion": "0.2.1 (Build 26)",
+      "build": 27,
+      "displayVersion": "0.2.1 (Build 27)",
       "channel": "stable",
       "free": true,
       "accountRequired": false,
@@ -129,6 +133,7 @@
         "silentOverwrite": false
       },
       "sourceRepo": "https://github.com/arcadiatripper/tripper-plugin-manager",
+      "exactBuildSource": "https://github.com/arcadiatripper/tripper-plugin-manager/tree/6270d54a02b70c7f5bedcbe3ebca11171439d622",
       "releaseNotesUrl": "https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1",
       "sha256SumsUrl": "https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt",
       "bugReportUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform",
@@ -144,16 +149,16 @@
           "downloadUrl": "https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-macOS-universal.zip",
           "filename": "tripper-plugin-manager-0.2.1-macOS-universal.zip",
           "packaging": "zip",
-          "bytes": 7301548,
-          "sha256": "09ac3601cba60a4457040d25cfc163d95a8836ae3a69863b30f5e4bf5590d744",
+          "bytes": 7389511,
+          "sha256": "623848cc8c9811ad32e82bd2c2521ee12722da5effb536a72ebf9078104fda89",
           "signing": {
             "signed": true,
             "signingType": "ad-hoc",
             "appleNotarized": false,
             "firstRunNote": "macOS Gatekeeper may block first launch. Allow once via System Settings -> Privacy & Security -> Open Anyway."
           },
-          "flipperAutoInstall": false,
-          "flipperWorkflow": "Check versions and download flipper Beta ZIP inside manager, then run install.command and Rescan."
+          "flipperAutoInstall": true,
+          "flipperWorkflow": "One-click Install, Update or Reinstall in manager: verifies official ZIP size and SHA-256, installs AU/VST3/Standalone to user account, backs up previous bundles under ~/Library/Application Support/tripper/Flipper Backups (with automatic restore on failure) and rescans. Manual download remains available."
         },
         "windows": {
           "minOs": "Windows 10",
@@ -162,8 +167,8 @@
           "downloadUrl": "https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.exe",
           "filename": "tripper-plugin-manager-0.2.1-Windows-x64.exe",
           "packaging": "portable-exe",
-          "bytes": 2256384,
-          "sha256": "500ab19b3fe5ee6c08a7195022448ea044c98b5788201893d233002a26629584",
+          "bytes": 2256896,
+          "sha256": "859a71f7d26570752606f45eebfe4b09febc678a93910c0355f6d09bf132cbf1",
           "prerequisites": [
             ".NET Framework 4.8 (preinstalled on most Windows 10/11 systems)",
             "Microsoft Edge WebView2 Runtime (preinstalled on most Windows 10/11 systems)"
@@ -175,7 +180,7 @@
             "firstRunNote": "Verify file source and SHA-256; in SmartScreen choose More info -> Run anyway."
           },
           "flipperAutoInstall": true,
-          "flipperWorkflow": "One-click Install or Update in manager with SHA-256 verification and UAC approval.",
+          "flipperWorkflow": "One-click Install or Update in manager with SHA-256 verification and UAC approval. Manual download remains available.",
           "legacyZipMigration": "Close the older Windows ZIP build first, then save and run the new portable EXE outside the old ZIP folder once."
         }
       }

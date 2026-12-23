@@ -1,12 +1,12 @@
 {
-  "name": "레네 RENÉ / arcadiatripper",
-  "short_name": "arcadiatripper",
-  "description": "a sound chef floating in space.",
+  "name": "tripper / 레네 RENÉ",
+  "short_name": "tripper",
+  "description": "모두를 위한 무료 샘플러 flipper와 오픈소스 음악 도구 · 레네 RENÉ",
   "lang": "ko",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbfbf8",
-  "theme_color": "#fbfbf8",
+  "background_color": "#eef3f7",
+  "theme_color": "#eef3f7",
   "icons": [
     {
       "src": "/assets/images/icon-192.png",

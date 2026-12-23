@@ -14,7 +14,7 @@
 - [flipper 소스](https://github.com/arcadiatripper/flipper-sampler) · [tripper plugin manager 소스](https://github.com/arcadiatripper/tripper-plugin-manager)
 - AI 에이전트·자동화용 메타데이터: [`llms.txt`](llms.txt) · [`releases/manifest.json`](releases/manifest.json)
 
-- Windows ZIP판에서는 매니저를 종료하고 [0.2.1 빌드 26 EXE](https://arcadiatripper.com/ko/updater/#manual-update)를 기존 폴더 밖에 저장해 실행하세요. [Windows 첫 실행 안내](assets/updater/00-Windows-Start-KO.png)와 [Mac 첫 실행 안내](assets/updater/00-Mac-Start-KO.png)를 다운로드 페이지에서 제공합니다.
+- Windows ZIP판에서는 매니저를 종료하고 [0.2.1 빌드 27 EXE](https://arcadiatripper.com/ko/updater/#manual-update)를 기존 폴더 밖에 저장해 실행하세요. Mac과 Windows 모두 매니저에서 flipper 바로 설치·업데이트를 지원합니다. [Windows 첫 실행 안내](assets/updater/00-Windows-Start-KO.png)와 [Mac 첫 실행 안내](assets/updater/00-Mac-Start-KO.png)를 다운로드 페이지에서 제공합니다.
 - [매니저 버그 제보](https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform)는 flipper 플러그인 제보와 별도로 접수합니다.
 - 다운로드 버튼의 [Apple 실루엣](https://icons.getbootstrap.com/icons/apple/)은 [Bootstrap Icons 1.13.1](assets/icons/Bootstrap-Icons-LICENSE.txt)을 사용합니다. [Windows 깃발](assets/icons/windows.svg)은 이 사이트용으로 그렸습니다.
 
