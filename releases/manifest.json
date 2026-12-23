@@ -180,8 +180,7 @@
             "firstRunNote": "Verify file source and SHA-256; in SmartScreen choose More info -> Run anyway."
           },
           "flipperAutoInstall": true,
-          "flipperWorkflow": "One-click Install or Update in manager with SHA-256 verification and UAC approval. Manual download remains available.",
-          "legacyZipMigration": "Close the older Windows ZIP build first, then save and run the new portable EXE outside the old ZIP folder once."
+          "flipperWorkflow": "One-click Install or Update in manager with SHA-256 verification and UAC approval. Manual download remains available."
         }
       }
     }

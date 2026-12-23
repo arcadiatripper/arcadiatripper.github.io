@@ -73,7 +73,7 @@
 .releasePlayer iframe[aria-busy=true]{visibility:hidden}
 .shelfPair,.playlist-grid,.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(35px,6vw,100px)}
 .compact-card-grid{display:grid;gap:22px}
-.artist main .nextStep{margin-top:34px}
+.artist main .nextStep{margin-top:clamp(40px,5vw,64px);padding-top:clamp(28px,3.5vw,40px)}
 .artist main .nextStep__primary:hover{text-decoration:none}
 .media-card{display:grid;grid-template-columns:29% 1fr;align-items:start;gap:7%}
 .media-card__visual>img{border-radius:9px;width:100%;aspect-ratio:1;object-fit:cover}

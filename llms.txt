@@ -44,7 +44,6 @@
 - Windows (`tripper-plugin-manager-0.2.1-Windows-x64.exe`, 2.3 MB, portable single EXE, unsigned):
   - Requires Windows 10/11 x64 (.NET Framework 4.8 & WebView2 Runtime are preinstalled on most PCs).
   - Supports one-click verified Install / Update / Reinstall for `flipper` VST3, plus Manual download.
-  - Users upgrading from an older Windows ZIP build should close the old build and save/run the new EXE outside the old ZIP folder once.
 - macOS (`tripper-plugin-manager-0.2.1-macOS-universal.zip`, 7.4 MB, macOS 12.3+, Universal, ad hoc signed / not notarized):
   - Supports one-click verified Install / Update / Reinstall for `flipper` (AU, VST3, Standalone) with automatic backup under `~/Library/Application Support/tripper/Flipper Backups/` and automatic restore on failure, plus Manual download.
 - Privacy & safety: Installed plug-in scanning runs locally only and is never uploaded. No plug-in is installed or overwritten without explicit user confirmation and SHA-256 verification.

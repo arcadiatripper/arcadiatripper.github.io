@@ -268,7 +268,7 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
  .rFoot .signature{flex-direction:column;gap:2px;margin-bottom:10px}
  .rFoot .signature .tripperMark{width:128px}
 }
-.edition :is(.prod,.rHero){isolation:isolate;position:relative;overflow-x:clip}
+.edition :is(.prod,.rHero){isolation:isolate;position:relative}
 .edition :is(.prod,.rHero)::before,.edition :is(.prod,.rHero)::after{
  content:"";z-index:-1;position:absolute;inset:0 calc(50% - 50vw);pointer-events:none;background:var(--lens)
 }
@@ -420,7 +420,7 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
 .product .pitch .release .managerShortcut { display:inline-flex; width:fit-content; align-items:center; min-height:44px; font-weight:700; color:var(--blue) }
 .product .pitch .release :is(a:hover,a:focus-visible) { text-decoration:underline; text-underline-offset:.22em }
 .product .rTail #install.downloads { max-width:none; display:block; text-align:center }
-.product .rTail #download { scroll-margin-top:calc(var(--reading-offset) + 8px); margin-bottom:clamp(25px,3vw,45px) }
+.product .rTail #download { scroll-margin-top:calc(var(--reading-offset) + 8px); margin-bottom:clamp(12px,1.5vw,18px) }
 .product .getGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,72px); max-width:1060px; margin:0 auto; text-align:left }
 .product .getGrid .getItem { display:flex; flex-direction:column; min-width:0; padding-top:19px; border-top:2px solid var(--pen); color:var(--pen); scroll-margin-top:calc(var(--reading-offset) + 10px) }
 .product .getGrid #updater { border-color:var(--blue); container-type:inline-size }
@@ -437,71 +437,68 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
 .product .getHead h3 { color:inherit; font:700 clamp(23px,2.1vw,31px)/1.23 Round,Seed,sans-serif; letter-spacing:-.045em; text-transform:none; margin:0 }
 .product .getHead>span { color:var(--blue); font:700 14px/1.4 var(--label-font); white-space:nowrap; letter-spacing:0; font-variant-numeric:tabular-nums }
 .product .rTail #install .getItem p { text-align:left; text-wrap:pretty; margin:13px 0 23px; font:400 clamp(15px,1.2vw,17px)/1.63 Seed,sans-serif; color:var(--soft); max-width:none }
-.product .getLead { margin:0 auto clamp(22px,2.5vw,34px); max-width:46em; color:var(--soft); font:400 clamp(15px,1.15vw,18px)/1.68 Seed,sans-serif; text-align:center; text-wrap:pretty }
+.product .getLead { margin:0 auto clamp(34px,3.8vw,50px); max-width:42em; color:var(--soft); font:400 clamp(15px,1.08vw,17px)/1.68 Seed,sans-serif; text-align:center; text-wrap:pretty }
 .product .getFiles { display:grid; gap:10px; margin-top:auto }
-.product .getMore { display:flex; flex-flow:row wrap; gap:0 20px; align-items:center; margin-top:9px; min-height:44px }
+.product .getMore { display:flex; flex-flow:row wrap; gap:0 20px; align-items:center; margin-top:10px; min-height:44px }
 @media(min-width:821px) {
   .product .getGrid .getItem { display:grid; grid-template-rows:auto auto 1fr auto auto; align-content:stretch }
   .product .getFiles { margin-top:0 }
 }
-/* Mobile PC-only reminder + share/copy bar */
+/* Mobile PC-only reminder + share/copy bar — quiet editorial hairline */
 .pcBanner {
   display:none; align-items:center; justify-content:space-between; gap:12px;
-  max-width:720px; margin:0 auto 22px; padding:12px 16px; border-radius:14px;
-  background:var(--glass),color-mix(in srgb,var(--ice) 35%,var(--sheet));
-  border:1px solid var(--edge); box-shadow:inset 0 1px var(--glint);
-  font:400 14px/1.5 Seed,sans-serif; color:var(--pen); text-align:left
+  margin:18px 0 6px; padding:11px 0;
+  border-block:1px solid var(--rule);
+  font:400 13.5px/1.5 Seed,sans-serif; color:var(--soft); text-align:left
 }
-.pcBanner b { font-weight:700 }
+.pcBanner>span { flex:1 1 0; min-width:0 }
+.product .pcBanner { max-width:520px; margin:0 auto 28px }
+.pcBanner b { font-weight:700; color:var(--pen) }
 .pcBanner button {
-  flex:none; min-height:44px; padding:8px 14px; border-radius:99px;
-  border:1px solid var(--edge); background:var(--sheet); color:var(--blue);
-  font:700 13.5px/1.2 Seed,sans-serif; cursor:pointer; white-space:nowrap
+  flex:none; min-height:44px; padding:0 15px; border-radius:99px;
+  border:1px solid var(--edge); background:var(--glass); color:var(--blue);
+  box-shadow:inset 0 1px var(--glint);
+  font:700 13px/1.2 Seed,sans-serif; cursor:pointer; white-space:nowrap
 }
 .pcBanner button:is(:hover,:focus-visible) { background:var(--blue); color:var(--sheet); border-color:var(--blue) }
-@media(max-width:760px) { .pcBanner { display:flex; flex-wrap:wrap } }
-/* Inline collapsible first-run & setup guides (accessible HTML replacing raw PNG-only instructions) */
-.safeStack { display:grid; gap:10px; max-width:1060px; margin:26px auto 0; text-align:left }
-.safeSteps {
-  border:1px solid var(--edge); border-radius:14px;
-  background:var(--glass),color-mix(in srgb,var(--ice) 16%,var(--sheet));
-  box-shadow:inset 0 1px var(--glint)
-}
+@media(max-width:760px) { .pcBanner { display:flex; flex-wrap:nowrap } }
+/* Inline collapsible first-run & setup guides — unified hairline editorial accordion */
+.safeStack { display:grid; gap:0; max-width:1060px; margin:clamp(32px,4vw,48px) auto 0; text-align:left; border-top:1px solid var(--rule) }
+.safeSteps { border-bottom:1px solid var(--rule); background:transparent }
 .safeSteps summary {
-  display:flex; align-items:center; justify-content:space-between; gap:14px;
-  list-style:none; cursor:pointer; padding:14px 18px; min-height:48px;
-  font:700 16px/1.4 Seed,sans-serif; color:var(--pen)
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  list-style:none; cursor:pointer; padding:17px 0; min-height:48px;
+  font:700 clamp(15.5px,1.15vw,18px)/1.45 Seed,sans-serif; color:var(--pen)
 }
 .safeSteps summary::-webkit-details-marker { display:none }
 .safeSteps summary::after { content:"+"; color:var(--blue); font:400 22px/1 system-ui; flex:none }
 .safeSteps[open] summary::after { content:"−" }
 .safeSteps summary:is(:hover,:focus-visible) { color:var(--blue) }
-.safeSteps__body { padding:0 18px 18px; border-top:1px solid var(--rule); font:400 15px/1.68 Seed,sans-serif; color:var(--soft) }
-.safeSteps__body p { margin:12px 0 0; max-width:none; text-align:left; font-size:15px; color:var(--soft) }
-.safeSteps__cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 28px; margin-top:14px }
-.safeSteps__col h4 { margin:0 0 8px; font:700 15.5px/1.4 Seed,sans-serif; color:var(--pen) }
-.safeSteps__col ol { margin:0; padding-left:1.3em; display:grid; gap:6px; color:var(--pen); font-size:14.5px; line-height:1.6 }
-.safeSteps__col .safeWarn { margin-top:10px; padding:10px 12px; border-radius:10px; background:color-mix(in srgb,var(--ice) 32%,var(--sheet)); border:1px solid var(--edge); font-size:13.5px; color:var(--pen) }
-.safeSteps__links { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:12px }
+.safeSteps__body { padding:2px 0 24px; font:400 15px/1.7 Seed,sans-serif; color:var(--soft) }
+.safeSteps__body p { margin:0 0 14px; max-width:56em; text-align:left; font-size:15px; color:var(--soft) }
+.safeSteps__cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px clamp(24px,4vw,56px); margin-top:14px }
+.safeSteps__col h4 { margin:0 0 10px; font:700 15px/1.4 Seed,sans-serif; color:var(--pen) }
+.safeSteps__col ol { margin:0; padding-left:1.3em; display:grid; gap:7px; color:var(--pen); font-size:14.5px; line-height:1.65 }
+.safeSteps__col .safeWarn { margin-top:12px; padding-left:12px; border-left:2px solid var(--rule); font-size:13.5px; color:var(--soft) }
+.safeSteps__links { display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:14px }
 .safeSteps__links a { display:inline-flex; align-items:center; min-height:44px; font:700 14px/1.3 Seed,sans-serif; color:var(--blue); text-decoration:underline; text-underline-offset:.2em }
 @media(max-width:760px) { .safeSteps__cols { grid-template-columns:1fr } }
-/* Editorial bridge card (guide closing & artist page) */
+/* Editorial closing bridge (guide closing & artist page — hairline, no promo box) */
 .nextStep {
-  margin-top:26px; padding:22px 24px; border-radius:16px;
-  background:var(--glass),color-mix(in srgb,var(--ice) 28%,var(--sheet));
-  border:1px solid var(--edge); box-shadow:inset 0 1px var(--glint),var(--glow);
+  margin-top:clamp(34px,4vw,52px); padding-top:clamp(24px,3vw,34px);
+  border-top:1px solid var(--rule);
   display:grid; gap:10px
 }
 .nextStep .tiny { color:var(--blue) }
-.nextStep h3 { margin:0; font:700 clamp(20px,2vw,26px)/1.3 Round,Seed,sans-serif; color:var(--pen) }
-.nextStep p { margin:0; color:var(--soft); font:400 15.5px/1.65 Seed,sans-serif }
-.nextStep__actions { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-top:6px }
+.nextStep h3 { margin:0; font:700 clamp(21px,2vw,28px)/1.28 Round,Seed,sans-serif; letter-spacing:-.035em; color:var(--pen); text-wrap:balance }
+.nextStep p { margin:0; max-width:44em; color:var(--soft); font:400 15.5px/1.68 Seed,sans-serif; text-wrap:pretty }
+.nextStep__actions { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; margin-top:8px }
 .nextStep__primary {
   display:inline-flex; align-items:center; min-height:44px; padding:10px 20px; border-radius:99px;
-  background:var(--pen); color:var(--sheet)!important; font:700 15px/1.2 Seed,sans-serif; text-decoration:none!important
+  background:var(--pen); color:var(--sheet)!important; font:700 14.5px/1.2 Seed,sans-serif; text-decoration:none!important
 }
 .nextStep__primary:is(:hover,:focus-visible) { background:var(--blue); color:#fff!important }
-.nextStep__secondary { display:inline-flex; align-items:center; min-height:44px; font:700 15px/1.2 Seed,sans-serif; color:var(--blue)!important; text-decoration:underline; text-underline-offset:.22em }
+.nextStep__secondary { display:inline-flex; align-items:center; min-height:44px; font:700 14.5px/1.2 Seed,sans-serif; color:var(--blue)!important; text-decoration:underline; text-underline-offset:.22em }
 .product .rTail a.getFile { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:14px; padding:15px 19px; border-radius:14px; text-decoration:none; min-width:0 }
 .product .getFile b { display:block; font:700 18px/1.38 Seed,sans-serif; letter-spacing:-.025em }
 .product .getFile small { display:block; font:400 13px/1.48 Seed,sans-serif; margin-top:5px; letter-spacing:0 }
