@@ -37,16 +37,58 @@
 
 
     <link rel="stylesheet" href="../../assets/css/global.css">
-    <link rel="stylesheet" href="../../assets/css/flipper.css?v=20261219h">
+    <link rel="stylesheet" href="../../assets/css/flipper.css?v=20261223u">
 
 
 
 
 
 
-  <title>flipper 0.9.0 Beta — tripper</title><meta name="description" content="flipper 0.9.0 Beta와 업데이터를 Mac과 Windows에서 무료로 다운로드하세요. 드럼 루프에서 비트를 만들고 기타 한 음으로 코드를 연주해 보세요."><meta property="og:title" content="flipper 0.9.0 Beta — tripper"><meta property="og:description" content="flipper 0.9.0 Beta와 업데이터를 Mac과 Windows에서 무료로 다운로드하세요. 드럼 루프에서 비트를 만들고 기타 한 음으로 코드를 연주해 보세요.">
- <link rel="stylesheet" href="../../assets/css/edition.css?v=20261223b"><script src="../../assets/js/appearance.js?v=20261219f" data-night="night" data-poster="flipper"></script>
- <script defer src="../../assets/js/edition.js?v=20261219h"></script>
+  <title>flipper 0.9.0 Beta — tripper</title><meta name="description" content="flipper 0.9.0 Beta와 tripper plugin manager를 Mac과 Windows에서 무료로 다운로드하세요. 드럼 루프에서 비트를 만들고 기타 한 음으로 코드를 연주해 보세요."><meta property="og:title" content="flipper 0.9.0 Beta — tripper"><meta property="og:description" content="flipper 0.9.0 Beta와 tripper plugin manager를 Mac과 Windows에서 무료로 다운로드하세요. 드럼 루프에서 비트를 만들고 기타 한 음으로 코드를 연주해 보세요.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "flipper",
+        "softwareVersion": "0.9.0 Beta",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Audio Sampler Plugin",
+        "operatingSystem": "macOS 11+, Windows 10, Windows 11",
+        "downloadUrl": "https://arcadiatripper.com/ko/flipper/#download",
+        "softwareHelp": "https://arcadiatripper.com/ko/flipper/manual/",
+        "releaseNotes": "https://github.com/arcadiatripper/flipper-sampler/releases/tag/v0.9.0-beta",
+        "license": "https://opensource.org/license/agpl-3.0",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Organization", "name": "tripper", "url": "https://arcadiatripper.com/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "flipper는 정말 무료인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "네. 가입이나 결제 없이 모든 기능을 무료로 쓸 수 있습니다. 후원은 선택입니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "어떤 컴퓨터와 DAW에서 쓸 수 있나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Mac은 macOS 11 이상(AU, VST3, 단독 앱), Windows는 Windows 10/11 64비트(DAW용 VST3 전용)를 지원합니다. Logic Pro에서는 AU를, Ableton Live·FL Studio·Cubase 등에서는 VST3를 선택하세요." }
+          },
+          {
+            "@type": "Question",
+            "name": "DAW에서 flipper가 보이지 않거나 실행이 차단돼요.",
+            "acceptedAnswer": { "@type": "Answer", "text": "아직 유료 인증서/Apple 공증 전 무료 베타 버전이라 처음 열 때 보안 알림이 뜰 수 있습니다. 공식 사이트에서 받은 파일이라면 Mac 시스템 설정 > 개인정보 보호 및 보안 > 그래도 열기 또는 Windows SmartScreen 추가 정보 > 실행으로 허용한 뒤 DAW 플러그인을 다시 스캔해 주세요." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+ <link rel="stylesheet" href="../../assets/css/edition.css?v=20261223u"><script src="../../assets/js/appearance.js?v=20261219f" data-night="night" data-poster="flipper"></script>
+ <script defer src="../../assets/js/edition.js?v=20261223u"></script>
  <script>if(location.protocol==='https:'&&location.hostname==='arcadiatripper.com'){let el=document.createElement('script');el.src='https://www.googletagmanager.com/gtag/js?id=G-EK4GXNHFLS';document.head.append(el);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EK4GXNHFLS')}</script><link rel="stylesheet" href="../../assets/css/brand.css?v=20261219e">
 <link rel="stylesheet" href="../../assets/css/manager-mark.css?v=20261218c">
 <link rel="stylesheet" href="../../assets/css/platforms.css?v=20261219f">
@@ -61,16 +103,16 @@ body.edition .pitch>p{font-family:IntroBody,Seed,sans-serif}
  <a class="rLogo" href="../../ko/index.html" aria-label="tripper"><span class="brandPair tripperMark" role="img" aria-label="tripper"></span></a>
  <nav aria-label="사이트 메뉴">
   <details class="pluginMenu"><summary>플러그인</summary>
-   <div class="pluginList"><div><a href="../../ko/flipper/index.html" aria-current="page"><span class="brandPair flipperMark" role="img" aria-label="flipper"></span></a><a href="../../ko/flipper/index.html#download">다운로드</a><a href="../../ko/flipper/manual/index.html">사용 설명서</a><a href="../../ko/updater/index.html">업데이터</a></div></div>
+   <div class="pluginList"><div><a href="../../ko/flipper/index.html" aria-current="page"><span class="brandPair flipperMark" role="img" aria-label="flipper"></span></a><a href="../../ko/flipper/index.html#download">다운로드</a><a href="../../ko/flipper/manual/index.html">사용 설명서</a><a href="../../ko/updater/index.html">플러그인 매니저</a></div></div>
   </details>
   <a href="../../ko/articles/index.html">아티클</a>
   <a href="../../ko/artist/index.html">레네</a>
  </nav>
- <div class="utils"><a data-lang href="../../en/flipper/index.html" lang="en">EN</a><button type="button" data-look aria-label="어두운 화면" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M9 1.5a7.5 7.5 0 0 0 0 15Z"/></svg></button><button type="button" data-pause aria-label="모션" aria-pressed="true">모션</button></div></div><i id="readline"></i></header><main id="main-content" tabindex="-1"><section class="prod" id="top"><div class="pitch">
-<h1><span aria-label="flipper" class="brandPair flipperMark" role="img"></span></h1><h2>모두를 위한 무료 샘플러</h2>
+ <div class="utils"><a data-lang href="../../en/flipper/index.html" lang="en">EN</a><button type="button" data-look aria-label="어두운 화면으로 전환" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M9 1.5a7.5 7.5 0 0 0 0 15Z"/></svg></button><button type="button" data-pause aria-label="모션" aria-pressed="true">모션</button></div></div><i id="readline"></i></header><main id="main-content" tabindex="-1"><section class="prod" id="top"><div class="pitch">
+<h1><span aria-hidden="true" class="brandPair flipperMark"></span><span class="sr-only">flipper</span></h1><h2>모두를 위한 무료 샘플러</h2>
 <p>드럼 루프 한 마디를 잘라 비트를 만들고, 기타 한 음을 길게 펼쳐 그 위에 코드를 얹어 보세요.</p>
-<div class="actions releaseActions"><a href="#download">다운로드 ↓</a><a href="../../ko/flipper/manual/index.html">매뉴얼 ↗</a><a href="https://github.com/arcadiatripper/flipper-sampler">GitHub ↗</a></div>
-<div class="release"><strong>0.9.0 Beta</strong><span>Mac Universal · AU / VST3 / 독립 실행</span><span>Windows x64 · VST3</span><a class="managerShortcut" href="../updater/index.html">매니저로 받기 (권장) ↗</a></div></div>
+<div class="actions releaseActions"><a href="#download">무료 다운로드 ↓</a><a href="../../ko/flipper/manual/index.html">사용 설명서 ↗</a><a href="https://github.com/arcadiatripper/flipper-sampler">GitHub ↗</a></div>
+<div class="release"><strong>0.9.0 Beta · 무료</strong><span>Mac (Apple Silicon·Intel) — Logic Pro 등 DAW 플러그인 · 단독 앱</span><span>Windows (64비트) — Ableton·FL Studio·Cubase 등 DAW용 악기(VST3)</span></div></div>
 <!-- Product film poster -->
 <div class="preview"><a aria-label="화면 확대" class="heroShot" href="../../assets/grain09/skin0-day_ko.webp"><img alt="flipper 샘플러 · 그레인 재생" fetchpriority="high" loading="lazy" class="shot--day" height="958" src="../../assets/grain09/skin0-day_ko.webp" width="1440"/><img alt="flipper 샘플러 · 그레인 재생" fetchpriority="high" loading="lazy" class="shot--night" height="958" src="../../assets/grain09/skin0-night_ko.webp" width="1440"/></a></div></section><section aria-labelledby="screens-title" class="band band--screens" data-tabs="" id="screens">
 <div class="shell">
@@ -124,7 +166,7 @@ body.edition .pitch>p{font-family:IntroBody,Seed,sans-serif}
 <div class="slide__body"><p class="slide__n" aria-hidden="true">샘플러 · 04 / 08</p><h3>멜로디와 DJ 필터</h3><p class="slide__text">보컬 한 음절을 골라 건반에 펼쳐 보세요. 스케일을 정해 베이스라인을 치거나 여러 음을 겹쳐 화음을 만들 수 있어요.</p><p class="slide__how">조각마다 DJ 필터가 하나씩 있습니다. 노브 하나로 저음이나 고음을 덜어 내세요.</p></div></li>
 <li class="slide" data-group="sampler" id="feature-key" aria-label="샘플러 · 05 / 08">
 <div class="slide__shot card"><img alt="flipper · 키 찾기" class="shot" height="958" loading="lazy" src="../../assets/grain09/chop-day_ko.webp" width="1440"/></div>
-<div class="slide__body"><p class="slide__n" aria-hidden="true">샘플러 · 05 / 08</p><h3>키 찾기</h3><p class="slide__text">샘플에 맞춰 기타를 치는데 음이 살짝 어긋난다면, 감지된 키 위에 마우스를 올려 보세요. 반음보다 작은 차이도 센트 단위로 확인할 수 있어요.</p><p class="slide__how">자체 개발한 분석기(MIT)는 음높이 분포를 Albrecht–Shanahan 키 프로필과 비교합니다. 조성이 알려진 루프 158개로 다듬었고, 음높이가 없는 타악기에는 키를 붙이지 않습니다.</p></div></li>
+<div class="slide__body"><p class="slide__n" aria-hidden="true">샘플러 · 05 / 08</p><h3>키 찾기</h3><p class="slide__text">샘플에 맞춰 기타를 치는데 음이 살짝 어긋난다면, 감지된 키 위에 마우스를 올려 보세요. 반음보다 작은 차이도 센트 단위로 확인할 수 있어요.</p><p class="slide__how">음높이가 있는 악기 샘플의 키를 자동으로 찾아 줍니다. 드럼처럼 음높이가 없는 타악기에는 억지로 키를 붙이지 않아요.</p></div></li>
 <li class="slide" data-group="sampler" id="feature-crisp" aria-label="샘플러 · 06 / 08">
 <div class="slide__shot card"><img alt="flipper · 또렷하게" class="shot" height="958" loading="lazy" src="../../assets/grain09/chop-night_ko.webp" width="1440"/></div>
 <div class="slide__body"><p class="slide__n" aria-hidden="true">샘플러 · 06 / 08</p><h3>또렷하게</h3><p class="slide__text">드럼 브레이크를 늘리면 스네어 첫 타격이 무뎌질 때가 있죠. 스트레치에서 ‘또렷하게’를 켜면 첫 타격은 원래 소리로 살리고 그 뒤를 늘립니다.</p><p class="slide__how">DAW 템포를 켜면 스트레치는 곡의 템포 변화를 따라갑니다. 리피치는 켜는 순간 한 번만 맞춥니다.</p></div></li>
@@ -266,38 +308,98 @@ body.edition .pitch>p{font-family:IntroBody,Seed,sans-serif}
 </section>
 <section id="install" class="downloads" aria-labelledby="download">
 <h2 id="download">다운로드</h2>
+<p class="getLead">매니저는 필수가 아닙니다. <strong>Windows</strong>에서는 매니저로 버튼 한 번에 설치·업데이트할 수 있고, <strong>Mac</strong>에서는 flipper만 바로 받아도 모든 기능을 쓸 수 있어요.</p>
+<div class="pcBanner" role="note"><span><b>컴퓨터(Mac · Windows)용 무료 악기</b>입니다. 나중에 PC에서 바로 받으려면 주소를 복사해 두세요.</span><button type="button" data-copy-link="https://arcadiatripper.com/ko/flipper/#download">링크 복사하기</button></div>
 <div class="getGrid">
 <article class="getItem" id="updater" aria-labelledby="getManager">
-<div class="getRoute">매니저로 받기 <b>권장</b></div>
-<div class="getHead"><h3 id="getManager"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><span class="managerSymbol" aria-hidden="true"></span><span><span>plugin</span> <span>manager</span></span></span></h3><span>0.2.1 · 빌드 26</span></div>
-<p>Windows에서는 매니저 EXE 하나를 열어 flipper VST3를 설치하거나 업데이트하세요. Mac에서는 매니저에서 최신 베타를 받은 뒤 직접 설치하세요.</p>
+<div class="getRoute">매니저로 받기 <b>Windows 권장</b></div>
+<div class="getHead"><h3 id="getManager"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><span class="managerSymbol" aria-hidden="true"></span><span><span>plugin</span> <span>manager</span></span></span></h3><span>0.2.1 · 무료</span></div>
+<p>Windows에서는 매니저를 열어 버튼 한 번으로 flipper를 설치하고 업데이트하세요. 무료 오픈소스 가상악기·이펙트 700여 종도 함께 받을 수 있습니다. (Mac에서는 업데이트 확인과 다운로드에 유용하며, 설치는 직접 진행합니다.)</p>
 <div class="getFiles">
-<a class="getFile" data-os="mac" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-macOS-universal.zip"><span><b>Mac용 매니저</b><small>macOS 12.3+ · Universal · ZIP</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
-<a class="getFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.exe"><span><b>Windows용 매니저</b><small>Windows 10/11 x64 · WebView2 · EXE</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
+<a class="getFile" data-os="mac" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-macOS-universal.zip"><span><b>Mac용 매니저</b><small>macOS 12.3 이상 (모든 Mac) · ZIP · 7.3 MB</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
+<a class="getFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.exe"><span><b>Windows용 매니저</b><small>Windows 10·11 (64비트) · 바로 실행 EXE · 2.3 MB</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
 </div>
-<div class="getMore"><a href="../../assets/updater/00-Windows-Start-KO.png" type="image/png" hreflang="ko">Windows 첫 실행 안내</a><a href="../updater/index.html#start">매니저 사용법</a><a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt" aria-label="tripper plugin manager SHA-256">SHA-256</a><a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1">배포 기록 ↗</a></div>
+<div class="getMore"><a href="../updater/index.html">매니저 자세히 보기</a><a href="../updater/index.html#start">실행 안내</a></div>
 </article>
 <article class="getItem" id="direct" aria-labelledby="getFlipper">
-<div class="getRoute">flipper만 받기 <b>수동 업데이트</b></div>
-<div class="getHead"><h3 id="getFlipper"><span class="brandPair flipperMark" role="img" aria-label="flipper"></span></h3><span>0.9.0 Beta</span></div>
-<p>매니저 없이도 모든 기능을 쓸 수 있습니다. 업데이트할 때는 이 페이지에서 최신 ZIP을 직접 받아 설치하세요.</p>
+<div class="getRoute">flipper만 바로 받기 <b>Mac 빠른 시작 · 수동 업데이트</b></div>
+<div class="getHead"><h3 id="getFlipper"><span class="brandPair flipperMark" aria-hidden="true"></span><span class="sr-only">flipper</span></h3><span>0.9.0 Beta · 무료</span></div>
+<p>매니저 없이도 모든 기능을 쓸 수 있습니다. Windows에서는 DAW(작곡 프로그램) 안에서 여는 악기(VST3)로 동작하며, 새 버전이 나오면 이 페이지에서 직접 받아 교체하세요.</p>
 <div class="getFiles">
-<a class="getFile" data-os="mac" href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-macOS-universal.zip"><span><b>Mac용 flipper</b><small>macOS 11+ · AU / VST3 / 앱 · ZIP</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
-<a class="getFile" data-os="windows" href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-Windows-x64.zip"><span><b>Windows용 flipper</b><small>Windows 10/11 x64 · VST3 · ZIP</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
+<a class="getFile" data-os="mac" href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-macOS-universal.zip"><span><b>Mac용 flipper</b><small>macOS 11 이상 (모든 Mac) · AU / VST3 / 단독 앱 · ZIP</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
+<a class="getFile" data-os="windows" href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-Windows-x64.zip"><span><b>Windows용 flipper</b><small>Windows 10·11 (64비트) · DAW용 VST3 · ZIP</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
 </div>
-<div class="getMore"><a href="../../ko/flipper/manual/index.html#ch1">설치 방법</a><a href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/SHA256SUMS.txt" aria-label="flipper SHA-256">SHA-256</a><a href="https://github.com/arcadiatripper/flipper-sampler/releases/tag/v0.9.0-beta">배포 기록 ↗</a></div>
+<div class="getMore"><a href="../../ko/flipper/manual/index.html#ch1">설치·삭제 방법</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform" target="_blank" rel="noopener noreferrer">버그 제보 ↗</a></div>
 </article>
 </div>
-<div class="getNote"><p>두 제품 모두 Mac은 Apple Silicon과 Intel을 지원하는 공증 전 빌드이며, Windows는 서명되지 않은 빌드입니다. 운영체제가 실행을 차단할 수 있습니다.</p>
-<p>중요한 곡은 복사본에서 먼저 확인하세요. 첫 프로젝트에는 44.1 kHz 또는 48 kHz를 권장합니다.</p></div>
+<div class="safeStack">
+ <details class="safeSteps">
+  <summary>처음 열 때 Mac·Windows 보안 경고가 뜨나요? (3단계 해결 안내)</summary>
+  <div class="safeSteps__body">
+   <p>아직 유료 개발자 인증서와 Apple 공증을 적용하지 않은 무료 베타 버전이라, 처음 실행할 때 운영체제가 확인 메시지를 띄울 수 있습니다. 공식 홈페이지(<code>arcadiatripper.com</code>)에서 받은 파일이라면 아래 순서대로 이 앱만 안전하게 허용할 수 있어요.</p>
+   <div class="safeSteps__cols">
+    <div class="safeSteps__col">
+     <h4>Mac (macOS)</h4>
+     <ol>
+      <li>압축을 풀고 앱(또는 <code>install.command</code>)을 한 번 열어 보세요. 확인되지 않은 개발자 알림이 뜨면 창을 닫습니다.</li>
+      <li>화면 왼쪽 위 <strong>Apple 메뉴 → 시스템 설정 → 개인정보 보호 및 보안</strong>으로 들어가 아래쪽 ‘보안’ 항목을 찾으세요.</li>
+      <li>차단된 항목 옆의 <strong>그래도 열기</strong>를 누르고, 확인 창에서 <strong>열기</strong>(필요 시 Mac 암호 입력)를 선택하세요.</li>
+     </ol>
+     <p class="safeWarn">손상되었다거나 Mac을 손상시킨다는 경고가 뜨면 열지 마세요. ‘그래도 열기’ 버튼은 실행 시도 후 약 1시간 동안 표시됩니다.</p>
+    </div>
+    <div class="safeSteps__col">
+     <h4>Windows (SmartScreen)</h4>
+     <ol>
+      <li>‘Windows의 PC 보호’ 파란 창이 뜨면 왼쪽의 <strong>추가 정보</strong>를 누르세요.</li>
+      <li>표시된 파일 이름이 공식 배포 파일명(<code>tripper-plugin-manager-0.2.1-Windows-x64.exe</code>)과 같은지 확인하세요.</li>
+      <li>공식 사이트에서 받은 파일이 맞을 때만 아래 <strong>실행</strong> 버튼을 누르세요.</li>
+     </ol>
+     <p class="safeWarn">악성 프로그램이 감지되거나 출처가 불분명하면 실행하지 마세요. 백신 보안 기능은 끄지 마세요.</p>
+    </div>
+   </div>
+   <div class="safeSteps__links">
+    <a href="../../assets/updater/00-Mac-Start-KO.png" target="_blank" rel="noopener noreferrer">Mac 그림 안내 보기 ↗</a>
+    <a href="../../assets/updater/00-Windows-Start-KO.png" target="_blank" rel="noopener noreferrer">Windows 그림 안내 보기 ↗</a>
+   </div>
+  </div>
+ </details>
+ <details class="safeSteps">
+  <summary>설치 후 DAW에서 여는 법 · 고급 파일 검증 (SHA-256)</summary>
+  <div class="safeSteps__body">
+   <div class="safeSteps__cols">
+    <div class="safeSteps__col">
+     <h4>DAW에서 flipper 찾기</h4>
+     <ol>
+      <li>설치 전후로 DAW를 한 번 완전히 닫았다가 다시 여세요.</li>
+      <li><strong>Logic Pro (Mac)</strong>: 소프트웨어 악기 트랙 생성 → <strong>AU Instruments → tripper → flipper</strong> 선택.</li>
+      <li><strong>Ableton Live · FL Studio · Cubase · REAPER 등</strong>: 악기 플러그인 목록(VST3)에서 <strong>tripper → flipper</strong> 선택.</li>
+     </ol>
+    </div>
+    <div class="safeSteps__col">
+     <h4>파일 무결성 확인 (고급 사용자용)</h4>
+     <p>공식 GitHub 릴리스에서 원본 변경 기록과 SHA-256 체크섬을 직접 대조할 수 있습니다.</p>
+     <div class="safeSteps__links">
+      <a href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">flipper SHA-256 ↗</a>
+      <a href="https://github.com/arcadiatripper/flipper-sampler/releases/tag/v0.9.0-beta" target="_blank" rel="noopener noreferrer">flipper 배포 기록 ↗</a>
+      <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">매니저 SHA-256 ↗</a>
+      <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer">매니저 배포 기록 ↗</a>
+     </div>
+    </div>
+   </div>
+  </div>
+ </details>
+</div>
+<div class="getNote"><p>베타 버전이므로 작업 중인 중요한 곡은 복사본에서 먼저 시험해 보세요.</p></div>
 </section>
 <section id="docs"><a href="../../ko/flipper/manual/index.html"><span>flipper 사용 설명서</span><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 20 20" width="20"><path d="M4 16 16 4M5 4h11v11"></path></svg></a><a href="../../ko/flipper/guide/index.html"><span>샘플러란 무엇인가</span><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 20 20" width="20"><path d="M4 16 16 4M5 4h11v11"></path></svg></a></section>
 <section id="faq"><h2>자주 묻는 질문</h2>
-<details><summary>flipper는 어떻게 업데이트하나요?</summary><p>보내 주신 제보를 반영해 베타를 꾸준히 개선합니다. <a href="../updater/index.html#flipper">tripper plugin manager</a>에서 최신 베타를 받는 방법을 권장합니다. 같은 버전이 설치되어 있다면 <strong>다시 받기</strong>를 누르세요. 매니저가 파일을 검증하면 곡을 저장하고 DAW를 종료한 뒤 직접 설치하세요. <a href="#direct">flipper만 받으신 경우</a>에는 이 페이지에서 새 파일을 직접 확인하고 설치하셔야 합니다.</p></details>
+<details><summary>flipper는 어떻게 업데이트하나요?</summary><p>업데이트 전에는 곡을 저장하고 DAW를 꼭 종료해 주세요. <a href="../updater/index.html#flipper">tripper plugin manager</a>를 쓰면 <strong>Windows</strong>에서는 ‘업데이트’ 버튼으로 바로 교체할 수 있고, <strong>Mac</strong>에서는 최신 베타를 내려받은 뒤 기존처럼 설치하시면 됩니다(버전 숫자가 같을 때는 ‘다시 받기’를 누르세요). <a href="#direct">flipper만 받으신 경우</a>에는 이 페이지에서 최신 ZIP을 직접 받아 설치해 주세요.</p></details>
+<details><summary>DAW에서 flipper가 보이지 않거나 실행이 차단돼요.</summary><p>먼저 위의 <strong>보안 경고 3단계 해결 안내</strong>대로 Mac 또는 Windows에서 앱 실행을 허용했는지 확인해 주세요. Windows는 <code>C:\Program Files\Common Files\VST3\flipper.vst3</code> 폴더 전체가 들어 있어야 하며, 설치 후에는 DAW의 플러그인 관리 화면에서 다시 스캔해 주세요. 자세한 설치·복원 경로는 <a href="manual/index.html#ch1">설명서 1장</a>과 <a href="manual/index.html#ch9">9장 문제 해결</a>에서 볼 수 있습니다.</p></details>
+<details id="bug-report"><summary>오류나 버그를 제보하고 싶어요.</summary><p>flipper가 정상적으로 열린다면 플러그인 화면 오른쪽 아래의 <strong>버그 제보</strong> 버튼으로 바로 보낼 수 있습니다. DAW에서 보이지 않거나 실행이 막혀 플러그인을 열 수 없다면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform" target="_blank" rel="noopener noreferrer">flipper 버그 제보 설문지 ↗</a>로 알려 주세요. 개인 파일 경로, 비밀번호, 라이선스 키는 적지 마세요. (매니저 앱 오류는 <a href="../updater/index.html#report">매니저 전용 제보</a>에서 별도로 받습니다.)</p></details>
 <details><summary>정말 무료인가요?</summary><p>네. 가입이나 결제 없이 모든 기능을 쓸 수 있습니다. 후원은 선택입니다.</p></details>
 <details><summary>flipper로 만든 곡을 발매해도 되나요?</summary><p>네. flipper를 사용했다는 이유로 곡에 오픈소스 라이선스가 적용되지는 않습니다. 다른 사람의 녹음이나 샘플을 썼다면 해당 음원의 이용 조건을 확인하세요.</p></details>
-<details><summary>어떤 컴퓨터와 DAW에서 쓸 수 있나요?</summary><p>Mac은 macOS 11 이상, Windows는 10·11 x64용입니다. Logic Pro의 소프트웨어 악기 트랙에는 AU를, Ableton Live, FL Studio, Cubase처럼 VST3를 지원하는 DAW에는 악기용 VST3를 선택하세요.</p></details>
-<details><summary>설치할 때 확인할 점이 있나요?</summary><p>곡을 저장하고 DAW를 종료하세요. Windows 매니저에서 설치할 때는 압축을 풀 필요가 없습니다. <a href="manual/index.html#ch1">설명서 1장</a>에서 Mac과 Windows 설치 경로를 확인하실 수 있습니다.</p></details>
+<details><summary>어떤 컴퓨터와 DAW에서 쓸 수 있나요?</summary><p>Mac은 macOS 11 이상(AU · VST3 · 단독 앱), Windows는 10·11 64비트(DAW용 VST3)를 지원합니다. Logic Pro의 소프트웨어 악기 트랙에는 AU를, Ableton Live, FL Studio, Cubase처럼 VST3를 지원하는 DAW에는 악기용 VST3를 선택하세요.</p></details>
+<details><summary>설치할 때 확인할 점이 있나요?</summary><p>곡을 저장하고 DAW를 종료하세요. Windows 매니저에서 설치할 때는 압축을 풀 필요가 없습니다. <a href="manual/index.html#ch1">설명서 1장</a>에서 Mac과 Windows 설치·삭제 경로를 확인하실 수 있습니다.</p></details>
 <details><summary>다른 악기에서도 같은 드럼 킷을 쓸 수 있나요?</summary><p>다른 샘플러로 옮길 때는 셀마다 WAV 파일을 내보내세요. flipper에서 샘플과 셀 설정을 함께 다시 불러오려면 .flipkit으로 저장하세요.</p></details>
 <details><summary>건반을 눌렀는데 다른 소리가 나요.</summary><p>먼저 찹과 드럼 중 어디에 불이 켜져 있는지 확인하세요. 기본 설정에서 C3(MIDI 60)는 찹의 첫 슬라이스 또는 드럼의 첫 셀을 연주합니다.</p></details>
 <details><summary>코드를 가져와서 다른 악기를 만들어도 되나요?</summary><p>네. tripper가 작성한 코드는 <a href="#opensource">MIT 라이선스</a>에 따라 저작권 표시와 허가문을 함께 두고 활용할 수 있습니다. 외부 라이브러리를 함께 쓸 때는 각 라이선스도 확인하세요.</p></details>

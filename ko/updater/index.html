@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>tripper plugin manager 0.2.1 — 플러그인 업데이터</title>
-<meta name="description" content="Mac과 Windows에서 플러그인 버전을 확인하고 오픈소스 악기와 이펙트를 받으세요. Windows에서는 포터블 EXE로 flipper VST3를 설치하고 업데이트할 수 있습니다.">
+<title>tripper plugin manager 0.2.1 — 무료 플러그인 매니저</title>
+<meta name="description" content="flipper 설치·업데이트부터 Dexed, Surge XT 같은 무료 오픈소스 가상악기·이펙트 700여 종 탐색까지. Mac과 Windows에서 무료로 쓸 수 있는 tripper plugin manager입니다.">
 <link rel="canonical" href="https://arcadiatripper.com/ko/updater/">
 <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/updater/">
 <link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/updater/">
 <link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/updater/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arcadiatripper.com/ko/updater/">
-<meta property="og:title" content="tripper plugin manager 0.2.1 — 플러그인 업데이터">
-<meta property="og:description" content="Mac과 Windows에서 플러그인 버전을 확인하고 오픈소스 악기와 이펙트를 받으세요. Windows에서는 포터블 EXE로 flipper VST3를 설치하고 업데이트할 수 있습니다.">
+<meta property="og:title" content="tripper plugin manager 0.2.1 — 무료 플러그인 매니저">
+<meta property="og:description" content="flipper 설치·업데이트부터 Dexed, Surge XT 같은 무료 오픈소스 가상악기·이펙트 700여 종 탐색까지. Mac과 Windows에서 무료로 쓸 수 있는 tripper plugin manager입니다.">
 <meta property="og:site_name" content="arcadiatripper">
 <meta property="og:image" content="https://arcadiatripper.com/assets/updater/share-ko.png">
 <meta property="og:image:width" content="1200">
@@ -24,14 +24,50 @@
 <meta name="theme-color" content="#eef3f7">
 <link rel="icon" href="../../assets/images/favicon.ico">
 <link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "tripper plugin manager",
+      "softwareVersion": "0.2.1",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS 12.3+, Windows 10/11 x64",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://arcadiatripper.com/ko/updater/",
+      "downloadUrl": "https://arcadiatripper.com/ko/updater/#download",
+      "releaseNotes": "https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1",
+      "sameAs": "https://github.com/arcadiatripper/tripper-plugin-manager",
+      "publisher": { "@type": "Organization", "name": "arcadiatripper", "url": "https://arcadiatripper.com/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "매니저와 플러그인은 어떻게 업데이트하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "매니저는 설정 → 업데이트 → 매니저 업데이트에서 업데이트 확인을 눌러 갱신합니다. Windows용 flipper는 상세 화면에서 버튼 한 번으로 업데이트할 수 있으며, Mac과 다른 오픈소스 플러그인은 안내에 따라 설치한 뒤 다시 스캔하면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "매니저가 내 플러그인을 마음대로 바꾸거나 목록을 외부로 보내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 사용자가 직접 설치나 업데이트를 선택했을 때만 파일 크기와 SHA-256을 검증해 진행합니다. 설치된 플러그인 목록은 내 컴퓨터 안에서만 확인하며 외부로 전송하지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="../../assets/js/appearance.js?v=20261219f" data-night="night" data-poster="updater"></script>
 <link rel="preload" href="../../assets/fonts/site-bold.woff2?v=20261219h" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/brand.css?v=20261219e">
 <link rel="stylesheet" href="../../assets/css/manager-mark.css?v=20261218c">
 <link rel="stylesheet" href="../../assets/css/platforms.css?v=20261219f">
-<link rel="stylesheet" href="../../assets/css/edition.css?v=20261219h">
-<link rel="stylesheet" href="../../assets/css/updater.css?v=20261223c">
-<script defer src="../../assets/js/edition.js?v=20261219h"></script>
+<link rel="stylesheet" href="../../assets/css/edition.css?v=20261223u">
+<link rel="stylesheet" href="../../assets/css/updater.css?v=20261223u">
+<script defer src="../../assets/js/edition.js?v=20261223u"></script>
 <script defer src="../../assets/js/updater.js?v=20261219e"></script>
 <script>if(location.protocol==='https:'&&location.hostname==='arcadiatripper.com'){let el=document.createElement('script');el.src='https://www.googletagmanager.com/gtag/js?id=G-EK4GXNHFLS';document.head.append(el);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EK4GXNHFLS')}</script>
 <style id="intro-fonts">
@@ -47,37 +83,41 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
  <a class="rLogo" href="../../ko/index.html" aria-label="tripper"><span class="brandPair tripperMark" role="img" aria-label="tripper"></span></a>
  <nav aria-label="사이트 메뉴">
   <details class="pluginMenu"><summary>플러그인</summary>
-   <div class="pluginList"><div><a href="../../ko/flipper/index.html"><span class="brandPair flipperMark" role="img" aria-label="flipper"></span></a><a href="../../ko/flipper/index.html#download">다운로드</a><a href="../../ko/flipper/manual/index.html">사용 설명서</a><a href="../../ko/updater/index.html" aria-current="page">업데이터</a></div></div>
+   <div class="pluginList"><div><a href="../../ko/flipper/index.html"><span class="brandPair flipperMark" role="img" aria-label="flipper"></span></a><a href="../../ko/flipper/index.html#download">다운로드</a><a href="../../ko/flipper/manual/index.html">사용 설명서</a><a href="../../ko/updater/index.html" aria-current="page">플러그인 매니저</a></div></div>
   </details>
   <a href="../../ko/articles/index.html">아티클</a>
   <a href="../../ko/artist/index.html">레네</a>
  </nav>
- <div class="utils"><a data-lang href="../../en/updater/index.html" lang="en">EN</a><button type="button" data-look aria-label="어두운 화면" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M9 1.5a7.5 7.5 0 0 0 0 15Z"/></svg></button><button type="button" data-pause aria-label="모션" aria-pressed="true">모션</button></div></div><i id="readline"></i></header>
+ <div class="utils"><a data-lang href="../../en/updater/index.html" lang="en">EN</a><button type="button" data-look aria-label="어두운 화면으로 전환" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M9 1.5a7.5 7.5 0 0 0 0 15Z"/></svg></button><button type="button" data-pause aria-label="모션" aria-pressed="true">모션</button></div></div><i id="readline"></i></header>
 <main id="main-content" tabindex="-1">
 <section id="download" class="upHero" aria-labelledby="upTitle">
  <div class="upBound">
   <div class="upIntro">
    <h1 id="upTitle"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><span class="managerSymbol" aria-hidden="true"></span><span><span>plugin</span> <span>manager</span></span></span></h1>
-   <h2>플러그인 관리와 다운로드</h2>
-   <p>tripper plugin manager로 tripper의 모든 플러그인을 관리하고, Dexed, Surge&nbsp;XT 같은 오픈소스 가상악기와 이펙트도 받으세요.</p>
-   <div class="upRelease">업데이터 <b>0.2.1</b> <span>·</span> 빌드 26 <span>·</span> 무료</div>
-   <div class="upFiles" role="group" aria-label="업데이터 다운로드">
+   <h2>플러그인 설치와 관리, 한곳에서</h2>
+   <p>tripper의 플러그인은 물론, Dexed·Surge&nbsp;XT 같은 무료 오픈소스 가상악기와 이펙트 700여 종을 한곳에서 찾아 받고 버전을 관리하세요.</p>
+   <div class="upRelease">매니저 <b>0.2.1</b> <span>·</span> 빌드 26 <span>·</span> 무료</div>
+   <div class="upFiles" role="group" aria-label="플러그인 매니저 다운로드">
      <a class="upFile" data-os="mac" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-macOS-universal.zip">
-      <span><b>Mac용 받기</b><small>Universal · ZIP · 7.3 MB</small></span>
+      <span><b>Mac용 받기</b><small>macOS 12.3 이상 (모든 Mac) · ZIP · 7.3 MB</small></span>
       <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
      </a>
      <a class="upFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.exe">
-      <span><b>Windows용 받기</b><small>x64 · EXE · 2.3 MB</small></span>
+      <span><b>Windows용 받기</b><small>Windows 10·11 (64비트) · 바로 실행 EXE · 2.3 MB</small></span>
       <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
      </a>
    </div>
-   <div class="upLinks">
-    <a href="../../assets/updater/00-Mac-Start-KO.png" type="image/png" hreflang="ko">Mac 안내 ↗</a>
-    <a href="../../assets/updater/00-Windows-Start-KO.png" type="image/png" hreflang="ko">Windows 첫 실행 안내 ↗</a>
-    <a href="#start">실행 환경 ↓</a>
-    <a href="../flipper/index.html#direct">flipper만 받기 ↗</a>
+   <div class="pcBanner" role="note">
+    <span><b>컴퓨터에서 여는 앱입니다.</b> 모바일에서는 링크를 복사해 PC로 보내 두세요.</span>
+    <button type="button" data-copy-link data-copied="링크를 복사했어요">링크 복사</button>
    </div>
-   <p class="upMigration">Windows에서는 EXE를 두 번 클릭하세요. <a href="#manual-update">ZIP판에서 옮기기 ↓</a></p>
+   <div class="upLinks">
+    <a href="#first-run">첫 실행 보안 경고 안내 ↓</a>
+    <a href="#start">실행 방법 ↓</a>
+    <a href="#open-source">오픈소스 700여 종 ↓</a>
+    <a href="../flipper/index.html#direct">매니저 없이 flipper만 받기 ↗</a>
+   </div>
+   <p class="upMigration">Windows에서는 받은 EXE를 두 번 클릭해 바로 여세요. <a href="#manual-update">예전 ZIP판에서 옮기는 법 ↓</a></p>
   </div>
   <figure class="upGallery">
    <div class="upFrame">
@@ -87,8 +127,8 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
     </a>
     <div class="upChooser" role="group" aria-label="앱 화면 고르기" hidden>
      <button type="button" aria-pressed="true" aria-controls="upScreen" data-scene="catalog" data-alt="모든 플러그인 목록 맨 위에 있는 flipper Beta" data-tip="악기와 이펙트를 이름이나 제작자로 검색하세요.">목록</button>
-     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="opensource" data-alt="오픈소스 목록에서 선택한 Dexed의 버전과 다운로드 버튼" data-tip="오픈소스 목록에서 Dexed를 선택한 화면입니다.">오픈소스</button>
-     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="detail" data-alt="flipper 상세 정보와 베타 다운로드 버튼" data-tip="상세 화면에서 베타 다운로드를 선택하세요.">flipper</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="opensource" data-alt="오픈소스 목록에서 선택한 Dexed의 버전과 다운로드 버튼" data-tip="오픈소스 목록에서 Dexed 등 700여 종을 바로 찾을 수 있어요.">오픈소스</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="detail" data-alt="flipper 상세 정보와 베타 다운로드 버튼" data-tip="Windows에서는 설치·업데이트, Mac에서는 베타 다운로드를 선택하세요.">flipper</button>
      <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="save" data-alt="버전, ZIP 파일 이름과 저장 위치를 보여 주는 다운로드 확인 창" data-tip="저장 위치를 확인하고 다운로드를 시작하세요.">파일 확인</button>
      <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="report" data-alt="문제 설명과 선택 항목, 전송 동의란이 있는 매니저 버그 제보 창" data-tip="오른쪽 아래 버그 제보에서 문제를 알려 주세요.">제보</button>
     </div>
@@ -97,70 +137,133 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
   </figure>
  </div>
 </section>
+<section class="upHighlights upBound" aria-label="주요 특징">
+ <div class="upHighlights__grid">
+  <div class="upHighlights__card">
+   <b>flipper 설치와 업데이트</b>
+   <p>Windows에서는 버튼 한 번으로 설치하고 업데이트합니다. Mac에서는 새 버전을 확인하고 바로 내려받을 수 있어요.</p>
+  </div>
+  <div class="upHighlights__card">
+   <b>무료 오픈소스 700여 종</b>
+   <p>Dexed, Surge&nbsp;XT, ZL Compressor 등 검증된 오픈소스 가상악기와 이펙트를 검색하고 받을 수 있어요.</p>
+  </div>
+  <div class="upHighlights__card">
+   <b>내 PC에서만 목록 확인</b>
+   <p>설치된 플러그인 목록은 외부로 보내지 않습니다. 사용자가 직접 고른 작업만 확인을 거쳐 진행해요.</p>
+  </div>
+ </div>
+</section>
 <section id="start" class="upGuide upBound" aria-labelledby="startTitle">
- <h2 id="startTitle">업데이터 시작하기</h2>
+ <h2 id="startTitle">매니저 시작하기</h2>
  <div class="upPlatforms">
   <article>
    <h3 data-os="mac">Mac</h3>
-   <p class="upOS">macOS 12.3 이상 · Apple Silicon 및 Intel</p>
-   <p>ZIP을 풀고 <strong>tripper plugin manager.app</strong>을 여세요. 자주 쓰신다면 응용 프로그램 폴더로 옮겨 두세요.</p>
-   <p class="upNote">이 버전은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다.</p>
+   <p class="upOS">macOS 12.3 이상 · Apple Silicon 및 Intel Mac 모두 지원</p>
+   <p>ZIP 파일을 풀고 <strong>tripper plugin manager.app</strong>을 여세요. 자주 쓰신다면 응용 프로그램 폴더로 옮겨 두면 편합니다.</p>
+   <p class="upNote">Apple 유료 공증을 거치지 않은 무료 배포판이라 처음 열 때 보안 안내가 뜰 수 있어요. 아래 ‘첫 실행 보안 경고 안내’를 따라 한 번만 허용해 주세요.</p>
   </article>
   <article id="manual-update">
    <h3 data-os="windows">Windows</h3>
-   <p class="upOS">Windows 10/11 x64 · .NET Framework 4.8 · <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 런타임 ↗</a></p>
-   <p>받은 <strong>EXE 파일 하나</strong>를 원하는 곳에 두고 두 번 클릭하세요. 압축을 풀거나 매니저를 설치할 필요가 없습니다.</p>
-   <p class="upNote">이 EXE는 미서명입니다. SmartScreen 경고가 뜨면 출처와 SHA-256을 확인하세요. 출처가 불분명하거나 악성 프로그램이 감지되면 실행하지 마세요.</p>
+   <p class="upOS">Windows 10 · 11 (64비트) · 설치 없이 바로 실행</p>
+   <p>받은 <strong>EXE 파일 하나</strong>를 바탕화면이나 문서 등 편한 곳에 두고 두 번 클릭하세요. 압축을 풀거나 별도로 설치하지 않아도 됩니다.</p>
+   <p class="upNote">유료 코드 서명이 없는 무료 프로그램이라 처음 열 때 Windows 보안(SmartScreen) 안내가 뜰 수 있어요. 아래 안내대로 한 번만 허용해 주세요.</p>
+   <div class="upFix">
+    <strong>예전 Windows ZIP판을 쓰고 계셨다면 (처음 한 번만)</strong>
+    1) 열려 있는 예전 매니저를 먼저 닫아 주세요. 2) 새로 받은 <strong>EXE</strong>를 기존 ZIP 폴더 <em>바깥</em>에 저장해 실행하세요. 기존 설정과 즐겨찾기는 그대로 이어집니다.
+   </div>
   </article>
  </div>
+ <div class="safeStack" id="first-run">
+  <details class="safeSteps">
+   <summary>처음 열 때 Mac·Windows 보안 경고가 뜨면 어떻게 하나요?</summary>
+   <div class="safeSteps__body">
+    <p>무료 배포판이라 처음 실행할 때 운영체제가 확인 화면을 한 번 띄웁니다. 공식 페이지(<code>arcadiatripper.com</code> 또는 GitHub 공식 릴리스)에서 받으셨다면 아래 순서대로 허용해 주세요.</p>
+    <div class="safeSteps__cols">
+     <div class="safeSteps__col">
+      <h4>Mac에서 보안 경고가 뜰 때</h4>
+      <ol>
+       <li><strong>tripper plugin manager.app</strong>을 더블클릭해 경고가 뜨면 <strong>완료</strong>(또는 취소)를 누르세요.</li>
+       <li><strong>시스템 설정 → 개인정보 보호 및 보안</strong>을 열고 아래로 스크롤합니다.</li>
+       <li>차단된 앱 안내 옆의 <strong>확인 없이 열기</strong>를 누르고 비밀번호를 입력하면 실행됩니다.</li>
+      </ol>
+     </div>
+     <div class="safeSteps__col">
+      <h4>Windows에서 PC 보호 화면이 뜰 때</h4>
+      <ol>
+       <li>받은 <strong>EXE</strong>를 더블클릭합니다.</li>
+       <li>“Windows의 PC 보호” 창에서 왼쪽의 <strong>추가 정보</strong>를 누르세요.</li>
+       <li>아래에 나타나는 <strong>실행</strong> 버튼을 누르면 매니저가 열립니다.</li>
+      </ol>
+      <p class="safeWarn">출처가 불분명한 파일이거나 백신 프로그램이 악성코드로 차단하면 실행하지 마세요.</p>
+     </div>
+    </div>
+    <div class="safeSteps__links">
+     <a href="../../assets/updater/00-Mac-Start-KO.png" type="image/png" hreflang="ko">Mac 첫 실행 그림 안내 ↗</a>
+     <a href="../../assets/updater/00-Windows-Start-KO.png" type="image/png" hreflang="ko">Windows 첫 실행 그림 안내 ↗</a>
+     <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt">SHA-256 파일 무결성 확인 ↓</a>
+    </div>
+   </div>
+  </details>
+  <details class="safeSteps">
+   <summary>Windows에서 앱이 열리지 않을 때만 확인하세요 (.NET · WebView2)</summary>
+   <div class="safeSteps__body">
+    <p>대부분의 Windows 10·11 PC에는 필요한 구성 요소가 이미 설치되어 있어 따로 신경 쓰지 않아도 됩니다. 만약 EXE를 눌렀는데 창이 열리지 않을 때만 <strong>.NET Framework 4.8</strong>과 Microsoft의 <strong>WebView2 런타임</strong>을 설치해 주세요.</p>
+    <div class="safeSteps__links">
+     <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">Microsoft WebView2 런타임 내려받기 ↗</a>
+    </div>
+   </div>
+  </details>
+ </div>
  <div class="upResources">
-  <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1">배포 기록 ↗</a>
+  <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1">배포 기록 (0.2.1) ↗</a>
   <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt">파일 확인 · SHA-256 ↓</a>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform" rel="noreferrer">매니저 버그 제보 ↗</a>
-  <a href="https://github.com/arcadiatripper/tripper-plugin-manager">GitHub ↗</a>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform" target="_blank" rel="noopener noreferrer">매니저 버그 제보 ↗</a>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform" target="_blank" rel="noopener noreferrer">flipper 버그 제보 ↗</a>
+  <a href="https://github.com/arcadiatripper/tripper-plugin-manager">GitHub 소스 ↗</a>
  </div>
 </section>
 <section id="flipper" class="upWalk upBound" aria-labelledby="walkTitle">
- <div><h2 id="walkTitle">flipper 받는 법</h2>
-  <a class="upDirect" href="../flipper/index.html#direct">flipper만 받기 · 수동 업데이트 ↗</a>
+ <div><h2 id="walkTitle">flipper 설치·업데이트 방법</h2>
+  <a class="upDirect" href="../flipper/index.html#direct">매니저 없이 flipper만 받기 ↗</a>
  </div>
  <ol>
-  <li>곡을 저장하고 DAW를 종료하세요. <strong>모든 플러그인</strong>에서 <b>flipper</b>를 찾아 <strong>자세히</strong>를 누르세요.</li>
-  <li><strong>Windows</strong>에서 <strong>설치</strong> 또는 <strong>업데이트</strong>를 누르세요. 매니저가 파일을 검증한 뒤 필요한 경우 관리자 승인을 요청합니다. 승인하면 VST3를 설치하고 다시 스캔합니다.</li>
-  <li><strong>Mac</strong>에서는 <strong>베타 다운로드</strong> 또는 <strong>다시 받기</strong>를 누르세요. Windows에서 직접 설치하려면 <strong>수동 다운로드</strong>를 선택하세요.</li>
-  <li>직접 설치할 때만 <strong>다운로드 시작</strong>을 누르고 ZIP을 푸세요. <b>README.txt</b>를 따라 설치한 뒤 <strong>다시 스캔</strong>을 누르세요.
-   <a href="../flipper/manual/index.html#ch1">설치와 복원 안내 ↗</a></li>
+  <li>작업하던 곡을 저장하고 DAW를 닫으세요. 매니저의 <strong>모든 플러그인</strong>에서 <b>flipper</b>를 찾아 <strong>자세히</strong>를 누르세요.</li>
+  <li><strong>Windows</strong>에서는 <strong>설치</strong> 또는 <strong>업데이트</strong>를 누르세요. 파일이 안전한지 자동으로 확인한 뒤, 필요한 경우 관리자 승인을 요청합니다. 승인하면 VST3를 설치하고 목록을 새로 읽습니다.</li>
+  <li><strong>Mac</strong>에서는 <strong>베타 다운로드</strong> 또는 <strong>다시 받기</strong>를 누르세요. Windows에서도 직접 파일만 받고 싶다면 <strong>수동 다운로드</strong>를 고를 수 있습니다.</li>
+  <li>직접 설치할 때는 <strong>다운로드 시작</strong>을 누르고 받은 ZIP을 푸세요. 폴더 안의 <b>README.txt</b>를 따라 설치한 뒤 매니저에서 <strong>다시 스캔</strong>을 누르면 최신 버전으로 반영됩니다.
+   <a href="../flipper/manual/index.html#ch1">flipper 설치·복원·삭제 안내 ↗</a></li>
  </ol>
 </section>
 <section id="open-source" class="upWalk upBound" aria-labelledby="openTitle">
  <div>
-  <h2 id="openTitle">오픈소스 플러그인 받기</h2>
-  <p class="upSource">다른 제작자의 신시사이저, 샘플러, 이펙트도 매니저에서 바로 받으실 수 있습니다.</p>
+  <h2 id="openTitle">오픈소스 플러그인 700여 종 받기</h2>
+  <p class="upSource">다른 제작자의 무료 신시사이저, 샘플러, 이펙트도 매니저에서 바로 찾아 받으실 수 있습니다.</p>
  </div>
  <ol>
-  <li>왼쪽 <strong>오픈소스</strong>를 열고 악기나 이펙트를 고르세요. 검색창에 <b>Dexed</b>, <b>Surge XT</b>, <b>ZL Compressor</b>를 입력해 보세요.</li>
-  <li><strong>자세히 → 다운로드</strong>에서 내 컴퓨터와 DAW에 맞는 파일을 선택하세요. 호환되는 파일을 확인할 수 없으면 제작자 페이지에서 지원 환경을 확인해 주세요.</li>
-  <li>저장 위치를 확인하고 <strong>다운로드 시작</strong>을 누르세요. 곡을 저장하고 DAW를 종료하세요. Windows에서는 <strong>다운로드</strong>에서 <strong>설치 프로그램 실행</strong> 또는 <strong>ZIP 열기</strong>를 선택하세요. Mac에서는 Finder에서 파일을 여세요.</li>
-  <li>제작자 안내에 따라 설치를 마치고 Windows에서 <strong>설치 후 다시 스캔</strong>을 누르세요. Mac에서는 <strong>다시 스캔</strong>을 누르세요.</li>
+  <li>왼쪽 <strong>오픈소스</strong> 메뉴를 열고 악기나 이펙트를 고르세요. 검색창에 <b>Dexed</b>, <b>Surge XT</b>, <b>ZL Compressor</b>를 입력해 보세요.</li>
+  <li><strong>자세히 → 다운로드</strong>에서 내 컴퓨터와 DAW에 맞는 파일을 고르세요. 호환 파일을 찾기 어렵다면 제작자 페이지에서 지원 환경을 확인해 주세요.
+   <div class="upCheat"><strong>어떤 파일 형식을 고를까요?</strong> Mac에서 Logic Pro·GarageBand를 쓰면 <b>AU</b>, Windows나 대부분의 DAW(Ableton, FL Studio, Cubase, Reaper 등)에서는 <b>VST3</b>를 고르시면 됩니다.</div></li>
+  <li>저장 위치를 확인하고 <strong>다운로드 시작</strong>을 누르세요. 곡을 저장하고 DAW를 닫은 뒤, Windows는 <strong>다운로드</strong> 화면에서 <strong>설치 프로그램 실행</strong> 또는 <strong>ZIP 열기</strong>를, Mac은 Finder에서 받은 파일을 여세요.</li>
+  <li>제작자 안내에 따라 설치를 마치고 Windows에서는 <strong>설치 후 다시 스캔</strong>, Mac에서는 <strong>다시 스캔</strong>을 누르세요.</li>
  </ol>
 </section>
 <section id="faq" class="upFaq upBound" aria-labelledby="faqTitle">
  <h2 id="faqTitle">자주 묻는 질문</h2>
  <div>
   <details><summary>매니저와 플러그인은 어떻게 업데이트하나요?</summary>
-   <p>매니저를 업데이트하려면 <strong>설정 → 업데이트 → 매니저 업데이트</strong>에서 <strong>업데이트 확인</strong>을 누르세요. 새 버전이 있을 때 <strong>업데이트</strong>를 선택하고 동의하면, 파일 검사를 마친 뒤 매니저만 다시 열립니다. Windows ZIP판은 <a href="#manual-update">처음 한 번 직접 업데이트</a>하세요.</p>
-   <p>설치된 버전은 <strong>내 플러그인</strong>에, 새 버전은 <strong>업데이트 필요</strong>에 표시됩니다. Windows용 flipper는 상세 화면에서 업데이트할 수 있습니다. 다른 제품은 제작자 안내에 따라 설치한 뒤 다시 스캔하세요.</p></details>
-  <details id="report"><summary>매니저 버그는 어디에 제보하나요?</summary>
-   <p>앱 오른쪽 아래 <strong>버그 제보</strong> 또는 <strong>설정 → 정보 → 버그 제보</strong>에서 문제가 생긴 순서와 오류 메시지를 알려 주세요. 이메일과 화면에 표시된 환경 정보는 선택 사항입니다. 동의 후 <strong>제보 보내기</strong>를 누르면 Google 설문지로 접수합니다.</p>
-   <p>앱이 열리지 않으면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform" rel="noreferrer">매니저 전용 설문지</a>를 이용하세요. 개인 파일 경로, 비밀번호, 라이선스 키는 적지 마세요.</p></details>
-  <details><summary>설치한 플러그인이 보이지 않아요.</summary>
-   <p>기본 경로 밖에 설치하셨다면 설정에서 <strong>폴더 추가</strong>를 누르고 해당 플러그인이 있는 폴더를 선택하세요. <strong>다시 스캔</strong>을 누르면 목록을 새로 읽습니다.</p></details>
-  <details><summary>업데이터가 플러그인을 자동으로 바꾸나요?</summary>
-   <p>사용자가 선택한 작업만 진행합니다. Windows용 flipper는 <strong>설치</strong>나 <strong>업데이트</strong>를 선택해야 교체됩니다. 매니저는 파일 크기와 SHA-256을 확인합니다. 관리자 승인 요청을 취소하면 기존 설치가 유지됩니다.</p></details>
+   <p>매니저 자체를 업데이트하려면 <strong>설정 → 업데이트 → 매니저 업데이트</strong>에서 <strong>업데이트 확인</strong>을 누르세요. 새 버전이 있을 때 <strong>업데이트</strong>를 눌러 동의하면, 파일 검사를 마친 뒤 매니저만 다시 열립니다. 예전 Windows ZIP판은 <a href="#manual-update">처음 한 번 직접 옮겨</a> 주세요.</p>
+   <p>설치된 버전은 <strong>내 플러그인</strong>에, 새 버전은 <strong>업데이트 필요</strong>에 표시됩니다. Windows용 flipper는 상세 화면에서 바로 업데이트할 수 있으며, Mac과 다른 제품은 제작자 안내에 따라 설치한 뒤 다시 스캔하세요.</p></details>
+  <details id="report"><summary>매니저나 flipper 버그는 어디에 제보하나요?</summary>
+   <p><strong>매니저 앱 문제</strong>는 앱 오른쪽 아래 <strong>버그 제보</strong> 또는 <strong>설정 → 정보 → 버그 제보</strong>에서 문제가 생긴 순서와 오류 메시지를 알려 주세요. 이메일과 화면에 표시된 환경 정보는 선택 사항이며, 동의 후 <strong>제보 보내기</strong>를 누르면 Google 설문지로 접수됩니다.</p>
+   <p>앱이 열리지 않으면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform" target="_blank" rel="noopener noreferrer">매니저 전용 버그 제보 설문지 ↗</a>를 이용하세요. <strong>flipper 플러그인 자체의 문제</strong>는 <a href="https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform" target="_blank" rel="noopener noreferrer">flipper 버그 제보 설문지 ↗</a>로 보내 주시면 더 빠르게 확인할 수 있습니다. 개인 파일 경로, 비밀번호, 라이선스 키는 적지 마세요.</p></details>
+  <details><summary>설치한 플러그인이 목록에 보이지 않아요.</summary>
+   <p>기본 경로가 아닌 폴더에 설치하셨다면 설정에서 <strong>폴더 추가</strong>를 누르고 해당 플러그인이 들어 있는 폴더를 선택하세요. <strong>다시 스캔</strong>을 누르면 목록을 새로 읽습니다.</p></details>
+  <details><summary>매니저가 플러그인을 자동으로 바꾸나요?</summary>
+   <p>아니요. 사용자가 직접 선택한 작업만 진행합니다. Windows용 flipper도 <strong>설치</strong>나 <strong>업데이트</strong>를 눌러야 교체되며, 설치 전 파일 크기와 SHA-256을 확인합니다. 관리자 승인 요청을 취소하면 기존 설치가 그대로 유지됩니다.</p></details>
   <details><summary>베타를 받으려면 정식판 알림을 켜야 하나요?</summary>
-   <p>아니요. flipper 0.9.0 Beta는 바로 받으실 수 있습니다. 첫 정식판 알림은 flipper 상세 화면에서 원하실 때 켜세요.</p></details>
+   <p>아니요. flipper 0.9.0 Beta는 바로 받으실 수 있습니다. 첫 정식판 알림은 flipper 상세 화면에서 원하실 때만 켜세요.</p></details>
   <details><summary>설치된 플러그인 목록이 외부로 전송되나요?</summary>
-   <p>아니요. 설치된 플러그인 목록은 컴퓨터 안에서만 확인합니다. 공개 목록과 새 버전 정보는 기본적으로 하루에 한 번 온라인으로 확인하며, 설정에서 수동으로 바꿀 수 있습니다.</p></details>
+   <p>아니요. 설치된 플러그인 목록은 내 컴퓨터 안에서만 확인합니다. 공개 목록과 새 버전 정보는 기본적으로 하루에 한 번 온라인으로 확인하며, 설정에서 수동 확인으로 바꿀 수 있습니다.</p></details>
  </div>
 </section>
 </main>

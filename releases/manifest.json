@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-23",
+  "publisher": {
+    "name": "arcadiatripper",
+    "brand": "tripper",
+    "website": "https://arcadiatripper.com/",
+    "githubOrg": "https://github.com/arcadiatripper",
+    "contactEmail": "contact@arcadiatripper.com",
+    "llmsTxt": "https://arcadiatripper.com/llms.txt"
+  },
+  "trustedDownloadPrefixes": [
+    "https://github.com/arcadiatripper/flipper-sampler/releases/download/",
+    "https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/"
+  ],
+  "products": {
+    "flipper": {
+      "name": "flipper",
+      "category": "AudioSamplerPlugin",
+      "version": "0.9.0-beta",
+      "displayVersion": "0.9.0 Beta",
+      "dawReportedVersion": "0.9.0",
+      "channel": "beta",
+      "free": true,
+      "accountRequired": false,
+      "license": {
+        "originalCode": "MIT",
+        "distributedBinary": "AGPL-3.0",
+        "outputMusicFreeForCommercialUse": true
+      },
+      "sourceRepo": "https://github.com/arcadiatripper/flipper-sampler",
+      "releaseNotesUrl": "https://github.com/arcadiatripper/flipper-sampler/releases/tag/v0.9.0-beta",
+      "sha256SumsUrl": "https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/SHA256SUMS.txt",
+      "bugReportUrl": "https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform",
+      "pages": {
+        "ko": "https://arcadiatripper.com/ko/flipper/",
+        "en": "https://arcadiatripper.com/en/flipper/",
+        "manualKo": "https://arcadiatripper.com/ko/flipper/manual/",
+        "manualEn": "https://arcadiatripper.com/en/flipper/manual/",
+        "guideKo": "https://arcadiatripper.com/ko/flipper/guide/",
+        "guideEn": "https://arcadiatripper.com/en/flipper/guide/"
+      },
+      "unsupportedPlatforms": [
+        "Windows 32-bit (x86)",
+        "Linux",
+        "iOS",
+        "Android",
+        "CLAP",
+        "AAX"
+      ],
+      "platforms": {
+        "macos": {
+          "minOs": "macOS 11",
+          "architectures": ["arm64", "x86_64"],
+          "universalBinary": true,
+          "formats": ["AU", "VST3", "Standalone"],
+          "standaloneApp": true,
+          "requiresDaw": false,
+          "dawNotes": "Use AU on a Software Instrument track in Logic Pro/GarageBand, VST3 in VST3-capable DAWs, or open flipper.app standalone.",
+          "downloadUrl": "https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-macOS-universal.zip",
+          "filename": "flipper-0.9.0-beta-macOS-universal.zip",
+          "packaging": "zip",
+          "checksumVerification": "Verify against sha256SumsUrl in this release.",
+          "signing": {
+            "signed": true,
+            "signingType": "ad-hoc",
+            "appleNotarized": false,
+            "firstRunNote": "macOS Gatekeeper may block first launch. Allow once via System Settings -> Privacy & Security -> Open Anyway."
+          },
+          "installMethod": "manual-script-or-copy",
+          "installCommand": "Extract ZIP, review README.txt, run install.command (or copy bundles manually).",
+          "installPaths": {
+            "AU": "~/Library/Audio/Plug-Ins/Components/flipper.component",
+            "VST3": "~/Library/Audio/Plug-Ins/VST3/flipper.vst3",
+            "Standalone": "~/Applications/flipper.app"
+          },
+          "backupPath": "~/Library/Application Support/tripper/Flipper Backups/",
+          "userDataPath": "~/Music/flipper",
+          "userDataSubfolders": ["flips", "kits", "recorded"],
+          "preferencesPath": "~/Library/Application Support/tripper/flipper-grain",
+          "uninstallPreservesUserData": true
+        },
+        "windows": {
+          "minOs": "Windows 10",
+          "architectures": ["x64"],
+          "universalBinary": false,
+          "formats": ["VST3"],
+          "standaloneApp": false,
+          "requiresDaw": true,
+          "dawNotes": "Windows build is VST3 only (no standalone EXE). Load tripper -> flipper on an Instrument/MIDI track inside a VST3-capable DAW.",
+          "downloadUrl": "https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-Windows-x64.zip",
+          "filename": "flipper-0.9.0-beta-Windows-x64.zip",
+          "packaging": "zip",
+          "checksumVerification": "Verify against sha256SumsUrl in this release.",
+          "signing": {
+            "signed": false,
+            "signingType": "unsigned",
+            "smartScreenWarningExpected": true
+          },
+          "installMethod": "manager-recommended-or-manual-copy",
+          "recommendedManagerProductId": "tripper-plugin-manager",
+          "installPaths": {
+            "VST3": "C:\\Program Files\\Common Files\\VST3\\flipper.vst3"
+          },
+          "userDataPath": "%USERPROFILE%\\Music\\flipper",
+          "userDataSubfolders": ["flips", "kits", "recorded"],
+          "preferencesPath": "%APPDATA%\\tripper\\flipper-grain",
+          "uninstallPreservesUserData": true
+        }
+      }
+    },
+    "tripper-plugin-manager": {
+      "name": "tripper plugin manager",
+      "category": "AudioPluginManager",
+      "version": "0.2.1",
+      "build": 26,
+      "displayVersion": "0.2.1 (Build 26)",
+      "channel": "stable",
+      "free": true,
+      "accountRequired": false,
+      "optionalForFlipper": true,
+      "catalog": {
+        "sources": ["tripper", "Open Audio Stack"],
+        "openSourcePluginCountApprox": 700
+      },
+      "privacy": {
+        "installedListUploaded": false,
+        "verifiesSha256BeforeInstall": true,
+        "silentOverwrite": false
+      },
+      "sourceRepo": "https://github.com/arcadiatripper/tripper-plugin-manager",
+      "releaseNotesUrl": "https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1",
+      "sha256SumsUrl": "https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt",
+      "bugReportUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform",
+      "pages": {
+        "ko": "https://arcadiatripper.com/ko/updater/",
+        "en": "https://arcadiatripper.com/en/updater/"
+      },
+      "platforms": {
+        "macos": {
+          "minOs": "macOS 12.3",
+          "architectures": ["arm64", "x86_64"],
+          "universalBinary": true,
+          "downloadUrl": "https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-macOS-universal.zip",
+          "filename": "tripper-plugin-manager-0.2.1-macOS-universal.zip",
+          "packaging": "zip",
+          "bytes": 7301548,
+          "sha256": "09ac3601cba60a4457040d25cfc163d95a8836ae3a69863b30f5e4bf5590d744",
+          "signing": {
+            "signed": true,
+            "signingType": "ad-hoc",
+            "appleNotarized": false,
+            "firstRunNote": "macOS Gatekeeper may block first launch. Allow once via System Settings -> Privacy & Security -> Open Anyway."
+          },
+          "flipperAutoInstall": false,
+          "flipperWorkflow": "Check versions and download flipper Beta ZIP inside manager, then run install.command and Rescan."
+        },
+        "windows": {
+          "minOs": "Windows 10",
+          "architectures": ["x64"],
+          "universalBinary": false,
+          "downloadUrl": "https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.exe",
+          "filename": "tripper-plugin-manager-0.2.1-Windows-x64.exe",
+          "packaging": "portable-exe",
+          "bytes": 2256384,
+          "sha256": "500ab19b3fe5ee6c08a7195022448ea044c98b5788201893d233002a26629584",
+          "prerequisites": [
+            ".NET Framework 4.8 (preinstalled on most Windows 10/11 systems)",
+            "Microsoft Edge WebView2 Runtime (preinstalled on most Windows 10/11 systems)"
+          ],
+          "signing": {
+            "signed": false,
+            "signingType": "unsigned",
+            "smartScreenWarningExpected": true,
+            "firstRunNote": "Verify file source and SHA-256; in SmartScreen choose More info -> Run anyway."
+          },
+          "flipperAutoInstall": true,
+          "flipperWorkflow": "One-click Install or Update in manager with SHA-256 verification and UAC approval.",
+          "legacyZipMigration": "Close the older Windows ZIP build first, then save and run the new portable EXE outside the old ZIP folder once."
+        }
+      }
+    }
+  }
+}

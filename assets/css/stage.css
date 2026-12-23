@@ -55,13 +55,20 @@ body.homeStage {
   padding-left:max(var(--cut),env(safe-area-inset-left,0px)); padding-right:max(var(--cut),env(safe-area-inset-right,0px));
   display:flex; justify-content:space-between; align-items:center; gap:16px; pointer-events:none
 }
+.homeStage .caps .stageActions {
+  pointer-events:auto; position:relative; z-index:2; margin-left:auto;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px
+}
 .homeStage .caps .stageGet {
-  pointer-events:auto; position:relative; z-index:2; margin-left:auto; color:var(--pen);
-  background:color-mix(in srgb,var(--sheet) 77%,transparent); font:700 14px/1.25 Seed,sans-serif;
-  border:1px solid var(--edge); padding:12px 19px; min-height:44px; display:inline-flex;
+  pointer-events:auto; position:relative; z-index:2; color:var(--pen);
+  background:color-mix(in srgb,var(--sheet) 82%,transparent); font:700 14px/1.25 Seed,sans-serif;
+  border:1px solid var(--edge); padding:11px 18px; min-height:44px; display:inline-flex;
   align-items:center; gap:8px; border-radius:99px; text-decoration:none; white-space:nowrap
 }
-.homeStage .caps .stageGet:is(:hover,:focus-visible) { color:var(--sheet); background:var(--pen) }
+.homeStage .caps .stageGet--primary {
+  background:var(--pen); color:var(--sheet); border-color:var(--pen)
+}
+.homeStage .caps .stageGet:is(:hover,:focus-visible) { color:var(--sheet); background:var(--blue); border-color:var(--blue) }
 .homeStage .cap .ko,.homeStage .row .ko,.homeStage .row .t {
   font-family:var(--sans); line-height:1.55; word-break:keep-all
 }
@@ -72,12 +79,13 @@ body.homeStage {
   body.homeStage { --caption-gap:17px }
   .homeStage .stage { --travel:clamp(420px,calc(1.06 * var(--short-screen)),970px) }
   .homeStage .stage .caps {
-    padding-inline:max(16px,5vw); flex-wrap:nowrap; align-items:flex-end; gap:10px
+    padding-inline:max(16px,5vw); flex-wrap:wrap; align-items:flex-end; gap:10px
   }
-  .homeStage .stage .cap { min-width:0; flex:1 1 auto; gap:3px }
+  .homeStage .stage .cap { min-width:0; flex:1 1 200px; gap:3px }
+  .homeStage .caps .stageActions { margin-left:0; justify-content:flex-start }
   .homeStage .stage .cap .ko,.homeStage .row .ko { font-size:13px }
   .homeStage .row .t { font-size:14px }
-  .homeStage .caps .stageGet { font-size:13px; padding:10px 12px; gap:6px }
+  .homeStage .caps .stageGet { font-size:13px; padding:10px 13px; gap:6px }
   .homeStage .index .in { padding:24px max(16px,5vw) 32px; gap:38px }
 }
 @media(max-width:365px) {

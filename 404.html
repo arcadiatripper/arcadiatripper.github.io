@@ -2,13 +2,7 @@
 <html lang="ko">
   <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EK4GXNHFLS"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-EK4GXNHFLS');
-    </script>
+    <script>if(location.protocol==='https:'&&location.hostname==='arcadiatripper.com'){let el=document.createElement('script');el.src='https://www.googletagmanager.com/gtag/js?id=G-EK4GXNHFLS';document.head.append(el);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EK4GXNHFLS')}</script>
     <script>(() => {
       let s = null;
       try { s = localStorage.getItem('theme'); } catch (error) {}
@@ -34,7 +28,7 @@
       }
 
       .not-found__panel {
-        width: min(100%, 540px);
+        width: min(100%, 580px);
         padding: 48px 36px 42px;
         border: 1px solid var(--line);
         border-radius: var(--radius-lg);
@@ -80,9 +74,15 @@
         line-height: 1.65;
       }
 
+      .not-found__desc + .not-found__desc {
+        margin-top: 6px;
+        font-size: 14px;
+      }
+
       .not-found__links {
         justify-content: center;
-        margin-top: 28px;
+        gap: 10px 18px;
+        margin-top: 26px;
       }
 
       @media (max-width: 520px) {
@@ -96,12 +96,16 @@
     <main class="not-found__panel">
       <p class="index-label">LOST IN SPACE</p>
       <p class="not-found__code" aria-hidden="true">404</p>
-      <h1>페이지를 찾을 수 없습니다.</h1>
-      <p class="not-found__desc">주소를 다시 확인하시거나 아래 링크로 돌아가 주세요.</p>
+      <h1>페이지를 찾을 수 없습니다 · Page not found</h1>
+      <p class="not-found__desc">주소를 다시 확인하시거나 아래 링크에서 원하시는 페이지로 이동해 주세요.</p>
+      <p class="not-found__desc" lang="en">Check the address or jump back to one of the pages below.</p>
       <div class="social-links not-found__links">
-        <a href="/ko/">tripper 홈으로 →</a>
+        <a href="/ko/">tripper 홈 →</a>
         <a href="/ko/flipper/">flipper →</a>
+        <a href="/ko/updater/">플러그인 매니저 →</a>
+        <a href="/ko/flipper/guide/">샘플러란 무엇인가 →</a>
         <a href="/ko/artist/">레네 RENÉ →</a>
+        <a href="/en/" lang="en">English Home →</a>
       </div>
     </main>
   </body>

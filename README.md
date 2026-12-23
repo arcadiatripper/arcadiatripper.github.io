@@ -9,9 +9,10 @@
 
 ## flipper 0.9.0 Beta
 
-- [flipper 다운로드](https://arcadiatripper.com/ko/flipper/#download) · [업데이터](https://arcadiatripper.com/ko/updater/) · [매뉴얼](https://arcadiatripper.com/ko/flipper/manual/) · [소리로 배우는 샘플링](https://arcadiatripper.com/ko/flipper/guide/)
-- [Download flipper](https://arcadiatripper.com/en/flipper/#download) · [Updater](https://arcadiatripper.com/en/updater/) · [Manual](https://arcadiatripper.com/en/flipper/manual/) · [Audio guide](https://arcadiatripper.com/en/flipper/guide/)
+- [flipper 다운로드](https://arcadiatripper.com/ko/flipper/#download) · [플러그인 매니저](https://arcadiatripper.com/ko/updater/) · [매뉴얼](https://arcadiatripper.com/ko/flipper/manual/) · [소리로 배우는 샘플링](https://arcadiatripper.com/ko/flipper/guide/)
+- [Download flipper](https://arcadiatripper.com/en/flipper/#download) · [Plugin Manager](https://arcadiatripper.com/en/updater/) · [Manual](https://arcadiatripper.com/en/flipper/manual/) · [Audio guide](https://arcadiatripper.com/en/flipper/guide/)
 - [flipper 소스](https://github.com/arcadiatripper/flipper-sampler) · [tripper plugin manager 소스](https://github.com/arcadiatripper/tripper-plugin-manager)
+- AI 에이전트·자동화용 메타데이터: [`llms.txt`](llms.txt) · [`releases/manifest.json`](releases/manifest.json)
 
 - Windows ZIP판에서는 매니저를 종료하고 [0.2.1 빌드 26 EXE](https://arcadiatripper.com/ko/updater/#manual-update)를 기존 폴더 밖에 저장해 실행하세요. [Windows 첫 실행 안내](assets/updater/00-Windows-Start-KO.png)와 [Mac 첫 실행 안내](assets/updater/00-Mac-Start-KO.png)를 다운로드 페이지에서 제공합니다.
 - [매니저 버그 제보](https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform)는 flipper 플러그인 제보와 별도로 접수합니다.

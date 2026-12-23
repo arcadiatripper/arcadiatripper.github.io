@@ -26,12 +26,39 @@
 <link rel="icon" href="../assets/images/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<title>tripper</title>
+<title>tripper — 무료 샘플러 flipper와 오픈소스 음악 도구</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "tripper",
+      "alternateName": "arcadiatripper",
+      "url": "https://arcadiatripper.com/ko/",
+      "inLanguage": "ko",
+      "description": "모두를 위한 무료 샘플러 flipper와 700여 종의 무료 오픈소스 플러그인을 관리하는 tripper plugin manager, 음악 제작 가이드를 제공합니다."
+    },
+    {
+      "@type": "Organization",
+      "name": "tripper",
+      "alternateName": "arcadiatripper",
+      "url": "https://arcadiatripper.com/",
+      "email": "contact@arcadiatripper.com",
+      "sameAs": [
+        "https://github.com/arcadiatripper",
+        "https://www.youtube.com/@arcadiatripper",
+        "https://www.instagram.com/arcadiatripper"
+      ]
+    }
+  ]
+}
+</script>
 
 <link rel="stylesheet" href="../assets/css/brand.css?v=20261219e">
 <link rel="stylesheet" href="../assets/css/manager-mark.css?v=20261218c">
-<link rel="stylesheet" href="../assets/css/edition.css?v=20261219h">
-<link rel="stylesheet" href="../assets/css/stage.css?v=20261219h">
+<link rel="stylesheet" href="../assets/css/edition.css?v=20261223u">
+<link rel="stylesheet" href="../assets/css/stage.css?v=20261223u">
 <noscript><style>.homeStage .stage{--travel:0px}.homeStage .catsec,.homeStage .steps{display:none}</style></noscript>
 </head>
 <body class="edition homeStage" id="content">
@@ -137,13 +164,14 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
  <a class="rLogo" href="../ko/index.html" aria-label="tripper"><span class="brandPair tripperMark" role="img" aria-label="tripper"></span></a>
  <nav aria-label="사이트 메뉴">
   <details class="pluginMenu"><summary>플러그인</summary>
-   <div class="pluginList"><div><a href="../ko/flipper/index.html"><span class="brandPair flipperMark" role="img" aria-label="flipper"></span></a><a href="../ko/flipper/index.html#download">다운로드</a><a href="../ko/flipper/manual/index.html">사용 설명서</a><a href="../ko/updater/index.html">업데이터</a></div></div>
+   <div class="pluginList"><div><a href="../ko/flipper/index.html"><span class="brandPair flipperMark" role="img" aria-label="flipper"></span></a><a href="../ko/flipper/index.html#download">다운로드</a><a href="../ko/flipper/manual/index.html">사용 설명서</a><a href="../ko/updater/index.html">플러그인 매니저</a></div></div>
   </details>
   <a href="../ko/articles/index.html">아티클</a>
   <a href="../ko/artist/index.html">레네</a>
  </nav>
- <div class="utils"><a data-lang href="../en/index.html" lang="en">EN</a><button type="button" data-look aria-label="어두운 화면" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M9 1.5a7.5 7.5 0 0 0 0 15Z"/></svg></button><button type="button" data-pause aria-label="모션" aria-pressed="true">모션</button></div></div><i id="readline"></i></header>
+ <div class="utils"><a data-lang href="../en/index.html" lang="en">EN</a><button type="button" data-look aria-label="어두운 화면으로 전환" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M9 1.5a7.5 7.5 0 0 0 0 15Z"/></svg></button><button type="button" data-pause aria-label="모션" aria-pressed="true">모션</button></div></div><i id="readline"></i></header>
 
+<h1 class="sr-only">tripper — 모두를 위한 무료 샘플러 flipper와 오픈소스 음악 도구</h1>
 <div class="stage" id="stage">
   <div class="sticky">
     <canvas id="gl" aria-label="점이 물결치는 면 위에 tripper 점 로고가 서 있고, 스크롤하면 점들이 올라와 flipper 하드웨어 샘플러를 만들고 패드가 연주되는 3D 장면"></canvas>
@@ -152,44 +180,48 @@ a.row:hover .t,a.row:focus-visible .t{background:var(--ink);color:var(--paper)}
   <div class="caps">
     <div class="cap" id="cap">
       <b><span class="stageBrand">tripper</span><span class="stageModel">flipper</span></b>
-      <span class="ko"><span class="stageCue">스크롤해서 flipper 보기</span><span class="stageInfo">모두를 위한 샘플러 · 0.9.0 Beta</span></span>
+      <span class="ko"><span class="stageCue">무료 샘플러 flipper와 오픈소스 음악 도구를 만듭니다 · 스크롤해서 보기</span><span class="stageInfo">모두를 위한 무료 샘플러 · Mac / Windows · 0.9.0 Beta</span></span>
     </div>
-    <a class="stageGet" href="../ko/flipper/index.html#download">flipper 다운로드<span aria-hidden="true"> ↓</span></a>
+    <div class="stageActions">
+      <a class="stageGet stageGet--primary" href="../ko/flipper/index.html">flipper 살펴보기<span aria-hidden="true"> →</span></a>
+      <a class="stageGet" href="../ko/flipper/index.html#download">무료 다운로드<span aria-hidden="true"> ↓</span></a>
+    </div>
     <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
   </div>
 </div>
 
 <main class="index">
   <div class="in">
-    <section id="products" class="tbl" aria-label="앱과 사용 설명서">
-      <div class="row head"><span>projects</span><span>name</span><span></span><span>status</span><span class="d">year</span></div>
+    <section id="products" class="tbl" aria-label="무료 악기와 플러그인 매니저">
+      <div class="row head"><span>프로젝트</span><span>이름</span><span></span><span>상태</span><span class="d">연도</span></div>
       <div class="appGroup" role="group" aria-label="flipper">
-        <a class="row appRow" href="../ko/flipper/index.html"><span class="k">app</span><span class="t productCell"><span class="brandPair flipperMark" role="img" aria-label="flipper"></span></span><span class="ko">모두를 위한 샘플러 · 0.9.0&nbsp;Beta</span><span class="tag">beta</span><span class="d">2026</span></a>
-        <a class="row manualRow" href="../ko/flipper/manual/index.html"><span class="k" aria-hidden="true">manual</span><span class="t">flipper 사용 설명서</span><span class="ko">첫 슬라이스부터 MIDI 설정까지</span><span class="k">read</span><span class="d">2026</span></a>
+        <a class="row appRow" href="../ko/flipper/index.html"><span class="k">무료 악기</span><span class="t productCell"><span class="brandPair flipperMark" role="img" aria-label="flipper"></span><span class="sr-only">flipper</span></span><span class="ko">모두를 위한 무료 샘플러 · Mac / Windows · 0.9.0&nbsp;Beta</span><span class="tag">무료 베타</span><span class="d">2026</span></a>
+        <a class="row manualRow" href="../ko/flipper/manual/index.html"><span class="k" aria-hidden="true">설명서</span><span class="t">flipper 사용 설명서</span><span class="ko">설치와 첫 슬라이스부터 MIDI 설정·문제 해결까지</span><span class="k">읽기</span><span class="d">2026</span></a>
       </div>
-      <a class="row appRow" href="../ko/updater/index.html"><span class="k">app</span><span class="t managerCell"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><span class="managerSymbol" aria-hidden="true"></span><span><span>plugin</span> <span>manager</span></span></span></span><span class="ko">플러그인 다운로드와 업데이트</span><span class="k">0.2.1</span><span class="d">2026</span></a>
+      <a class="row appRow" href="../ko/updater/index.html"><span class="k">매니저 앱</span><span class="t managerCell"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><span class="managerSymbol" aria-hidden="true"></span><span><span>plugin</span> <span>manager</span></span></span></span><span class="ko">flipper 설치와 무료 오픈소스 악기·이펙트 700여 종 관리</span><span class="k">무료 · 0.2.1</span><span class="d">2026</span></a>
     </section>
 
-    <section id="docs" class="tbl" aria-label="아티클">
-      <div class="row head"><span>articles</span><span>title</span><span></span><span>type</span><span class="d">year</span></div>
-      <a class="row" href="../ko/flipper/guide/index.html" data-href-en="../en/flipper/guide/index.html"><span class="k">guide</span><span class="t" data-en="what is a sampler?">샘플러란 무엇인가</span><span class="ko" data-en="A hands-on guide to sampling">직접 듣고 따라 하는 샘플러 입문 가이드</span><span class="k">read</span><span class="d">2026</span></a>
-      <a class="row" href="../ko/articles/index.html"><span class="k">index</span><span class="t">아티클 전체 보기</span><span class="ko">에세이, 연재와 가이드</span><span class="k">browse</span><span class="d">↗</span></a>
+    <section id="docs" class="tbl" aria-label="아티클과 음악">
+      <div class="row head"><span>읽을거리 · 음악</span><span>제목</span><span></span><span>분류</span><span class="d">연도</span></div>
+      <a class="row" href="../ko/flipper/guide/index.html" data-href-en="../en/flipper/guide/index.html"><span class="k">입문 가이드</span><span class="t" data-en="What is a sampler?">샘플러란 무엇인가</span><span class="ko" data-en="A hands-on guide to sampling">직접 듣고 따라 하는 샘플러 입문 가이드</span><span class="k">읽기</span><span class="d">2026</span></a>
+      <a class="row" href="../ko/articles/index.html"><span class="k">글 모음</span><span class="t">아티클 전체 보기</span><span class="ko">에세이, 혼자서 음반 내는 법과 샘플러 가이드</span><span class="k">둘러보기</span><span class="d">→</span></a>
+      <a class="row" href="../ko/artist/index.html"><span class="k">아티스트</span><span class="t">레네 RENÉ</span><span class="ko">음반, Flipper 유튜브 비트 시리즈와 만든 사람 소개</span><span class="k">듣기</span><span class="d">→</span></a>
     </section>
 
-    <section id="contact" class="tbl" aria-label="contact">
-      <div class="row head"><span>contact</span><span>where</span><span></span><span></span><span class="d"></span></div>
-      <a class="row" href="mailto:contact@arcadiatripper.com"><span class="k">mail</span><span class="t">contact@arcadiatripper.com</span><span class="ko"></span><span></span><span class="d">✉</span></a>
+    <section id="contact" class="tbl" aria-label="문의와 후원">
+      <div class="row head"><span>문의 · 후원</span><span>채널</span><span></span><span></span><span class="d"></span></div>
+      <a class="row" href="mailto:contact@arcadiatripper.com"><span class="k">이메일</span><span class="t">contact@arcadiatripper.com</span><span class="ko"></span><span></span><span class="d">✉</span></a>
       <a class="row" href="https://github.com/arcadiatripper" target="_blank" rel="noopener"><span class="k"><svg class="gh" viewBox="0 0 16 16" width="15" height="15" role="img" aria-label="GitHub"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span><span class="t">github / arcadiatripper</span><span class="ko"></span><span></span><span class="d">↗</span></a>
-      <div class="row support"><span class="k">support</span><span class="dn"><a class="donate toon" data-only="ko" href="https://toon.at/donate/arcadiatripper" target="_blank" rel="noopener"><img src="data:image/webp;base64,UklGRooDAABXRUJQVlA4TH4DAAAvP8APEPflqI0kSXJ2D4IhM6CH1wLY111Jw1UkSbKSs4/7EIBa9GEAKfD3av7hyLatKrr3nWe4ZEwCcmbMmCyiiK37+7k3qEW86f2lAPBKU0SkSBGRIuhBEFMxOAgTR0AEABQochEYDBRHgAbJcDgmODiMIBwDCIOjF8EcCUC1aKiokwkfNGLo8IZjAMEgcBAZJYgR0MNhmIrAMEcAEEtAA0ffLPbYIiAZhsFum5wDsC20VEuSVaITLRQWYl6IBr8MAMYGCAAwN1IhiCb8gdmZ3ViIV0OsCpsfGgcHYwMYy0SxlxHzAMAIAFZlaOJiJpYxYYsCAMYAg8PA4EaaJOTFFT/phklqyAOax2/csvT7oB60CwTI85sTjjvb/lzW3+955b+ncN7454yPF14fCdKubTMkJ+ye6n5jJ1Vr27u1mdjOOs7atm0ztm3r/XGrwsn3iP5PAEr82XQ3LcTpDEm7W/QTNfz17Ph2YgEAWGR70tffylUkEkLZvJRYJ9oUG11rskWa6xqUer3DZou240YVqloNTKC1ZkCZj2GECf0c3q3KbYMJNu4r0hsDouzAT2rMGEy4OaXE8kSHhLNLVUjfCeLsqO8qtLhQcdytTIVhYOIpK9QNGlWokcGgRoU8OXly3pWXVFcX3+Ay+I3i6uqS8g9C3n87c9WTAnDOpHIOQD2jDj9NX0zH/Y2mCZxSSplkSinlYJqbHnxYUOVFA5jiYFx5s4BXfoRpSLa9nKd+lc20tFYPzdEfazNN7S1fELHnvMm0NQ78RJwgTGOrHntStHLsW1HgynSm7jlPiFaMPNxj6WWd2wV6QViwbk7tgiN1i0y19LISHhO9yM1CL6oT9XizMpnoRPb+xnG96hBXHjX1MdN+IGL/VlsXe30mzh71tvWwfZ7j3BO+RAfiN4bzl1w2QDUwLhTiQj/eWm84gM6WRSmlHBzmhnsfcJGd1xICXTkA53I4B+DxG09NdqHAv+2t+dXVxTe4DH6juLo6P/vjEpSZBzIgDxWskVPzP6jiVBzluSpUxEvgnm0qfAwCcRDdocKyIw5x5qG/KuB1U8I0KpkRAKLswLdq4F1DlHEDFe3YTcR8juhWBQv9LBGWfymqO7bKXpy1uhZVHllvLsbc/ALV7jtJCJ2PEut0Fqr+u+6YB7EAACzillC7AjX8N3hnf6jTeengo+Y/KBE=" alt="" width="18" height="18"><span>투네이션<span class="long">으로</span> 후원<span class="long">하기</span></span></a><a class="donate kofi" href="https://ko-fi.com/arcadiatripper" target="_blank" rel="noopener"><img src="data:image/webp;base64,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" alt="" width="22" height="18"><span>Ko-fi<span class="long">로</span> 후원<span class="long">하기 (해외)</span></span></a></span><span class="d" aria-hidden="true">♥</span></div>
+      <div class="row support"><span class="k">후원</span><span class="dn"><a class="donate toon" data-only="ko" href="https://toon.at/donate/arcadiatripper" target="_blank" rel="noopener"><img src="data:image/webp;base64,UklGRooDAABXRUJQVlA4TH4DAAAvP8APEPflqI0kSXJ2D4IhM6CH1wLY111Jw1UkSbKSs4/7EIBa9GEAKfD3av7hyLatKrr3nWe4ZEwCcmbMmCyiiK37+7k3qEW86f2lAPBKU0SkSBGRIuhBEFMxOAgTR0AEABQochEYDBRHgAbJcDgmODiMIBwDCIOjF8EcCUC1aKiokwkfNGLo8IZjAMEgcBAZJYgR0MNhmIrAMEcAEEtAA0ffLPbYIiAZhsFum5wDsC20VEuSVaITLRQWYl6IBr8MAMYGCAAwN1IhiCb8gdmZ3ViIV0OsCpsfGgcHYwMYy0SxlxHzAMAIAFZlaOJiJpYxYYsCAMYAg8PA4EaaJOTFFT/phklqyAOax2/csvT7oB60CwTI85sTjjvb/lzW3+955b+ncN7454yPF14fCdKubTMkJ+ye6n5jJ1Vr27u1mdjOOs7atm0ztm3r/XGrwsn3iP5PAEr82XQ3LcTpDEm7W/QTNfz17Ph2YgEAWGR70tffylUkEkLZvJRYJ9oUG11rskWa6xqUer3DZou240YVqloNTKC1ZkCZj2GECf0c3q3KbYMJNu4r0hsDouzAT2rMGEy4OaXE8kSHhLNLVUjfCeLsqO8qtLhQcdytTIVhYOIpK9QNGlWokcGgRoU8OXly3pWXVFcX3+Ay+I3i6uqS8g9C3n87c9WTAnDOpHIOQD2jDj9NX0zH/Y2mCZxSSplkSinlYJqbHnxYUOVFA5jiYFx5s4BXfoRpSLa9nKd+lc20tFYPzdEfazNN7S1fELHnvMm0NQ78RJwgTGOrHntStHLsW1HgynSm7jlPiFaMPNxj6WWd2wV6QViwbk7tgiN1i0y19LISHhO9yM1CL6oT9XizMpnoRPb+xnG96hBXHjX1MdN+IGL/VlsXe30mzh71tvWwfZ7j3BO+RAfiN4bzl1w2QDUwLhTiQj/eWm84gM6WRSmlHBzmhnsfcJGd1xICXTkA53I4B+DxG09NdqHAv+2t+dXVxTe4DH6juLo6P/vjEpSZBzIgDxWskVPzP6jiVBzluSpUxEvgnm0qfAwCcRDdocKyIw5x5qG/KuB1U8I0KpkRAKLswLdq4F1DlHEDFe3YTcR8juhWBQv9LBGWfymqO7bKXpy1uhZVHllvLsbc/ALV7jtJCJ2PEut0Fqr+u+6YB7EAACzillC7AjX8N3hnf6jTeengo+Y/KBE=" alt="" width="18" height="18"><span>투네이션<span class="long">으로</span> 후원<span class="long">하기</span></span></a><a class="donate kofi" href="https://ko-fi.com/arcadiatripper" target="_blank" rel="noopener"><img src="data:image/webp;base64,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" alt="" width="22" height="18"><span>Ko-fi<span class="long">로</span> 후원<span class="long">하기 (해외)</span></span></a></span><span class="d" aria-hidden="true">♥</span></div>
     </section>
 
   </div>
-  <section class="catsec" aria-label="tripper"><canvas id="catgl" aria-label="우주복을 입은 고양이 캐릭터를 복셀로 만든 3D 모형. 작은 점 행성 위에 서서 천천히 돌고, 끌어서 돌릴 수 있어요." data-en-label="A voxel model of the cat in a space suit, standing on a small planet of dots. It turns slowly; drag to turn it."></canvas><div class="cathint">drag to turn</div></section>
+  <section class="catsec" aria-label="tripper"><canvas id="catgl" aria-label="우주복을 입은 고양이 캐릭터를 복셀로 만든 3D 모형. 작은 점 행성 위에 서서 천천히 돌고, 끌어서 돌릴 수 있어요." data-en-label="A voxel model of the cat in a space suit, standing on a small planet of dots. It turns slowly; drag to turn it."></canvas><div class="cathint">끌어서 돌려 보세요</div></section>
 </main>
 <footer class="rFoot"><div><div class="signature"><a aria-label="tripper" href="../ko/index.html"><span class="brandPair tripperMark" role="img" aria-label="tripper"></span></a><small>© tripper / @arcadiatripper</small></div><span class="makerLinks"><a class="youtube" href="https://www.youtube.com/@arcadiatripper" target="_blank" rel="noopener noreferrer">YouTube</a><a class="instagram" href="https://www.instagram.com/arcadiatripper" target="_blank" rel="noopener noreferrer">Instagram</a></span><a href="mailto:contact@arcadiatripper.com">contact@arcadiatripper.com</a><a href="#content">맨 위로 ↑</a></div></footer>
 
-<script defer src="../assets/js/stage.js?v=20261219h" data-cat="../assets/js/tripper-voxels.js"></script>
-<script defer src="../assets/js/edition.js?v=20261219h"></script>
+<script defer src="../assets/js/stage.js?v=20261223u" data-cat="../assets/js/tripper-voxels.js"></script>
+<script defer src="../assets/js/edition.js?v=20261223u"></script>
 <script defer src="../assets/js/three-local.min.js?v=20261218c"></script>
 <script defer src="../assets/js/stage-art.js?v=20261219e"></script>
 <script defer src="../assets/js/instrument.js"></script>

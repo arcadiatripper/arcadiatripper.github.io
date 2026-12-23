@@ -33,6 +33,27 @@ const pref=(key,fallback='')=>{try{return localStorage.getItem(key)||fallback}ca
 const save=(key,v)=>{try{localStorage.setItem(key,v)}catch{}};
 const menu=$('.pluginMenu');
 function dismiss(){menu.open=false}
+all('[data-copy-link]').forEach(btn=>{
+ const baseLabel=btn.textContent;
+ let timer;
+ btn.onclick=async()=>{
+  const url=btn.dataset.copyLink||document.querySelector('link[rel="canonical"]')?.href||location.href;
+  const title=document.title;
+  if(navigator.share&&matchMedia('(pointer: coarse)').matches){
+   try{await navigator.share({title,url});return}catch(e){if(e?.name==='AbortError')return}
+  }
+  let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true}catch{}
+  if(!ok){
+   const ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');
+   ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();
+   try{ok=document.execCommand('copy')}catch{}ta.remove();
+  }
+  clearTimeout(timer);
+  btn.textContent=ok?(btn.dataset.copied||(ko?'주소 복사됨 ✓':'Link copied ✓')):(ko?'주소창에서 복사해 주세요':'Copy from address bar');
+  timer=setTimeout(()=>{btn.textContent=baseLabel},2600);
+ };
+});
 document.addEventListener('click',ev=>{if(!menu.contains(ev.target)||ev.target.closest('a'))dismiss()});
 document.addEventListener('focusin',ev=>{if(!menu.contains(ev.target))dismiss()});
 document.addEventListener('keydown',ev=>{
@@ -93,7 +114,9 @@ function update(){
  const theme=night?(body.matches('.guide,.manual')?'dark':'night'):'light';
  if(root.dataset.theme!==theme)root.dataset.theme=theme;
  look.setAttribute('aria-pressed',String(night));
- look.title=ko?(night?'밝은 화면으로':'어두운 화면으로'):(night?'Switch to light theme':'Switch to dark theme');
+ const lookLabel=ko?(night?'밝은 화면으로 전환':'어두운 화면으로 전환'):(night?'Switch to light theme':'Switch to dark theme');
+ look.title=lookLabel;
+ look.setAttribute('aria-label',lookLabel);
  syncLinks();
  // The static homepage still has working controls if the 3D script failed to load.
  if(body.matches('.homeStage'))window.applyTheme?.(night);
@@ -129,9 +152,16 @@ function featuredPlayer(b){
  const player=document.getElementById(b.getAttribute('aria-controls'));
  const status=player.querySelector('.playerStatus'),label=b.textContent;
  let frame,delay;
+ function bandcampThemed(url){
+  if(!url||!url.includes('bandcamp.com/EmbeddedPlayer/'))return url;
+  return night
+   ? url.replace(/bgcol=[0-9a-fA-F]+/,'bgcol=111024').replace(/linkcol=[0-9a-fA-F]+/,'linkcol=a7b5ff')
+   : url.replace(/bgcol=[0-9a-fA-F]+/,'bgcol=ffffff').replace(/linkcol=[0-9a-fA-F]+/,'linkcol=1f5fd6');
+ }
  function prepare(){
   if(frame)return;
   const next=player.querySelector('template').content.firstElementChild.cloneNode();
+  next.src=bandcampThemed(next.getAttribute('src'));
   frame=next;
   next.setAttribute('aria-busy','true');
   next.onload=()=>{
@@ -199,7 +229,12 @@ all('.loadMusic:not([aria-controls])').forEach(b=>{
  group?.addEventListener('toggle',()=>{if(!group.open&&!frame.hidden)close()});
  b.onclick=()=>{
   if(frame.hidden){
-   frame.hidden=false;frame.src=frame.dataset.external;b.textContent=ko?'■　닫기':'■　Close';
+   const src=frame.dataset.external;
+   frame.hidden=false;
+   frame.src=(src&&src.includes('bandcamp.com/EmbeddedPlayer/')&&night)
+    ? src.replace(/bgcol=[0-9a-fA-F]+/,'bgcol=111024').replace(/linkcol=[0-9a-fA-F]+/,'linkcol=a7b5ff')
+    : src;
+   b.textContent=ko?'■　닫기':'■　Close';
    b.setAttribute('aria-expanded','true');
   }else close();
  };

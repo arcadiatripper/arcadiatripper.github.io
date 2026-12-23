@@ -93,10 +93,11 @@ let k=0;for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++){const x=i-(GX-1)/2,z=j-(GZ-1)
   lit[k]=logo.has(x+','+z)?1:0;cel[k]=cell.has(x+','+z)?1:0;wav[k]=logo2.has(x+','+z)?1:0;k++;}
 const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));
 geo.setAttribute('aLit',new T.BufferAttribute(lit,1));geo.setAttribute('aWav',new T.BufferAttribute(wav,1));geo.setAttribute('aCell',new T.BufferAttribute(cel,1));
-const U={uT:{value:0},uS:{value:0},uC:{value:0},uLz:{value:lz0},uIn:{value:0},uPR:{value:PR},uF:{value:1},uBL:{value:0},uOn:{value:0},uM:{value:new T.Vector2(999,999)},
+const U={uT:{value:0},uS:{value:0},uC:{value:0},uLz:{value:lz0},uIn:{value:0},uPR:{value:PR},uF:{value:1},uBL:{value:0},uOn:{value:0},uNight:{value:0},uM:{value:new T.Vector2(999,999)},
   cDot:{value:new T.Color()},cInk:{value:new T.Color()},cAcc:{value:new T.Color()},cBg:{value:new T.Color()}};
 function colours(){
   const night=document.documentElement.dataset.theme==='night';
+  U.uNight.value=night ? 1 : 0;
   U.cDot.value.set(night?'#eff7ff':css('--dot'));
   U.uFloor.value=night ? .38 : .85;
   U.cInk.value.set(css('--ink'));U.cAcc.value.set(css('--accent'));U.cBg.value.set(css('--paper'));
@@ -132,7 +133,7 @@ void main(){
   vX=p.x;vLit=up*lw;vGhost=up*(1.-lw);vHi=clamp(h*.35,0.,1.);vFog=1.-smoothstep(40.*uF,150.*uF,-mv.z);
 }`,
 fragmentShader:`
-uniform vec3 cDot,cInk,cAcc,cBg;uniform float uBL,uOn,uT,uFloor;varying float vLit,vFog,vHi,vMark,vGhost,vX;
+uniform vec3 cDot,cInk,cAcc,cBg;uniform float uBL,uOn,uT,uFloor,uNight;varying float vLit,vFog,vHi,vMark,vGhost,vX;
 // backlight hue drifts slowly within the blues (cyan to deep blue), spread across the logo
 vec3 glowCol(float x,float t){float h=mix(.66,.52,.5+.5*sin(t*.16-x*.035));
   vec3 c=clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);return mix(vec3(1.),c,.72);}
@@ -141,8 +142,10 @@ void main(){
   float a=1.-smoothstep(.38,.5,r);
   float g=vLit*uBL*uOn;
   if(g>0.){float core=1.-smoothstep(.29,.36,r),halo=pow(1.-r*2.,1.6)*.6;
-    vec3 lc=mix(glowCol(vX,uT),vec3(1.),.45*(1.-smoothstep(0.,.26,r)));
-    gl_FragColor=vec4(mix(cInk,lc,g),max(core,halo*g)*max(vFog,1.));return;}
+    vec3 nightLc=mix(glowCol(vX,uT),vec3(1.),.45*(1.-smoothstep(0.,.26,r)));
+    vec3 dayLc=mix(cInk,glowCol(vX,uT),.38*(1.-core));
+    vec3 lc=mix(dayLc,nightLc,uNight);
+    gl_FragColor=vec4(mix(cInk,lc,g),max(core,halo*g*(mix(.55,1.,uNight)))*max(vFog,1.));return;}
   vec3 c=mix(mix(cDot*(1.-vHi*.12),cInk,vLit),cAcc,vMark);
   c=mix(c,mix(cBg,cInk,.13),vGhost);
   gl_FragColor=vec4(c,a*max(vFog,max(vLit,vGhost))*mix(mix(uFloor,.85,vGhost),1.,vLit));

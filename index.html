@@ -2,15 +2,6 @@
 <!-- tripper · renewal -->
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-EK4GXNHFLS');
-    </script>
     <script>
       (function () {
         var lang = null;
@@ -23,27 +14,32 @@
         var hash = location.hash;
         var old = ['#top', '#discography', '#guides', '#writing', '#credits', '#playlists', '#legacy', '#about'];
         if (page === '' && old.indexOf(hash) > -1) { page = 'artist/'; if (hash === '#top') hash = ''; }
-        var target=page;
-        location.replace('' + lang + '/' + target + 'index.html' + location.search + hash);
+        var suffix = location.protocol === 'file:' ? 'index.html' : '';
+        location.replace(lang + '/' + page + suffix + location.search + hash);
       })();
     </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>tripper</title>
-    <meta name="description" content="tripper의 프로젝트를 하나씩 모아 두는 곳. tripper&#x27;s projects, one by one. flipper 0.9.0 Beta · Mac and Windows.">
+    <title>tripper — 무료 오픈소스 샘플러와 음악 도구</title>
+    <meta name="description" content="tripper의 무료 오픈소스 샘플러 flipper, 700여 종 플러그인 매니저, 가이드와 레네 RENÉ의 음악을 모아 둔 공식 홈페이지입니다. Free open-source sampler flipper and plug-in tools by arcadiatripper.">
+    <link rel="canonical" href="https://arcadiatripper.com/">
     <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/">
     <link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/">
     <link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arcadiatripper.com/">
-    <meta property="og:title" content="tripper">
-    <meta property="og:description" content="tripper의 프로젝트를 하나씩 모아 두는 곳. tripper&#x27;s projects, one by one. flipper 0.9.0 Beta · Mac and Windows.">
+    <meta property="og:title" content="tripper — 무료 오픈소스 샘플러와 음악 도구">
+    <meta property="og:description" content="tripper의 무료 오픈소스 샘플러 flipper, 700여 종 플러그인 매니저, 가이드와 레네 RENÉ의 음악을 모아 둔 공식 홈페이지입니다.">
     <meta property="og:site_name" content="arcadiatripper">
     <meta property="og:image" content="https://arcadiatripper.com/assets/images/og-tripper.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/images/favicon.ico" sizes="any">
   </head>
   <body>
-    <p><a href="ko/index.html" lang="ko" hreflang="ko">한국어</a> · <a href="en/index.html" lang="en" hreflang="en">English</a></p>
+    <main>
+      <h1>tripper · arcadiatripper</h1>
+      <p>Free open-source sampler <strong>flipper</strong> (Mac &amp; Windows), <strong>tripper plugin manager</strong>, audio guides and music by RENÉ.</p>
+      <p><a href="ko/" lang="ko" hreflang="ko">한국어 홈</a> · <a href="en/" lang="en" hreflang="en">English Home</a> · <a href="llms.txt">llms.txt</a> · <a href="releases/manifest.json">releases/manifest.json</a></p>
+    </main>
   </body>
 </html>

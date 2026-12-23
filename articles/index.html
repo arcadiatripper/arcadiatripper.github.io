@@ -10,13 +10,15 @@
           var list = navigator.languages || [navigator.language || ''];
           lang = /^ko\b/i.test(list[0] || '') || list.some(function (l) { return /^ko\b/i.test(l); }) ? 'ko' : 'en';
         }
-        location.replace('../' + lang + '/articles/index.html' + location.search + location.hash);
+        var suffix = location.protocol === 'file:' ? 'index.html' : '';
+        location.replace('../' + lang + '/articles/' + suffix + location.search + location.hash);
       })();
     </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Articles — tripper</title>
     <meta name="description" content="Essays and guides by 레네 RENÉ.">
+    <link rel="canonical" href="https://arcadiatripper.com/articles/">
     <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/articles/">
     <link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/articles/">
     <link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/articles/">
@@ -30,6 +32,9 @@
     <link rel="icon" href="../assets/images/favicon.ico" sizes="any">
   </head>
   <body>
-    <p><a href="../ko/articles/index.html" lang="ko" hreflang="ko">한국어</a> · <a href="../en/articles/index.html" lang="en" hreflang="en">English</a></p>
+    <main>
+      <h1>Articles — tripper</h1>
+      <p><a href="../ko/articles/" lang="ko" hreflang="ko">한국어 · 아티클</a> · <a href="../en/articles/" lang="en" hreflang="en">English · Articles</a></p>
+    </main>
   </body>
 </html>

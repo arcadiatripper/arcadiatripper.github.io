@@ -10,7 +10,7 @@ html[lang=en] .updater main :is(h2,h3),.updater .upPlatforms h3 { font-family:Se
 .updater main a:hover { text-decoration-thickness:2px }
 .updater main button,#upViewer button { font:inherit; color:inherit; cursor:pointer }
 .upBound { max-width:1560px; margin-inline:auto; padding-inline:var(--cut) }
-.upHero { background:var(--lens); isolation:isolate; position:relative }
+.upHero { background:var(--lens); isolation:isolate; position:relative; overflow-x:clip }
 .upHero::before {
   content:""; position:absolute; inset:0; z-index:-1; background:var(--dots);
   mask-image:linear-gradient(162deg,#0009,transparent 40%,#0006 68%,transparent 93%)
@@ -26,7 +26,24 @@ html[lang=en] .updater main :is(h2,h3),.updater .upPlatforms h3 { font-family:Se
 .updater .upIntro .upMigration {
   margin-top:6px; font-size:14px; line-height:1.7; max-width:36em; color:var(--soft)
 }
-.upMigration a { display:inline-block; font-weight:700; padding-block:3px }
+.upMigration a { display:inline-flex; align-items:center; min-height:44px; font-weight:700; padding-block:3px }
+/* Three-card highlights strip below manager hero */
+.upHighlights { padding-block:clamp(28px,3.4vw,44px); border-bottom:1px solid var(--rule) }
+.upHighlights__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+.upHighlights__card {
+  padding:18px 20px; border-radius:16px;
+  background:var(--glass),color-mix(in srgb,var(--ice) 16%,var(--sheet));
+  border:1px solid var(--edge); box-shadow:inset 0 1px var(--glint)
+}
+.upHighlights__card b { display:block; margin-bottom:6px; font:700 16.5px/1.35 Seed,sans-serif; color:var(--pen) }
+.upHighlights__card p { font:400 14.5px/1.6 Seed,sans-serif; color:var(--soft) }
+.upCheat {
+  margin-top:14px; padding:12px 15px; border-radius:12px;
+  background:color-mix(in srgb,var(--ice) 24%,var(--sheet)); border:1px solid var(--edge);
+  font:400 14.5px/1.6 Seed,sans-serif; color:var(--pen)
+}
+.upWalk li a { display:inline-flex; align-items:center; min-height:44px; width:fit-content; padding:6px 0; font-size:.9em; font-weight:700 }
+@media(max-width:860px) { .upHighlights__grid { grid-template-columns:1fr } }
 html:lang(ko) .upIntro p { word-break:keep-all; overflow-wrap:anywhere }
 html:lang(ko) .upWalk li { word-break:keep-all; overflow-wrap:anywhere }
 .upRelease { display:flex; align-items:baseline; gap:.36em; margin:1.65em 0 .64em; font-size:.9em; font-weight:700 }
@@ -104,7 +121,6 @@ html:has(#upViewer[open]) { overflow:hidden }
   font:700 17px/1 Round,Seed,sans-serif
 }
 .upWalk li:last-child { margin-bottom:0 }
-.upWalk li a { display:block; width:fit-content; padding:9px 0; font-size:.9em; font-weight:700 }
 .upFaq summary { display:flex; align-items:center; gap:22px; justify-content:space-between; list-style:none; font-weight:700; cursor:pointer; padding:18px 0; line-height:1.45 }
 .upFaq summary::-webkit-details-marker { display:none }
 .upFaq summary::after { content:"+"; color:var(--blue); font:24px/1 system-ui }

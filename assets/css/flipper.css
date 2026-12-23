@@ -435,6 +435,7 @@ p {
 .band {
   padding: 92px 0;
   border-top: 1px solid var(--line);
+  overflow-x: clip;
 }
 
 .band:nth-of-type(even):not(.band--engines) {
@@ -534,6 +535,10 @@ h2.heading,
 }
 
 /* --- features carousel ------------------------------------------------------------------------------------------ */
+
+.slides {
+  overflow-x: clip;
+}
 
 .slides__groups {
   --e-well: var(--well);
@@ -719,7 +724,7 @@ h2.heading,
 .slides__dots {
   display: flex;
   justify-content: center;
-  width: min(192px, 100%);
+  width: min(260px, 100%);
   min-width: 0;
 }
 
@@ -728,8 +733,8 @@ h2.heading,
 .slides__dot {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 40px;
+  min-width: 32px;
+  height: 44px;
   padding: 0;
   border: 0;
   cursor: pointer;
@@ -1016,7 +1021,7 @@ h2.heading,
 
 .seg__item {
   display: inline-flex;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 18px;
   align-items: center;
   gap: 8px;
@@ -1921,9 +1926,9 @@ h2.heading,
   }
 
   .slides__arrow {
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
   }
 
 }
