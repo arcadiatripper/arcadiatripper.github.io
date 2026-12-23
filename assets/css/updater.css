@@ -41,8 +41,8 @@ html:lang(ko) .upWalk li { word-break:keep-all; overflow-wrap:anywhere }
 .upFile>svg { grid-area:1 / 2; opacity:.92 }
 .upFile small { display:block; font:400 clamp(12px,.9vw,15px)/1.38 Seed,sans-serif; margin-top:4px; letter-spacing:0 }
 .upLinks,.upResources { display:flex; flex-wrap:wrap; gap:0 clamp(18px,2vw,34px); margin-top:8px; font-size:.9em; font-weight:700 }
-.upIntro .upLinks { column-gap:clamp(12px,3cqw,20px); font-size:14px }
-@container (max-width:480px) {
+.upIntro .upLinks { column-gap:12px; font-size:14px }
+@container (max-width:560px) {
   .upIntro .upLinks { display:grid; grid-template-columns:1fr 1fr }
   .upLinks a { justify-self:start }
 }
