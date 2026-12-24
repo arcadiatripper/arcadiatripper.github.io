@@ -119,6 +119,8 @@
 .rSignature img{width:17%;border-radius:50%}
 .artist .signedArt{margin:0}
 .artist .artCredit{font:12px/1.6 Seed,sans-serif;color:var(--soft);margin-top:18px;letter-spacing:normal;text-wrap:balance}
+/* LINE Seed KR Regular's English locl alternate for U+201D has only one stroke. */
+.artist .artCredit:lang(en){font-feature-settings:"locl" 0}
 .artist .artCredit span{white-space:nowrap}
 .articles .rHero{width:min(calc(100% - 2 * var(--gutter)),calc(var(--content) - 2 * var(--gutter)));grid-template-columns:1fr;padding:var(--rhythm) 0}
 .articles .rHero h1{font-size:clamp(45px,6vw,90px);margin:12px 0 0}

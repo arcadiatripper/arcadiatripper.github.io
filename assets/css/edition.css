@@ -1,4 +1,4 @@
-@import url("./navigation.css?v=20261223x");
+@import url("./navigation.css?v=20261224d");
 /* tripper — shared navigation, footer, reading and product pages */
 /* Newly typed Korean text can still fall back to the full original font. */
 @font-face{font-family:Seed;src:url(../fonts/LINESeedKR-Rg.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-display:swap}
@@ -278,6 +278,11 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
    -webkit-backdrop-filter:blur(22px) saturate(1.85);
    backdrop-filter:blur(22px) saturate(1.85)
   }
+ }
+ /* The two-row header uses one continuous gradient across both rows. */
+ @media screen and (max-width:760px){
+  .edition .rail::before,
+  :root:is([data-theme=night],[data-theme=dark]) .edition .rail::before{background-image:var(--glass)}
  }
 }
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
