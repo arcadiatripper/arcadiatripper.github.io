@@ -1,0 +1,75 @@
+/* The index starts after the 3D stage. Its columns align with the product pages. */
+.homeStage .index>.in{
+ max-width:var(--content);
+ padding:max(32px,4vw) max(var(--gutter),env(safe-area-inset-right,0px)) var(--rhythm) max(var(--gutter),env(safe-area-inset-left,0px));
+ gap:clamp(34px,4vw,54px);
+ grid-template-columns:minmax(0,1fr)
+}
+.homeStage .index .tbl{min-width:0;grid-template-columns:minmax(0,1fr)}
+.homeStage .indexTitle{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ gap:0 14px;padding-bottom:9px;min-height:50px;
+ border-bottom:1px solid var(--blue);color:var(--blue)
+}
+.homeStage .indexTitle h2{
+ margin:0;display:flex;align-items:center;gap:10px;font:700 clamp(18px,1.52vw,22px)/1.4 Seed,sans-serif;letter-spacing:-.03em
+}
+.homeStage .indexTitle h2::before{
+ content:"";width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 8px color-mix(in srgb,currentColor 32%,transparent)
+}
+.homeStage .indexTitle a{
+ display:inline-flex;gap:7px;align-items:center;min-height:44px;color:inherit;font:700 15px/1.5 Seed,sans-serif;
+ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em
+}
+.homeStage .indexTitle a:is(:focus-visible,:hover){text-decoration-thickness:2px}
+.homeStage .index .row{
+ align-items:center;padding:18px 10px;
+ grid-template-columns:105px minmax(204px,.8fr) minmax(0,1.7fr) 94px 22px;
+ gap:16px;line-height:1.55;text-transform:none;font:400 14px/1.56 Seed,sans-serif
+}
+.homeStage .index .row .t{font-size:17px;white-space:normal;overflow-wrap:anywhere;text-underline-offset:.22em}
+.homeStage .index .row .ko{font-size:15.5px;line-height:1.62;letter-spacing:-.012em}
+.homeStage .index .row :is(.ko,.k){color:var(--soft,var(--muted))}
+.homeStage .index .row .tag{justify-self:end;font:700 13px/1.45 Seed,sans-serif;text-shadow:none;color:var(--blue)}
+.homeStage .index .row .d{font-size:18px;color:var(--blue);white-space:nowrap}
+.homeStage .index .row.support .donate{min-height:44px}
+.homeStage .index .row.support .d{grid-column:-2}
+.homeStage .index a.row:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:root[data-theme=night][data-glow] .homeStage .index a.row:is(:hover,:focus-visible)::after{
+ background:linear-gradient(100deg,#173b89,#144888);box-shadow:0 0 18px rgb(54 180 255 / 24%)
+}
+:root[data-theme=night][data-glow] .homeStage .index a.row:is(:hover,:focus-visible) :is(.k,.ko,.tag,.t,.d){color:white}
+@media(max-width:940px){
+ .homeStage .index .row{grid-template-columns:86px minmax(168px,.8fr) minmax(0,1.3fr) 72px 20px;gap:12px}
+ .homeStage .index .row .t{font-size:16px}
+ .homeStage .index .row .ko{font-size:15px}
+}
+@media(max-width:760px){
+ .homeStage .index>.in{padding-block:30px 46px;gap:32px}
+ .homeStage .indexTitle{gap:0 10px;min-height:44px;padding-bottom:4px}
+ .homeStage .indexTitle a{font-size:14px}
+ .homeStage .index .row{
+  grid-template-columns:clamp(62px,17vw,90px) minmax(0,1fr) 20px;
+  gap:6px 12px;min-height:56px;padding:16px 4px;font-size:13px
+ }
+ .homeStage .index .row .ko{grid-column:2/-1;line-height:1.58;font-size:14.5px}
+ .homeStage .index .row .d{grid-area:1/-2}
+ .homeStage .index .row .tag{display:none}
+ .homeStage .index .row.support .d{grid-area:1/-2}
+ .homeStage .index .row.support .dn{grid-row:auto}
+ .homeStage .index .row.manualRow .k::before{display:none}
+ .homeStage .index .row .t{line-height:1.4}
+ .homeStage .index .row.appRow .flipperMark{width:93px}
+ .homeStage .index #contact a.row .t{grid-column:2/-2}
+ .homeStage .index #contact a.row[href^="mailto:"] .t{grid-column:2/-1}
+}
+@media(max-width:420px){
+ .homeStage .indexTitle h2{font-size:17px;gap:7px}
+ .homeStage .indexTitle a{font-size:13.5px}
+ .homeStage .index #contact a.row .t{font-size:14.5px}
+}
+@media(max-width:355px){
+ .homeStage .index .row{column-gap:8px;font-size:12.5px;padding-inline:1px}
+ .homeStage .index .row .ko{grid-column:1/-1;margin-top:3px}
+ .homeStage .index #contact a.row[href^="mailto:"] .t{font-size:13.5px}
+}

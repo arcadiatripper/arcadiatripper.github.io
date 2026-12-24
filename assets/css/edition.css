@@ -6,6 +6,9 @@
 @font-face{font-family:Seed;src:url(../fonts/site-regular.woff2?v=20261219h) format("woff2");font-display:swap}
 /* Keep menu and footer metrics if WebKit rejects a local font preload. */
 @font-face{font-family:Seed;src:url(../fonts/site-bold.woff2?v=20261219h) format("woff2"),url(../fonts/LINESeedKR-Bd.woff2) format("woff2");font-weight:700 1000;font-display:swap}
+/* Small supplementary subsets for the Hangul syllables used only in the updated copy. */
+@font-face{font-family:Seed;src:url(../fonts/site-hangul-regular.woff2?v=20261224b) format("woff2");unicode-range:U+AE09,U+AFE8,U+B18D,U+B3D5,U+B8B0,U+B9F7,U+C53D,U+C6F9,U+C708,U+C8FD;font-display:swap}
+@font-face{font-family:Seed;src:url(../fonts/site-hangul-bold.woff2?v=20261224b) format("woff2");unicode-range:U+AE09,U+AFE8,U+B18D,U+B3D5,U+B8B0,U+B9F7,U+C53D,U+C6F9,U+C708,U+C8FD;font-weight:700 1000;font-display:swap}
 :root{--sheet:#fff;--pen:#152952;--rule:#d5e0ee;--blue:#1d419c;--hot:#ff4737;--cut:clamp(20px,5.5vw,104px);--label-font:Seed,"Segoe UI",system-ui,sans-serif}
 :root:is([data-theme=night],[data-theme=dark]){--sheet:#111024;--pen:#f6f4ff;--rule:#434159;--blue:#a7b5ff;--hot:#ff695d;color-scheme:dark}
 /* Reserve space for content targets only. Root scroll padding also moves
@@ -19,7 +22,7 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .edition *{box-sizing:border-box}
 .edition [hidden]{display:none!important}
 .edition :focus-visible{outline:3px solid #ed6034;outline-offset:4px}
-.edition :is(.rail,.rFoot,.prod,.rHero,.rIndex,.rFirst,.rTail,.rSearch) :is(a,button){text-decoration:none;color:inherit;font:inherit;cursor:pointer}
+.edition :is(.rail,.rFoot,.prod,.rHero,.rFirst,.rTail,.rSearch) :is(a,button){text-decoration:none;color:inherit;font:inherit;cursor:pointer}
 .edition .rail,.edition .rFoot{display:block;width:100%;position:relative;z-index:80;color:var(--pen);background:var(--sheet);font:700 15px/1.25 Seed,sans-serif;text-align:left}
 .edition .rail{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);letter-spacing:-.018em}
 .rail>div,.rFoot>div,.prod,.rTail{max-width:1660px;margin:auto;padding-inline:var(--cut)}
@@ -32,6 +35,13 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .rSkip:focus{top:5px}
 .edition .tiny{font:700 clamp(12px,.92vw,14px)/1.5 var(--label-font);letter-spacing:.025em}
 .lamp{vertical-align:middle;display:inline-block;background:var(--hot);border-radius:50%;width:9px;height:9px;margin-right:7px}
+/* Shared body axes. The glass rail and stage retain their own framing. */
+.edition {
+ --content:1160px;
+ --hero:1440px;
+ --gutter:clamp(18px,5vw,20px);
+ --rhythm:clamp(48px,5.5vw,82px);
+}
 /* Instrument */
 .prod{display:grid;grid-template-columns:.78fr 1.35fr;align-items:center;gap:5%;padding-block:clamp(55px,6vw,124px)}
 .prod{min-height:min(820px,84svh)}
@@ -63,10 +73,6 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .edition.product .band:not(.band--engines){background:var(--sheet);color:var(--pen)}
 .edition.product .heading h2{font:700 clamp(32px,3.7vw,61px)/1.19 Seed,sans-serif;letter-spacing:-.06em}
 .edition.product .heading p{line-height:1.65}
-.zoomer{border:0;padding:0;max-width:96vw;max-height:94svh;background:transparent;cursor:zoom-out}
-.zoomer::backdrop{background:#070822d9}
-.zoomer img{max-height:92svh;max-width:95vw;display:block}
-.zoomer button{position:fixed;top:11px;right:11px;background:white;color:black;border:none;border-radius:50%;width:38px;height:38px;font-size:26px;cursor:pointer}
 /* Field manual and listening notes */
 .edition:is(.manual,.guide){font:17px/1.77 Seed,sans-serif;--ink:var(--pen);--paper:var(--sheet);--pick:var(--blue);--line:var(--rule);--card:var(--sheet);--kw:var(--blue);--well:color-mix(in srgb,var(--pen) 6%,var(--sheet));--doc-shadow:none;--doc-shadow-sm:none}
 .edition:is(.manual,.guide) main{padding:0;margin:0;max-width:none}
@@ -75,13 +81,13 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 /* Keep the old page margins and grid proportions. Limit the line length
    in proportion to the smaller body text, including on a large monitor. */
 .edition:is(.guide,.manual){--reading-size:1rem}
-@media(min-width:1100px) and (min-height:810px){.edition.guide{--reading-size:1.0625rem}}
-.rHero,.rIndex,.reader{width:min(88vw,calc(65 * var(--reading-size,1rem)));margin:auto}
+@media(min-width:1100px) and (min-height:810px){.edition:is(.guide,.manual){--reading-size:1.0625rem}}
+.rHero,.reader{width:min(90vw,calc(var(--content) - 2 * var(--gutter)),calc(67.5 * var(--reading-size,1rem)));margin:auto}
 .rHero{display:grid;grid-template-columns:1.34fr 1fr;gap:5%;padding:clamp(28px,3vw,44px) 0;align-items:center;text-align:left}
 .rHero h1{font:700 clamp(36px,3.6vw,52px)/1.18 Round,Seed,sans-serif;color:var(--pen);margin:13px 0}
 .rHero p{font:400 1.0625rem/1.64 Seed,sans-serif;color:var(--pen);letter-spacing:-.015em;max-width:34em}
 .guide .rHero{grid-template-columns:minmax(0,1fr) minmax(0,35%)}
-.guide .rHero h1{font-size:clamp(42px,4.35vw,64px)}
+.edition:is(.guide,.manual) .rHero h1{font-size:clamp(36px,3.9vw,56px)}
 .guide .rHero a{display:inline-block;font-weight:bold;border-bottom:2px solid}
 .waveArt canvas{width:100%;height:auto;display:block}
 .waveArt div{text-align:right}
@@ -92,8 +98,8 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .rSearch ol:not(:empty){position:absolute;top:100%;width:100%;margin:0;padding:16px;list-style:none;font:15px/1.52 Seed,sans-serif;max-height:45svh;overflow:auto;background:var(--sheet);border:1px solid var(--rule);box-shadow:0 16px 30px #1016281a;z-index:6}
 .rSearch a{display:block;padding:14px 6px;border-bottom:1px solid var(--rule)}
 .rSearch a:hover{color:var(--blue)!important;background:var(--well)}
-.rIndex{display:flex;gap:13px 2.5vw;flex-wrap:wrap;padding-block:14px;border-block:1px solid var(--rule);font:700 16px Seed,sans-serif}
-.rIndex a:hover{text-decoration:underline!important}
+
+
 /* The guide is read in sequence. The manual also has many short lookup tables. */
 .reader{--leading:1.76;display:grid;grid-template-columns:minmax(205px,.35fr) minmax(0,1fr);gap:6%;align-items:start;padding-top:36px}
 :lang(en) .reader{--leading:1.66}
@@ -118,7 +124,7 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .edition .reader .ch .sum li,
 .edition .reader .ch .rNote,
 .edition .reader .ch .rNote p,
-.edition .reader .ch .rFirst li{font-family:Seed,system-ui,sans-serif;font-size:var(--reading-size);font-weight:400;line-height:var(--leading)}
+.edition .reader .ch.rFirst li{font-family:Seed,system-ui,sans-serif;font-size:var(--reading-size);font-weight:400;line-height:var(--leading)}
 .edition .reader .ch>p.q{font-weight:700;font-size:clamp(1.0625rem,1.28vw,1.1875rem);line-height:1.55}
 .edition .reader .ch :is(p.note,.listen__note){font-size:.9rem;line-height:1.65;color:var(--soft)}
 .edition .reader .ch .gloss dd{font-size:.9rem;line-height:1.65}
@@ -152,6 +158,10 @@ html[lang=ko] .reader .ch .tbl :is(td,th){word-break:keep-all}
 .reader .ch .tbl :is(td,th):first-child{width:19%;font-weight:700}
 .reader .ch .tbl--num :is(th,td):first-child{width:1%;white-space:nowrap;text-align:center}
 .reader .ch .tbl--num :is(td,th):nth-child(2){width:21%;font-weight:700}
+.reader .ch .tbl--engines table{min-width:43rem;overflow:visible}
+.reader .ch .tbl--engines th:first-child{position:sticky;left:0;z-index:1;width:14%;box-shadow:1px 0 var(--rule)}
+.reader .ch .tbl--engines tbody th{background:var(--sheet)!important}
+.reader .ch .tbl--engines tbody tr:last-child th{border-bottom:0!important}
 .reader .ch .tbl th{font-size:.84375rem}
 .edition .reader .ch .tbl code{font-size:.87em;overflow-wrap:normal;word-break:normal}
 .reader .ch .tbl[data-pan]::before{content:attr(aria-label);display:block;position:sticky;left:0;width:fit-content;padding:7px 10px;font:700 .8125rem/1.4 Seed,sans-serif;color:var(--blue)}
@@ -172,10 +182,10 @@ html[lang=ko] .reader .ch .tbl :is(td,th){word-break:keep-all}
 .reader img{height:auto;max-width:100%}
 .reader .rFirst ol{margin:0;padding-left:1.4em}
 .rFirst li{padding:5px}
-.reader :target:not(.ch){outline:2px solid var(--blue);outline-offset:4px}
+.reader :target:not(.ch,.sdeck,.recordPath){outline:2px solid var(--blue);outline-offset:4px}
 @media(max-width:940px){
 
- .edition:is(.guide,.manual) :is(.rHero,.rIndex,.reader){max-width:45rem}
+ .edition:is(.guide,.manual) :is(.rHero,.reader){max-width:45rem}
  .reader{display:block;padding-top:23px}.edition .reader .toc{position:static;max-height:none;margin-bottom:24px;padding:0}.edition .reader .toc ol{columns:2}
  .prod{grid-template-columns:1fr 1.3fr;gap:4%}
 }
@@ -190,7 +200,7 @@ html[lang=ko] .reader .ch .tbl :is(td,th){word-break:keep-all}
  .actions{margin-top:19px}.actions a:first-child{padding:14px}
  .pitch h1{margin:15px 0}.pitch h2 br{display:none}.pitch h2{font-size:27px}
  .rSkins{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.edition .rSkins button{justify-content:center;font-size:14px}
- .rHero h1,.guide .rHero h1{font-size:clamp(29px,9.3vw,44px);margin:10px 0}
+ .edition:is(.guide,.manual) .rHero h1{font-size:clamp(29px,9.1vw,44px);margin:10px 0}
  .rHero p{font-size:1rem}
  .waveArt{margin-inline:auto}
  .reader .ch .tbl :is(td,th){padding:7px clamp(5px,1.7vw,8px)}
@@ -198,7 +208,8 @@ html[lang=ko] .reader .ch .tbl :is(td,th){word-break:keep-all}
  .reader .ch .tbl th{font-size:.8125rem}
  .reader .toc a{min-height:42px}
  .guide .reader .ch>.fig{padding:11px}
- .rIndex{font-size:14px;gap:16px}.reader .toc .toc__t b{font-size:13px}.reader .toc ol{column-gap:13px}.reader .toc a{gap:4px}
+
+.reader .toc .toc__t b{font-size:13px}.reader .toc ol{column-gap:13px}.reader .toc a{gap:4px}
  .reader .ch :is(.rNote,.sum,.q){padding:11px 13px}
  .edition .reader .ch .sum{padding:12px 14px}
  .reader .ch__head{gap:9px}.reader .ch .ch__num{width:32px;height:32px;font-size:13px}
@@ -209,7 +220,7 @@ html[lang=ko] .reader .ch .tbl :is(td,th){word-break:keep-all}
 }
 html.still,.still *,.still *::before,.still *::after{animation-play-state:paused!important;transition-duration:0s!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important}}
-@media print{.rail,.rSearch,.rIndex,.rFoot,.reader .toc{display:none!important}.reader{display:block;width:100%}.reader .ch{display:block!important}.reader figure,table{break-inside:avoid}}
+@media print{.rail,.rSearch,.rFoot,.reader .toc{display:none!important}.reader{display:block;width:100%}.reader .ch{display:block!important}.reader figure,table{break-inside:avoid}}
 .edition .pitch h1{letter-spacing:-.018em;font-weight:700}
 
 body.edition.guide,body.edition.manual{background:var(--sheet)!important}
@@ -307,7 +318,7 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
 .edition :is(.prod,.rHero)::after{background:var(--dots);mask-image:linear-gradient(160deg,#0009,transparent 44%,#0004 65%,transparent 90%)}
 .edition :is(.rHero,.rFirst,.pitch,.heading,.reader .ch) :is(h1,h2){font-family:Round,Seed,sans-serif;font-weight:700;letter-spacing:-.038em;text-wrap:balance}
 .edition .pitch h1{margin:12px 0 18px;line-height:0}
-.edition .pitch .flipperMark,.product #getFlipper .flipperMark{transform:translateX(-2%)}
+.edition .pitch .flipperMark{transform:translateX(-2%)}
 .edition .pitch h2{line-height:1.26}
 .edition .prod{min-height:min(775px,81svh)}
 .edition .preview{
@@ -342,12 +353,17 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
 }
 .edition .waveArt{border-radius:8% / 9%;padding:2% 4% 4%;background:var(--glass),var(--dots)}
 .edition .waveArt .tiny{font-size:12px;color:var(--blue);letter-spacing:.03em}
-.edition .rSearch{border-radius:18px;padding:16px 19px;z-index:4}
+.edition .rSearch{
+ border-radius:18px;padding:16px 19px;z-index:4;display:grid;align-items:baseline;
+ grid-template-columns:minmax(0,1fr) auto;column-gap:6px
+}
+.edition .rSearch input{grid-column:1/-1;grid-row:2;min-width:0}
 .edition .rSearch input{border:1px solid var(--edge);border-radius:12px;background:var(--sheet);box-shadow:inset 0 2px 5px #174d8821;font:16px Seed,sans-serif;padding:15px 16px;margin-top:9px}
 .edition .rSearch ol:not(:empty){left:0;border-radius:14px;box-shadow:0 18px 44px #0c225838;max-height:40svh;overflow:auto}
-.edition .rSearch [role=status]:not(:empty){padding-top:8px;font-size:14px}
-.edition .rIndex{color:var(--blue);justify-content:space-between}
-.edition .rIndex a{font:700 15px Seed,sans-serif}
+.edition .rSearch [role=status]{grid-column:2;grid-row:1;color:var(--soft);font:400 13px/1.45 Seed,sans-serif}
+.edition .rSearch .matchHint{color:var(--soft);font-size:14px;padding:6px 5px 0}
+
+
 .edition .reader .ch .ch__num{background:var(--glass),var(--ice);color:var(--blue);border:1px solid var(--edge);box-shadow:inset 0 1px var(--glint),0 2px 3px #1665ba13;font:700 17px Seed,sans-serif}
 .edition .reader .ch :is(.rNote,.sum,.q){border-radius:15px;background:color-mix(in srgb,var(--ice) 23%,var(--sheet))}
 .edition .rFirst .tiny{color:var(--blue)}
@@ -368,11 +384,168 @@ body.edition.guide,body.edition.manual{background:var(--sheet)!important}
  .edition .waveArt{border-radius:20px;width:min(100%,360px);padding:7px 12px 10px}
  .edition .waveArt canvas{max-width:188px;margin:auto}
  .edition .rSearch{padding:16px 18px}
- .edition .rIndex{display:grid;grid-template-columns:1fr 1fr;gap:11px 7px}
- .edition .rIndex a{font-size:14px}
+
+
  .edition .reader .ch h2{font-size:25px}
  .edition .rSkins{margin-top:8px}
  .edition .pitch h1{margin:7px 0 10px}
+}
+/* High-contrast markers and controls for reading diagrams. */
+.manual .reader .tbl .nb{color:#fff;background:#b03c0d;border-color:#b03c0d;font:700 13px/1 Seed,sans-serif}
+.guide .reader .tone__ctl button[data-f][aria-pressed="true"]{background:var(--blue);color:var(--sheet);border-color:var(--blue)}
+.guide .reader :is(.nyq__ctl,.tone__ctl,.listen__row,.pgrid__dirs) button{min-height:44px}
+.guide .reader input[type="range"]{min-height:40px}
+.guide .reader .ch p.note{font-size:max(.92rem,14px)}
+/* Signal and recording example in chapter two */
+.guide .reader .recordPath{
+ --tape-mid:#d7deee;--tape-up:#1744ba;--tape-pos:#688beb;--tape-low:#abbff4;
+ --tape-down:#f06135;--tape-neg:#f09877;
+ width:100%;margin:3px 0;display:grid;justify-items:center;gap:13px;
+ border-block:1px solid var(--rule);padding:21px 0;line-height:1.6
+}
+.edition .reader :is(.recordPath,.sdeck){scroll-margin-top:calc(var(--reading-offset) - 12px)}
+.recordPath>b{font:700 1.12em/1.4 Seed,sans-serif}
+.recordPath>svg{width:min(100%,480px);height:auto;overflow:visible}
+.recordPath text{font:700 13px Seed,sans-serif;fill:var(--pen)}
+.recordPath__marks{text-anchor:middle;fill:var(--blue);font-variant-numeric:tabular-nums}
+.recordPath__cursor{color:var(--blue)}
+.recordPath__control{
+ width:min(100%,460px);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;
+ font:700 14px/1.5 Seed,sans-serif
+}
+.recordPath__control output{color:var(--blue);font-variant-numeric:tabular-nums}
+.guide .recordPath__control input{
+ flex:1 1 100%;width:100%;height:44px;margin:0;cursor:ew-resize;accent-color:var(--blue);touch-action:pan-y
+}
+.recordPath .diagramView .recordPath__control{flex:none;margin:0 auto;padding:10px 14px 0}
+.recordPath figcaption{color:var(--soft);font:400 max(.9rem,14px)/1.65 Seed,sans-serif;text-wrap:pretty;max-width:35em}
+.guide .reader .ch .fig.mp .mp__stop{box-shadow:none;background:none;border:0;border-radius:0;gap:6px;padding:8px}
+.guide .reader .ch .fig.mp .mp__ch a{
+ display:inline-flex;align-items:center;min-height:40px;min-width:40px;justify-content:center;
+ background:none;color:var(--blue);font:700 14px/1.4 Seed,sans-serif;text-decoration:underline;text-underline-offset:.2em
+}
+.guide .reader .ch .fig.mp .mp__stop small{font-size:14px}
+.guide .reader .ch :is(.fig,.recordPath)>.diagramZoom{
+ display:block;margin:4px 0 0 auto;padding:7px 5px;min-height:44px;
+ border:0;box-shadow:none;border-radius:0;background:none;color:var(--blue);
+ font:700 14px/1.3 Seed,sans-serif;cursor:zoom-in
+}
+.guide .reader .ch :is(.fig,.recordPath)>.diagramZoom:hover{text-decoration:underline}
+.guide .reader .ch .fig:has(>.diagramZoom) figcaption{margin-top:3px}
+.guide .reader .canZoom{cursor:zoom-in}
+.edition:has(.diagramView[open]){overflow:hidden}
+.edition .diagramView[open]{
+ display:flex;flex-direction:column;border:0;border-radius:15px;padding:0;margin:auto;overflow:hidden;
+ width:min(1120px,96vw);max-width:96vw;max-height:94dvh;color:var(--pen);background:var(--sheet)
+}
+.edition .diagramView::backdrop{background:rgba(9,17,41,.76)}
+.edition .diagramTools{display:flex;gap:7px;align-items:center;justify-content:end;padding:8px 11px;border-bottom:1px solid var(--rule)}
+.edition .diagramTools span{margin-right:auto;font:400 14px/1.36 Seed,sans-serif;color:var(--soft)}
+.edition .diagramTools button{
+ cursor:pointer;min-width:44px;min-height:44px;border:1px solid var(--rule);border-radius:12px;
+ background:var(--well);color:var(--blue);font:700 18px/1.3 Seed,sans-serif
+}
+.edition .diagramTools button:last-child{padding:0 11px;font-size:15px}
+.edition .diagramTools button:disabled{opacity:.45;cursor:default}
+.edition .diagramPane{min-height:0;overscroll-behavior:contain;overflow:auto;padding:14px}
+.edition .diagramPane:focus-visible{outline-offset:-4px}
+.edition .canInspect{cursor:zoom-in}
+.edition .canInspect:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.edition .zoomer .diagramPane{padding:0;scrollbar-width:thin}
+.edition .zoomer .diagramPane img{display:block;width:var(--diagram-width);min-width:0;max-width:none;height:auto;margin:auto}
+.edition .zoomer .diagramPane.fit img{max-height:calc(94dvh - 62px);object-fit:contain}
+.edition .diagramTools{flex-shrink:0}
+.edition .diagramTools button{flex-shrink:0}
+@media(max-width:370px){.edition .diagramTools span{font-size:12px}}
+.guide .reader .ch :is(.fig,.recordPath) .diagramPane>svg{width:var(--diagram-width);max-width:none;cursor:auto}
+@media(max-width:650px){
+ .guide .reader .ch .fig.mp .mp__row{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+ .guide .reader .ch .fig.mp .mp__stop{
+  display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:13px;row-gap:2px;
+  justify-items:start;text-align:left;align-items:center;padding:0
+ }
+ .guide .reader .ch .fig.mp .mp__ico{grid-row:1/4}
+ .guide .reader .ch .fig.mp .mp__arrow{display:none}
+ .guide .reader .ch .fig.mp .mp__stop~.mp__stop{padding-top:13px;border-top:1px solid var(--rule)}
+ .guide .reader .ch .fig.mp .mp__ch{margin:0}
+ .guide .reader .ch .fig.mp .mp__ch a{padding-inline:3px;justify-content:start}
+ .guide .reader .ch :is(.fig,.recordPath)>.diagramZoom{min-height:44px}
+}
+@media print{
+ .guide .reader .ch :is(.fig,.recordPath)>.diagramZoom,.recordPath__control{display:none}
+}
+/* Field manual and essay. Keep the article legible beside the chapter list. */
+.edition.manual .rHero{z-index:5}
+.edition.manual .rHero p a,.edition .reader .practiceLinks a{
+ color:var(--blue);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.23em
+}
+.edition .reader .practiceLinks{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px}
+.edition .reader .practiceLinks a{display:inline-flex;align-items:center;min-height:44px;font:700 15px/1.5 Seed,sans-serif}
+.edition.manual .rHero p a:hover,.edition .reader .practiceLinks a:hover{text-decoration-thickness:2px}
+.edition .rSearch ol:empty{display:none}
+.edition .rSearch ol:not(:empty){padding:5px 15px;overscroll-behavior:contain;scrollbar-width:thin}
+.edition .rSearch li:last-child a{border:0}
+.edition .rSearch a,.edition .rSearch button{display:block;min-height:44px;text-align:left;width:100%;padding:11px 5px;line-height:1.48}
+.edition .rSearch :is(a,button):focus-visible{outline-offset:-2px}
+.edition .rSearch small{display:block;font:700 12px/1.7 Seed,sans-serif;color:var(--blue)}
+.edition .rSearch button{background:none;border:0;color:var(--blue);font-weight:700}
+.edition .rSearch label{cursor:text}
+.edition .rSearch input:focus{border-color:var(--blue)}
+.edition .reader .toc>button{display:none}
+.edition .reader .toc a[href="#first"] .toc__n::before{visibility:hidden}
+.edition .reader .ch>h3:not(.sub){margin:15px 0 -3px;font:700 clamp(20px,1.58vw,24px)/1.4 Seed,sans-serif;letter-spacing:-.025em}
+.edition .reader .ch .sub::before{display:none}
+.edition .reader .ch .sub{font:700 clamp(20px,1.58vw,24px)/1.4 Seed,sans-serif}
+.edition .reader .ch>.q{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;padding:0 0 16px}
+.edition .reader .ch>.q>span{color:var(--blue)}
+.edition .reader .ch .deep.faq{
+ border:0;border-block:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;overflow:visible
+}
+.edition .reader .ch .deep.faq+.deep.faq{margin-top:-19px}
+.edition .reader .ch .deep.faq>summary{
+ font:700 var(--reading-size)/1.54 Seed,sans-serif;min-height:56px;background:none;
+ padding-block:15px;padding-left:0;color:var(--pen);cursor:pointer
+}
+.edition .reader .ch .deep.faq[open]>summary,.edition .reader .ch .deep.faq>summary:hover{color:var(--blue)}
+.edition .reader .ch .deep.faq .deep__body{padding:5px 4px 22px 0;border:0}
+.edition .reader .ch .deep__body>*{min-width:0}
+.edition .reader .ch :is(.tbl,figure){max-width:100%;min-width:0}
+.edition .reader .ch h2,.edition .reader .ch h3{overflow-wrap:anywhere}
+.edition .reader .ch :is(code,kbd){font-variant-ligatures:none}
+.edition .reader .ch p code,.edition .reader .ch li code{font-size:.9em;line-height:inherit}
+.edition .reader .ch .deep:target{outline:none;border-top-color:var(--blue)}
+.edition .reader .ch .deep:target>summary{color:var(--blue)}
+@media(max-width:940px){
+ .edition.guide .rHero .articleTools a[href="#contents"]{display:none}
+ .edition .reader .toc.collapsible>h2,.edition .reader .toc.collapsible>button[aria-expanded=false]+ol{display:none}
+ .edition .reader .toc.collapsible>button{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;
+  width:100%;background:none;border:0;border-block:1px solid var(--rule);color:var(--blue);
+  font:700 16px/1.5 Seed,sans-serif;min-height:48px;padding:7px 5px 7px 0
+ }
+ .edition .reader .toc.collapsible>button::after{
+  content:"";width:9px;height:9px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)
+ }
+ .edition .reader .toc.collapsible>button[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+ .edition .reader .toc a{min-height:44px}
+ .edition .reader .toc li{break-inside:avoid}
+}
+@media(max-width:760px){
+ .edition:is(.guide,.manual) :is(.rHero,.reader){width:calc(100% - 2 * var(--gutter))}
+ .edition.manual .rHero{gap:18px}
+ .edition.manual .rHero p{margin:0;text-wrap:pretty}
+ .edition .rSearch{padding:13px 15px 15px}
+ .edition .rSearch input{margin-top:6px;padding:13px 12px}
+ .edition .rSearch ol:not(:empty){max-height:min(42svh,320px);margin-top:5px}
+ .edition .reader{padding-top:14px}
+ .edition .reader .ch .deep.faq+.deep.faq{margin-top:-16px}
+ .edition .reader .practiceLinks{gap:0 16px}
+ .edition .reader .practiceLinks a{font-size:14px}
+ .edition .reader .ch__head .ch__num{flex-shrink:0}
+}
+@media(max-width:359px){
+ .edition .reader .toc ol{columns:1}
+ .edition .reader .ch h2{font-size:23px}
 }
 @media print{.edition :is(.prod,.rHero)::before,.edition :is(.prod,.rHero)::after{display:none}}
 html[lang=en] .edition :is(.pitch,.heading,.reader .ch) :is(h1,h2),
@@ -384,7 +557,7 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
 .product .heroShot .shot--night,:root[data-theme=night] .product .heroShot .shot--day{display:none}
 :root[data-theme=night] .product .heroShot .shot--night{display:block}
 .product #pond .preview{max-width:660px;margin:0 auto 24px}
-.product #pond .rSkins button{min-height:40px;cursor:pointer;color:var(--pen);white-space:nowrap}
+.product #pond .rSkins button{min-height:44px;cursor:pointer;color:var(--pen);white-space:nowrap}
 .product #pond .rSkins button[aria-pressed=true]{color:var(--blue)}
 .product .sessions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,7vw,104px)}
 .sessions .session h2{font:700 clamp(26px,2.6vw,44px)/1.22 Round,Seed,sans-serif;letter-spacing:-.04em;text-wrap:balance}
@@ -417,22 +590,22 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
 .product .sourceSlot small{font:400 12px/1.4 Seed,sans-serif;opacity:1}
 .product .release{display:grid;gap:2px;font:400 14px/1.5 Seed,sans-serif;color:var(--soft)}
 .product .release strong{font-weight:700;color:var(--pen);margin-bottom:3px}
-.product .rTail{padding-block:0;text-align:center}
-.product .rTail section{padding-block:clamp(38px,4.6vw,76px)}
+.product .rTail{padding:0 var(--gutter);max-width:var(--content);text-align:center}
+.product .rTail section{padding-block:var(--rhythm)}
 .product .rTail h2{font-family:Round,Seed,sans-serif;letter-spacing:-.038em;margin:0 auto 22px;text-wrap:balance}
 .product .rTail p{margin:12px auto 0;max-width:39em;text-wrap:pretty}
 .product .rTail :is(#install,#support) p{text-wrap:balance}
 .product .rTail p.terms{color:var(--soft);font-size:clamp(14px,1vw,17px);max-width:44em;margin-top:24px}
 .product .rTail p a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:.2em}
 .product .rTail #docs,.product .rTail #docs a{justify-content:center}
-.product .rTail #faq details{max-width:800px;margin:auto}
+.product .rTail #faq details{max-width:850px;margin:auto;text-align:left}
 .product .rTail #faq details+details{border-top:1px solid var(--rule)}
-.product .rTail #faq summary{font-size:clamp(16px,1.3vw,21px);line-height:1.5;list-style:none;text-wrap:balance}
+.product .rTail #faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:clamp(16px,1.3vw,21px);line-height:1.5;list-style:none;text-wrap:balance}
 .product .rTail summary::-webkit-details-marker{display:none}
 .product #faq summary::after{content:'+';display:inline-block;margin-left:.55em;color:var(--blue);font:400 1.1em/1 var(--label-font)}
 .product #faq [open] summary::after{content:'−'}
 .product #faq summary:hover,.product #faq [open] summary{color:var(--blue)}
-.product #faq details p{color:var(--soft);margin:0 auto 22px;max-width:38em;font-size:clamp(15px,1.1vw,18px)}
+.product #faq details p{color:var(--soft);margin:0 0 22px;max-width:44em;font-size:clamp(15px,1.1vw,18px)}
 .product .support__keys{margin-top:24px;gap:14px}
 .product .rTail .donate{min-height:48px;color:white;font:700 15px Seed,sans-serif;border:1px solid #164aa4;background:linear-gradient(#4d92ee,#2a65c8 48%,#174ab2 51%,#2866ce);box-shadow:inset 0 1px 1px #fff9,0 4px 10px -5px #1954ac99}
 .product .rTail .donate--kofi{background:linear-gradient(#5979ed,#355ac9 48%,#2341a0 51%,#325bc2)}
@@ -453,28 +626,31 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
 .product .pitch .release :is(a:hover,a:focus-visible) { text-decoration:underline; text-underline-offset:.22em }
 .product .rTail #install.downloads { max-width:none; display:block; text-align:center }
 .product .rTail #download { scroll-margin-top:calc(var(--reading-offset) + 8px); margin-bottom:clamp(12px,1.5vw,18px) }
-.product .getGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,72px); max-width:1060px; margin:0 auto; text-align:left }
-.product .getGrid .getItem { display:flex; flex-direction:column; min-width:0; padding-top:19px; border-top:2px solid var(--pen); color:var(--pen); scroll-margin-top:calc(var(--reading-offset) + 10px) }
-.product .getGrid #updater { border-color:var(--blue); container-type:inline-size }
-.product .getRoute { display:flex; align-items:center; flex-wrap:wrap; gap:5px 10px; margin-bottom:14px; font:700 16px/1.4 var(--label-font) }
-.product .getRoute b { color:var(--soft); font:700 13px/1.4 var(--label-font); letter-spacing:0; padding-block:4px }
-.product #updater .getRoute b {
- padding-inline:11px; border-radius:20px; color:var(--blue); background:var(--glass),var(--ice);
- box-shadow:inset 0 1px var(--glint),0 0 0 1px var(--edge),0 3px 6px -4px #20458755
+/* Platform first, then two ways to install the same instrument. */
+.edition .osPicker {
+ display:inline-flex; gap:4px; padding:4px; border:1px solid var(--edge);
+ border-radius:32px; background:var(--glass),var(--ice); box-shadow:inset 0 1px var(--glint)
 }
-.product #direct .getRoute b { border-left:1px solid var(--rule); padding:0 0 0 10px }
-.product #direct .getRoute { min-height:26px }
-.product .getHead { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; min-height:40px; container-type:inline-size }
-.product #getFlipper .flipperMark { width:108px; width:clamp(86px,34cqi,114px) }
-.product .getHead h3 { color:inherit; font:700 clamp(23px,2.1vw,31px)/1.23 Round,Seed,sans-serif; letter-spacing:-.045em; text-transform:none; margin:0 }
-.product .getHead>span { color:var(--blue); font:700 14px/1.4 var(--label-font); white-space:nowrap; letter-spacing:0; font-variant-numeric:tabular-nums }
-.product .rTail #install .getItem p { text-align:left; text-wrap:pretty; margin:13px 0 23px; font:400 clamp(15px,1.2vw,17px)/1.63 Seed,sans-serif; color:var(--soft); max-width:none }
-.product .rTail #install p.getLead { margin:0 auto clamp(40px,4.4vw,60px); max-width:42em; color:var(--soft); font:400 clamp(15px,1.08vw,17px)/1.68 Seed,sans-serif; text-align:center; text-wrap:balance }
+.edition .osPicker button {
+ border-radius:26px; min-height:44px; padding:8px clamp(18px,2.7vw,36px); border:none;
+ font:700 15px/1.3 Seed,sans-serif; color:var(--pen); cursor:pointer; background:transparent
+}
+.edition .osPicker button[aria-pressed=true] { background:var(--pen); color:var(--sheet) }
+.edition .osPicker button[aria-pressed=false]:hover { box-shadow:0 0 0 1px var(--edge); background:var(--glass) }
+.product .getGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,64px); text-align:left }
+.product .getItem { display:flex; flex-direction:column; min-width:0; padding-top:22px; border-top:1px solid var(--rule); color:var(--pen) }
+.product .getItem:target { border-color:var(--blue) }
+.product .getRoute { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 14px }
+.product .getRoute h3 { font:700 clamp(20px,1.85vw,27px)/1.3 Seed,sans-serif; letter-spacing:-.035em; margin:0 }
+.product .getRoute b { color:var(--soft); font:700 14px/1.4 Seed,sans-serif }
+.product #updater .getRoute b { color:var(--blue) }
+.product .rTail #install .getItem p { text-align:left; text-wrap:pretty; margin:10px 0 22px; font:400 clamp(15px,1.17vw,17px)/1.65 Seed,sans-serif; color:var(--soft); max-width:none }
+.product .rTail #install .getLead { margin:20px auto 32px; color:var(--soft); font:400 16px/1.63 Seed,sans-serif; max-width:40em; text-wrap:balance }
+.product .getLead strong { display:block; color:var(--pen); font-size:1.1em; margin-bottom:4px }
+.product .rTail #install .betaNote { margin:20px auto 0; font-size:14px; color:var(--soft) }
 .product .getFiles { display:grid; gap:10px; margin-top:auto }
-.product .getMore { display:flex; flex-flow:row wrap; gap:0 20px; align-items:center; margin-top:10px; min-height:44px }
 @media(min-width:821px) {
-  .product .getGrid .getItem { display:grid; grid-template-rows:auto auto 1fr auto auto; align-content:stretch }
-  .product .getFiles { margin-top:0 }
+ .product .getGrid .getItem { display:grid; grid-template-rows:auto 1fr auto auto; align-content:stretch }
 }
 /* Mobile PC-only reminder + share/copy bar — quiet editorial hairline */
 .pcBanner {
@@ -493,9 +669,9 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
   font:700 13px/1.2 Seed,sans-serif; cursor:pointer; white-space:nowrap
 }
 .pcBanner button:is(:hover,:focus-visible) { background:var(--blue); color:var(--sheet); border-color:var(--blue) }
-@media(max-width:760px) { .pcBanner { display:flex; flex-wrap:nowrap } }
+@media(max-width:820px),(pointer:coarse) { .pcBanner { display:flex; flex-wrap:nowrap } }
 /* Inline collapsible first-run & setup guides — unified hairline editorial accordion */
-.safeStack { display:grid; gap:0; max-width:1060px; margin:clamp(32px,4vw,48px) auto 0; text-align:left; border-top:1px solid var(--rule) }
+.safeStack { display:grid; gap:0; max-width:100%; margin:clamp(24px,3vw,42px) auto 0; text-align:left; border-top:1px solid var(--rule) }
 .safeSteps { border-bottom:1px solid var(--rule); background:transparent }
 .safeSteps summary {
   display:flex; align-items:center; justify-content:space-between; gap:16px;
@@ -534,36 +710,64 @@ html[lang=en] .edition.guide .rHero h1{font-family:Seed,sans-serif;letter-spacin
 .product .rTail a.getFile { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:14px; padding:15px 19px; border-radius:14px; text-decoration:none; min-width:0 }
 .product .getFile b { display:block; font:700 18px/1.38 Seed,sans-serif; letter-spacing:-.025em }
 .product .getFile small { display:block; font:400 13px/1.48 Seed,sans-serif; margin-top:5px; letter-spacing:0 }
-.product .getMore { display:flex; flex-flow:row wrap; gap:0 20px; align-items:center; margin-top:9px }
-@container (max-width:455px) {
-  .product #updater .getMore { display:grid; grid-template-columns:1.15fr 1fr; column-gap:12px }
-  .product #updater .getMore a { justify-self:start }
-}
+.product .getMore { display:flex; flex-flow:row wrap; gap:0 20px; align-items:center; margin-top:7px }
 .product .rTail .getMore a { display:flex; align-items:center; color:var(--blue); min-height:44px; font:700 14px/1.3 Seed,sans-serif; text-underline-offset:.22em }
 .product .rTail .getMore a:is(:hover,:focus-visible) { text-decoration:underline }
-.product .rTail #install .getNote { margin:22px auto 0; max-width:800px }
-.product .rTail #install .getNote p { margin:5px auto 0; max-width:52em; text-align:center; text-wrap:pretty; color:var(--soft); font:400 15px/1.65 Seed,sans-serif }
 .edition .chapters :is(#manager,#root-key) { scroll-margin-top:calc(var(--reading-offset) + 14px) }
 .edition .chapters .ch code { overflow-wrap:anywhere; white-space:normal }
 .edition .rail .pluginList a { display:flex; align-items:center; min-height:44px }
 .edition .rail .pluginList a+a:before { top:16px }
 @media(max-width:820px) {
-  .product .getGrid { grid-template-columns:minmax(0,1fr); gap:25px; max-width:520px }
-  .product .rTail #install .getNote p { text-align:left; max-width:520px; font-size:14px }
-  .product .getHead h3 { font-size:24px }
+  .product .getGrid { grid-template-columns:minmax(0,1fr); gap:18px; max-width:520px; margin:auto }
   .product .getItem .getFiles a { padding-inline:16px }
 }
 @media(max-width:420px) {
-  .product .getRoute { font-size:15px; gap:5px 8px; margin-bottom:9px }
-  .product .getRoute b { font-size:12px }
-  .product .pitch .releaseActions { gap:5px 14px }
+  .product .pitch .releaseActions { gap:4px 13px }
   .product .pitch .releaseActions a { font-size:14px }
   .product .getMore { gap:0 13px }
-  .product .rTail .getMore a { font-size:13px }
+  .product .rTail .getMore a { font-size:14px }
   .product .rTail a.getFile { column-gap:10px; padding:12px 14px }
   .product .getFile>span { display:contents }
   .product .getFile .getArrow { grid-area:1 / 3 }
   .product .getFile b { font-size:17px }
   .product .getFile small { font-size:12.5px; grid-area:2 / 1 / 3 / -1 }
-  .product .getHead h3 { font-size:22px }
+}
+
+/* Direct links from the manual can land below the platform chooser. */
+.product .getItem .osSwap,.product .getItem .osRequirement{display:none}
+.product .getItem:target .osRequirement{display:block;margin-top:5px}
+.product .getItem:target .osSwap:not(:empty){
+ display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;
+ font:700 14px/1.4 Seed,sans-serif;color:var(--blue);text-decoration:underline;text-underline-offset:.22em;cursor:pointer
+}
+
+/* Return to the outline between chapters without covering any of the text. */
+.reader .chapterLinks{display:none}
+@media screen and (max-width:940px){
+ .reader .chapterLinks{display:flex;align-items:center;gap:18px;justify-content:space-between}
+ .reader .chapterLinks a{display:flex;align-items:center;min-height:44px;font:700 14px/1.5 Seed,sans-serif;color:var(--blue);text-decoration:none}
+ .reader .chapterLinks a:hover{text-decoration:underline}
+ .reader .chapterLinks a:first-child{flex-shrink:0}
+ .reader .chapterLinks a+a{text-align:right}
+ .edition .reader .ch:has(.chapterLinks){padding-bottom:12px}
+ .reader #contents{scroll-margin-top:var(--reading-offset)}
+ .edition .rSearch #find{scroll-margin-top:calc(var(--reading-offset) + 36px)}
+}
+
+/* Locate the first three controls on the actual plug-in screens. */
+.edition .reader .rFirst a.locate{
+ display:inline;color:var(--blue);font:inherit;font-weight:700;text-decoration:underline;
+ text-decoration-thickness:1px;text-underline-offset:.18em;cursor:zoom-in
+}
+.edition .reader .rFirst a.locate:hover{background:var(--well);text-decoration-thickness:2px}
+.edition .reader .rFirst a.locate{padding-block:3px;white-space:nowrap}
+.edition .controlPhoto{width:var(--diagram-width);position:relative;isolation:isolate;overflow:hidden}
+.edition .zoomer .diagramPane .controlPhoto img{width:100%;max-height:none}
+.edition .controlPhoto i{
+ position:absolute;border:2px solid #113699;outline:2px solid #fff;border-radius:8px;
+ box-shadow:0 0 0 1800px #08132d7a;pointer-events:none
+}
+.edition .zoomer .controlHint{
+ flex-shrink:0;max-height:24dvh;overflow:auto;margin:0;padding:12px 16px;
+ color:var(--pen);font:400 15px/1.55 Seed,sans-serif;border-top:1px solid var(--rule)
 }

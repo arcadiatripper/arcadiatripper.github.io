@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "publisher": {
     "name": "arcadiatripper",
     "brand": "tripper",
     "artist": "RENÉ",
     "website": "https://arcadiatripper.com/",
-    "githubOrg": "https://github.com/arcadiatripper",
+    "githubAccount": "https://github.com/arcadiatripper",
     "contactEmail": "contact@arcadiatripper.com",
     "llmsTxt": "https://arcadiatripper.com/llms.txt"
   },
@@ -27,9 +27,11 @@
       "license": {
         "originalCode": "MIT",
         "distributedBinary": "AGPL-3.0",
-        "outputMusicFreeForCommercialUse": true
+        "outputMusicFreeForCommercialUse": true,
+        "outputMusicNote": "Sample rights are separate from the plug-in license."
       },
       "sourceRepo": "https://github.com/arcadiatripper/flipper-sampler",
+      "exactBuildSource": "https://github.com/arcadiatripper/flipper-sampler/tree/4a2b21317f892838e7ef2d5fd54c37079ec37c2b",
       "releaseNotesUrl": "https://github.com/arcadiatripper/flipper-sampler/releases/tag/v0.9.0-beta",
       "sha256SumsUrl": "https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/SHA256SUMS.txt",
       "bugReportUrl": "https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform",
@@ -54,10 +56,8 @@
           "minOs": "macOS 11",
           "architectures": ["arm64", "x86_64"],
           "universalBinary": true,
-          "formats": ["AU", "VST3", "Standalone"],
-          "standaloneApp": true,
-          "requiresDaw": false,
-          "dawNotes": "Use AU on a Software Instrument track in Logic Pro/GarageBand, VST3 in VST3-capable DAWs, or open flipper.app standalone.",
+          "formats": ["AU", "VST3"],
+          "dawNotes": "Choose tripper -> flipper on an instrument track. Use AU in Logic Pro or GarageBand, or VST3 in a compatible DAW.",
           "downloadUrl": "https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-macOS-universal.zip",
           "filename": "flipper-0.9.0-beta-macOS-universal.zip",
           "packaging": "zip",
@@ -67,15 +67,15 @@
             "signed": true,
             "signingType": "ad-hoc",
             "appleNotarized": false,
-            "firstRunNote": "macOS Gatekeeper may block first launch. Allow once via System Settings -> Privacy & Security -> Open Anyway."
+            "firstRunNote": "macOS may ask for approval. Verify the source and SHA-256 first. Leave the decision to the user in System Settings > Privacy & Security."
           },
           "installMethod": "manager-recommended-or-manual-script",
+          "managerMinOs": "macOS 12.3",
           "recommendedManagerProductId": "tripper-plugin-manager",
-          "installCommand": "Recommended: one-click Install/Update in tripper plugin manager 0.2.1 build 27. Manual: extract ZIP, review README.txt, run install.command.",
+          "installCommand": "On macOS 12.3 or later, use Install or Update in tripper plugin manager 0.2.1 build 27. For manual installation (required on macOS 11–12.2), extract the ZIP, review README.txt and run install.command.",
           "installPaths": {
             "AU": "~/Library/Audio/Plug-Ins/Components/flipper.component",
-            "VST3": "~/Library/Audio/Plug-Ins/VST3/flipper.vst3",
-            "Standalone": "~/Applications/flipper.app"
+            "VST3": "~/Library/Audio/Plug-Ins/VST3/flipper.vst3"
           },
           "backupPath": "~/Library/Application Support/tripper/Flipper Backups/",
           "userDataPath": "~/Music/flipper",
@@ -88,9 +88,8 @@
           "architectures": ["x64"],
           "universalBinary": false,
           "formats": ["VST3"],
-          "standaloneApp": false,
           "requiresDaw": true,
-          "dawNotes": "Windows build is VST3 only (no standalone EXE). Load tripper -> flipper on an Instrument/MIDI track inside a VST3-capable DAW.",
+          "dawNotes": "Choose tripper -> flipper on an instrument track in a VST3-compatible DAW.",
           "downloadUrl": "https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-Windows-x64.zip",
           "filename": "flipper-0.9.0-beta-Windows-x64.zip",
           "packaging": "zip",
@@ -155,10 +154,10 @@
             "signed": true,
             "signingType": "ad-hoc",
             "appleNotarized": false,
-            "firstRunNote": "macOS Gatekeeper may block first launch. Allow once via System Settings -> Privacy & Security -> Open Anyway."
+            "firstRunNote": "macOS may ask for approval. Verify the source and SHA-256 first. Leave the decision to the user in System Settings > Privacy & Security."
           },
           "flipperAutoInstall": true,
-          "flipperWorkflow": "One-click Install, Update or Reinstall in manager: verifies official ZIP size and SHA-256, installs AU/VST3/Standalone to user account, backs up previous bundles under ~/Library/Application Support/tripper/Flipper Backups (with automatic restore on failure) and rescans. Manual download remains available."
+          "flipperWorkflow": "One-click Install, Update or Reinstall in manager: verifies official ZIP size and SHA-256, installs AU/VST3 to user account, backs up previous bundles under ~/Library/Application Support/tripper/Flipper Backups (attempts to restore those bundles on failure) and rescans. Manual download remains available."
         },
         "windows": {
           "minOs": "Windows 10",
@@ -177,7 +176,7 @@
             "signed": false,
             "signingType": "unsigned",
             "smartScreenWarningExpected": true,
-            "firstRunNote": "Verify file source and SHA-256; in SmartScreen choose More info -> Run anyway."
+            "firstRunNote": "Windows may show a SmartScreen prompt. Verify the source and SHA-256 first. Leave approval to the user."
           },
           "flipperAutoInstall": true,
           "flipperWorkflow": "One-click Install or Update in manager with SHA-256 verification and UAC approval. Manual download remains available."

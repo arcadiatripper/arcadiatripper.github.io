@@ -36,6 +36,7 @@
     <loc>https://arcadiatripper.com/ko/flipper/manual/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/flipper/manual/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/flipper/manual/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/flipper/manual/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -43,6 +44,7 @@
     <loc>https://arcadiatripper.com/en/flipper/manual/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/flipper/manual/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/flipper/manual/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/flipper/manual/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -50,6 +52,7 @@
     <loc>https://arcadiatripper.com/ko/flipper/guide/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/flipper/guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/flipper/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/flipper/guide/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -57,6 +60,7 @@
     <loc>https://arcadiatripper.com/en/flipper/guide/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/flipper/guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/flipper/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/flipper/guide/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

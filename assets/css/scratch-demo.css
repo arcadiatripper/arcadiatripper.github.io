@@ -1,0 +1,96 @@
+/* Listening notes, chapter 10. A waveform and the actual scratch envelopes. */
+.guide .reader .ch .scratchLesson{
+ background:transparent;border:0;border-radius:0;padding:24px 0 0;box-shadow:none;line-height:var(--leading)
+}
+.guide .reader .ch .scratchLesson>h3{font-size:clamp(21px,1.9vw,26px)}
+.guide .reader .ch .scratchLesson>h3 small{display:none}
+.guide .reader .ch .sdeck{
+ margin:7px 0;display:grid;grid-template-columns:minmax(0,1fr);
+ padding:clamp(12px,2vw,22px);border:1px solid var(--edge);border-radius:18px;
+ background:linear-gradient(150deg,color-mix(in srgb,var(--ice) 42%,var(--sheet)),var(--sheet) 66%);
+ box-shadow:inset 0 1px var(--glint),0 8px 24px #16477f0a
+}
+.guide .reader .ch .sdeck .sdeck__prompt{font:400 16px/1.6 Seed,sans-serif;margin:0 0 3px;letter-spacing:normal}
+.sdeck__interactive{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sdeck :is(.sdeck__voices,.sdeck__play,.ownSound>div){display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.guide .sdeck .sdeck__interactive button,.sdeck input::file-selector-button{
+ min-height:44px;min-width:0;padding:9px 13px;font:700 14px/1.36 Seed,system-ui,sans-serif;color:var(--pen);
+ border:1px solid var(--edge);border-radius:10px;background:var(--glass),var(--sheet);
+ box-shadow:inset 0 1px var(--glint),0 2px 4px #1257980d;cursor:pointer
+}
+.guide .sdeck .sdeck__interactive button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--sheet);box-shadow:none}
+.guide .sdeck .sdeck__interactive button:hover:not(:disabled){border-color:var(--blue)}
+.guide .sdeck .sdeck__interactive button:disabled{opacity:.52;cursor:default;box-shadow:none;background:none}
+.guide .sdeck .sdeck__interactive [data-echo]{margin-left:auto}
+.guide .sdeck .sdeck__interactive [data-orig]{display:inline-flex;align-items:center;gap:8px}
+.sdeck [data-orig]::before{content:"";width:0;height:0;border:6px solid transparent;border-right:none;border-left:10px solid currentColor}
+.sdeck [data-orig][aria-pressed=true]::before{border:0;background:currentColor;width:10px;height:10px}
+.sdeck__state{margin-left:auto;color:var(--soft);font-size:14px}
+.sdeck__wave{
+ isolation:isolate;background:#0a1637;position:relative;height:clamp(83px,12vw,123px);
+ border-radius:9px;box-shadow:inset 0 2px 5px #08081787;overflow:hidden
+}
+.sdeck__wave input[type=range]{
+ position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;
+ opacity:0;z-index:2;cursor:ew-resize;touch-action:pan-y;appearance:none
+}
+.sdeck__wave input::-webkit-slider-thumb{appearance:none;width:2px;height:100%}
+.sdeck__wave input::-moz-range-thumb{border:none;width:2px;height:100%}
+.sdeck__wave:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+#scratch-tip{margin-top:-5px;font:400 14px/1.5 Seed,sans-serif;color:var(--soft)}
+.sdeck__wave::before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,#abdcff30 1px,transparent 1px) 0 0/12.5% 100%,linear-gradient(#aaddff40,#aaddff40) 0 center/100% 1px no-repeat
+}
+.sdeck .sdeck__wave svg{width:100%;height:100%;position:absolute;inset:0}
+.sdeck__wave path{stroke:#85eeff;stroke-width:2.4;stroke-linecap:round;fill:none}
+.sdeck__wave i{display:block;position:absolute;inset:0 auto 0 0}
+.sdeck__wave [data-zone]{background:#5d8df330;border:solid #9dc8ff90;border-width:2px 1px}
+.sdeck__wave [data-cursor]{width:2px;background:#ff675a;box-shadow:0 0 9px #79201d}
+.sdeck__wave [data-cursor]::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-bottom:none;border-top:10px solid #ff675a}
+.sdeck__patterns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.guide .sdeck .sdeck__patterns button{padding-inline:4px}
+.sdeck__lesson{display:grid;align-items:center;grid-template-columns:minmax(130px,39%) minmax(0,1fr);gap:16px;padding-block:8px}
+.sdeck__lesson path{fill:none;vector-effect:non-scaling-stroke}
+.sdeck__grid{stroke:var(--rule)}
+.sdeck__lesson [data-hand]{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:3 2}
+.sdeck__lesson [data-open]{stroke:var(--blue);stroke-width:3.5}
+.sdeck__lesson [data-head]{stroke:var(--hot);stroke-width:1.5}
+.sdeck__lesson [data-pattern]{color:var(--blue)}
+.guide .reader .ch .sdeck :is([data-explain],.ownSound p){font:400 15px/1.57 Seed,sans-serif;margin:4px 0 0;letter-spacing:normal}
+.ownSound{border-block:1px solid var(--rule)}
+.ownSound summary{font:700 15px/1.5 Seed,sans-serif;padding:11px 0;cursor:pointer;color:var(--blue)}
+.ownSound input{min-width:0;width:100%;max-width:420px;flex:1 1 210px;font:400 14px/1.4 Seed,sans-serif;color:var(--pen)}
+.ownSound input::file-selector-button{margin-right:8px;color:var(--blue)}
+.ownSound[open]{padding-bottom:12px}
+.ownSound>div{margin:12px 0 8px}
+.ownSound__status:empty{display:none}
+.guide .reader .ch .sdeck figcaption{font:400 14px/1.62 Seed,sans-serif;color:var(--soft);margin:14px 0 0}
+.sdeck audio{width:100%}
+@media(max-width:580px){
+ .guide .sdeck .sdeck__interactive button{font-size:14px;padding-inline:10px}
+ .sdeck__patterns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sdeck__lesson{grid-template-columns:minmax(0,1fr);gap:8px}
+ .sdeck__lesson>svg{max-width:250px;margin-inline:auto}
+ .sdeck__lesson>div{min-height:71px}
+ .sdeck__voices [data-voice]{flex:auto}
+ .sdeck__voices:has([data-voice="local"]:not([hidden])) [data-echo]{width:100%}
+ .sdeck__state{font-size:13px}
+}
+@media(max-width:365px){
+ .guide .sdeck .sdeck__interactive button{font-size:13px;padding-inline:7px}
+ .sdeck__voices button{flex:1 1 65px}
+}
+@media(forced-colors:active){
+ .guide .sdeck .sdeck__interactive button[aria-pressed=true]{outline:2px solid Highlight}
+ .sdeck__wave path,.sdeck__lesson [data-open]{stroke:CanvasText}
+}
+
+/* The meters have their own transport, separate from the scratch controls. */
+.guide .reader .mt__btns{display:flex;flex-wrap:wrap;gap:7px}
+.guide .reader .mt__btns button{
+ font:700 14px/1.35 Seed,sans-serif;cursor:pointer;min-height:44px;min-width:44px;
+ color:var(--pen);border:1px solid var(--edge);border-radius:10px;padding:8px 14px;background:var(--glass),var(--sheet)
+}
+.guide .reader .mt__btns button[aria-pressed=true]{color:var(--sheet);background:var(--blue)}
+.guide .reader .mt__btns button:disabled{cursor:default}

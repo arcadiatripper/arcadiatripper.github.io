@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="../../assets/fonts/site-regular.woff2?v=20261219h" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/site-bold.woff2?v=20261219h" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/flipper-ui/site-round.woff2?v=20261219f" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/css/navigation.css?v=20261223x" as="style">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>tripper plugin manager 0.2.1 — Free Plug-in Manager</title>
 <meta name="description" content="Install and update flipper, and browse 700+ free open-source instruments and effects like Dexed and Surge XT on Mac and Windows.">
 <link rel="canonical" href="https://arcadiatripper.com/en/updater/">
+<link rel="describedby" type="application/json" href="https://arcadiatripper.com/releases/manifest.json">
 <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/updater/">
 <link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/updater/">
 <link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/updater/">
@@ -31,16 +36,28 @@
     {
       "@type": "SoftwareApplication",
       "name": "tripper plugin manager",
-      "softwareVersion": "0.2.1",
+      "softwareVersion": "0.2.1 (Build 27)",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "macOS 12.3+, Windows 10/11 x64",
       "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "url": "https://arcadiatripper.com/en/updater/",
       "downloadUrl": "https://arcadiatripper.com/en/updater/#download",
       "releaseNotes": "https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1",
       "sameAs": "https://github.com/arcadiatripper/tripper-plugin-manager",
-      "publisher": { "@type": "Organization", "name": "arcadiatripper", "url": "https://arcadiatripper.com/" }
+      "publisher": {
+        "@type": "Organization",
+        "name": "tripper",
+        "url": "https://arcadiatripper.com/"
+      },
+      "inLanguage": [
+        "ko",
+        "en"
+      ]
     },
     {
       "@type": "FAQPage",
@@ -48,27 +65,41 @@
         {
           "@type": "Question",
           "name": "How do I update the manager and my plug-ins?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Open Settings → Updates → Manager update and select Check for updates. On both Mac and Windows, flipper installs and updates directly from its details screen with SHA-256 verification. For third-party open-source plug-ins, follow the developer's instructions and rescan." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For the manager , open Settings → Updates → Manager update and select Check for updates . If a new version is available, choose Update and confirm. Once the files are verified, only the manager restarts. Check My plugins for installed versions and Updates for new releases. On both Mac and Windows, install or update flipper directly from its details screen. For third-party open-source plug-ins, follow the developer’s instructions and rescan."
+          }
         },
         {
           "@type": "Question",
-          "name": "Does the manager upload my plug-in list or replace plug-ins automatically?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Your installed plug-in list stays on your computer, and nothing is installed or replaced unless you confirm it. File size and SHA-256 checksums are verified first." }
+          "name": "Will the manager replace my plug-ins automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You choose when to install or update flipper. The manager checks the official ZIP size and SHA-256 before installing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my plug-in list leave my computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Your installed plug-in list stays on your computer. The app checks public catalogs and release information online once a day by default, and you can switch to manual checks in Settings."
+          }
         }
-      ]
+      ],
+      "inLanguage": "en"
     }
   ]
 }
 </script>
-<script src="../../assets/js/appearance.js?v=20261219f" data-night="night" data-poster="updater"></script>
-<link rel="preload" href="../../assets/fonts/site-bold.woff2?v=20261219h" as="font" type="font/woff2" crossorigin>
+<script src="../../assets/js/appearance.js?v=20261223z1" data-night="night" data-poster="updater"></script>
 <link rel="stylesheet" href="../../assets/css/brand.css?v=20261219e">
 <link rel="stylesheet" href="../../assets/css/manager-mark.css?v=20261218c">
 <link rel="stylesheet" href="../../assets/css/platforms.css?v=20261219f">
-<link rel="stylesheet" href="../../assets/css/edition.css?v=20261223x">
-<link rel="stylesheet" href="../../assets/css/updater.css?v=20261223v">
-<script defer src="../../assets/js/edition.js?v=20261223u"></script>
-<script defer src="../../assets/js/updater.js?v=20261219e"></script>
+<link rel="stylesheet" href="../../assets/css/edition.css?v=20261224b">
+<link rel="stylesheet" href="../../assets/css/updater.css?v=20261223z1">
+<script defer src="../../assets/js/edition.js?v=20261224b"></script>
+<script defer src="../../assets/js/updater.js?v=20261224c"></script>
 <script>if(location.protocol==='https:'&&location.hostname==='arcadiatripper.com'){let el=document.createElement('script');el.src='https://www.googletagmanager.com/gtag/js?id=G-EK4GXNHFLS';document.head.append(el);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EK4GXNHFLS')}</script>
 <style id="intro-fonts">
 @font-face{font-family:IntroTitle;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAV0AA0AAAAAC3gAAAUhAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbg0YcagZgAIEECookiE8BNgIkA0ALIgAEIAWCRgcgG5gJUZRQzgQEXxxkAvdicRKneaJudSsT2mLnKEJ8znltqvDkFxEF976z91N6E20FJFSLSKOQxTCAAQlgng/hWf8Giafbw8JZwVlYJ+e+qfbDboD/cMDdMEDA02PsnC2E/Pz9Xj3vV99PRTV/gEuiifw698d566TostnAhn86qsJMb5H5JjSdiOwlW4JfxU1OWbP4qBcX0AcgVBTHEdAjXTm+V2t3Iehm95YlBD1smV5E0Ov4thUE4cAv5Pgv01tWoIICQckyUarQ2rQ1ImfYLLEAJIzwIeKyFWPqihtlubEtsW1VaD7tT1pN8z2xI8RcJVdaRJcCOhoZTkryH1jDwafzyVSAXs2fYIzzUfnbRPPRnEyhM5gEF6KAV1/aQjRiDXN5PzpLGODGFJxCsGxN/FwwZWCLfWaUDyEsGEgECG1lFEu2OvSo1vEw5dHyaHU8v4mX/ZY6i/6Ana+rk0vySNwMwk1kAkFQvLVIHyRBfVUf4BQOyDnsREL1yozS27gcEJtn3dtursClLNvrx+RU86BsBAGqg36IJQwUoGcMQxi3dv8pbozKkqLWuGmz5i1ZsWZ7E4LEU7D15+6PydtDvdWSUwwIkLkBsnR0B3kcaAbKOQA7gwRZiYDNDAg2a0KUJPMmYjH75yZY5uDxhDiGOAE4pBtblVRg4hShsK73zTeJ89ZbxgnelCgZGEDb6seTyBs9+mwxcd7ElR7MayyXs7Twtt6uM3XzMi/Ttuoc3+6zNnvkxYMXv77JfjVkt0GPn+Pfe45xgu9Ny6rfIuTG3SLHq/E7zn0vQd1HDxPnkc3wh3DoQX3oeMLEWJ+P04PLWW7ELT6xpFLmPB4qYhK650qyWi/mySGSKseYvJhz9JxNHP9e/xN8r3vOOIE49+fG6lyv+ywc2tx1pn683+200704dF9OjMeI7lxGiN74mDFaTwAsh3Q9chNTFnyObwC60YJXQY/1YaL2j3t4gzoShRgXkgwRhoUnhXgEpstqHg7YZgf4UjFe1parCne3tvpg/4bcnoS7E4RrRPheiBEX1rdvmzu8vbmzqmosKC0dJ3AVZXbGPB4kxFyqPX3e03ZUle5paUEf/oHbWtbq844ifabJo8qLsloK62/vC3ty0KrYWdE0X3PSlsTUTx+C57Mj7JA6X+VwZ5ibKXUZ5dGZle3FFWmPd8ZkNmhf6/vtVVv3FnU0tmoYNDl+jWVdExFh5GWNV0lz0Ih2wTMp92D9WyTe05+QNTAxNVAt+ZpPxf9ZWXVNtf8JaHtHiKcLXqihI2Au+VKNjs94rbalNqCSpJ4+EJCuxYuCKDvW7XvD0f0B7X2lyRnVfbGF9ky5fzmZ6gyEuLlc5ykKIZs21l6/fcjPbq+q3dI9gHu1vvm5521hQLBP0Jd3wl72m+59PfG+sMC3F69qjpxQF3NJa3IaLteqmD9X6DJ0KM9KEfBd/X0QvOvQz6M+/0ONfQ3Au2e+dQMf8GvMH6Y0ITVIf0UoKCDQNvP/R71R0Bocjo2h/C7T+5AfB9WEtnLEUqnErImOAmDVNQNOv3xjLjdS+Fi56ygEDMlLfHsqjAxuAdBpAEPaNMAScAlEMiuBcrETmA4Dc7k0QRLkxuPKYj2NbxZbP0uVVVusGW3GbTOPOWiFrUGLGpZO04SmwDVuxdajmnSwVFq1ZErHP0HYPnjcFhlSpeNeRapVaFahKCxu+Ca4UafcrkimDOlyZcoyKl2GIj2mbbFV4Rwr0UwEz2Nu0mvuZQMAAA==) format("woff2")}
@@ -76,6 +107,7 @@
 html[lang] body.edition.updater .upIntro>h2{font-family:IntroTitle,Seed,sans-serif}
 body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
 </style>
+<script defer src="../../assets/js/downloads.js?v=20261224b"></script>
 </head>
 <body id="content" class="edition updater">
 <a class="rSkip" href="#main-content">Skip to content</a>
@@ -94,94 +126,83 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
  <div class="upBound">
   <div class="upIntro">
    <h1 id="upTitle"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><span class="managerSymbol" aria-hidden="true"></span><span><span>plugin</span> <span>manager</span></span></span></h1>
-   <h2>Install and manage plug-ins in one place</h2>
-   <p>Manage your tripper plug-ins and browse 700+ free open-source instruments and effects like Dexed and Surge&nbsp;XT in one app.</p>
+   <h2>Your instruments and effects in one place</h2>
+   <p>Install and update the free flipper sampler. Discover over 700 free open-source instruments and effects from other developers.</p>
    <div class="upRelease">Manager <b>0.2.1</b> <span>·</span> Build 27 <span>·</span> Free</div>
+   <div class="pcBanner" role="note">
+    <span><b>Desktop app.</b> Copy this link to open it on your computer.</span>
+    <button type="button" data-copy-link data-copied="Link copied">Copy link</button>
+   </div>
    <div class="upFiles" role="group" aria-label="Download tripper plugin manager">
      <a class="upFile" data-os="mac" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-macOS-universal.zip">
       <span><b>Get for Mac</b><small>macOS 12.3+ · ZIP · 7.4&nbsp;MB</small></span>
       <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
      </a>
      <a class="upFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.exe">
-      <span><b>Get for Windows</b><small>Windows 10/11 · EXE · 2.3&nbsp;MB</small></span>
+      <span><b>Get for Windows</b><small>Windows 10/11 x64 · EXE · 2.3&nbsp;MB</small></span>
       <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
      </a>
    </div>
-   <div class="pcBanner" role="note">
-    <span><b>Desktop app.</b> Copy this link to open it on your computer.</span>
-    <button type="button" data-copy-link data-copied="Link copied">Copy link</button>
-   </div>
    <div class="upLinks">
-    <a href="#first-run">Security warning ↓</a>
-    <a href="#start">How to open ↓</a>
-    <a href="../flipper/index.html#direct">Get flipper only ↗</a>
+    <a href="#start">Open app ↓</a>
+    <a href="#flipper">Install flipper ↓</a>
+    <a href="#first-run">Warnings ↓</a>
    </div>
-   <p class="upMigration">On Windows, just double-click the EXE to open.</p>
+   <p class="upMigration">The manager is optional.&nbsp; <a href="../flipper/index.html#direct">Get flipper only →</a></p>
   </div>
-  <figure class="upGallery">
+  <figure class="upGallery" id="preview">
    <div class="upFrame">
-    <a class="upZoom" href="../../assets/updater/catalog-en-light.webp" aria-label="Enlarge screenshot">
-     <img loading="lazy" id="upScreen" width="1440" height="1008" fetchpriority="high" alt="flipper Beta at the top of All plugins" src="../../assets/updater/catalog-en-light.webp">
+    <a class="upZoom" href="../../assets/updater/catalog-en-light.webp?v=27" aria-label="Enlarge screenshot">
+     <img loading="lazy" id="upScreen" width="1600" height="1120" fetchpriority="high" alt="Mac · flipper with Install options in All plugins" src="../../assets/updater/catalog-en-light.webp?v=27">
      <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span>
     </a>
     <div class="upChooser" role="group" aria-label="Choose a screen" hidden>
-     <button type="button" aria-pressed="true" aria-controls="upScreen" data-scene="catalog" data-alt="flipper Beta at the top of All plugins" data-tip="Search for a plug-in or developer.">Library</button>
-     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="opensource" data-alt="Dexed in the Open source catalog with its Download button" data-tip="Browse 700+ open-source instruments and effects like Dexed.">Open source</button>
-     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="detail" data-alt="flipper details with Install and Update actions" data-tip="Choose Install, Update or Reinstall in the details view on both Mac and Windows.">flipper</button>
-     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="save" data-alt="Review download with the ZIP filename, version and destination" data-tip="Check the destination and select Start download.">Review</button>
-     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="report" data-alt="Manager bug report with optional details and a consent checkbox" data-tip="Choose Report a bug in the lower-right corner.">Report</button>
+     <button type="button" aria-pressed="true" aria-controls="upScreen" data-scene="catalog" data-alt="flipper with Install options in All plugins" data-tip="Find flipper and choose Install options.">Library</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="detail" data-mac-alt="Install options highlighted next to flipper in the tripper list" data-mac-tip="Choose tripper on the left, then Install options next to flipper." data-alt="Install and Manual download on the flipper setup screen" data-tip="Choose Install to let the manager install the files.">Install</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="update" data-mac-alt="The Review button next to flipper under Updates" data-mac-tip="Choose Review next to flipper, then Update." data-alt="The Update button when an older version is installed" data-tip="Choose Update if you have an older version.">Update</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="opensource" data-alt="Download options for Dexed, an open-source instrument" data-tip="Search by name, then choose Download.">Browse</button>
+     <button type="button" aria-pressed="false" aria-controls="upScreen" data-scene="report" data-alt="Bug report form with a description and consent options" data-tip="Use Report a bug at the bottom right for manager issues.">Report</button>
     </div>
    </div>
-   <figcaption><span>macOS preview</span> <span class="upTip" aria-live="polite">Search for a plug-in or developer.</span></figcaption>
+   <figcaption>
+    <div class="osPicker" role="group" aria-label="Preview platform" hidden>
+     <button type="button" data-select-os="windows" aria-pressed="false">Windows</button>
+     <button type="button" data-select-os="mac" aria-pressed="false">Mac</button>
+    </div>
+    <span class="upTip" aria-live="polite">Find flipper and choose Install options.</span>
+   </figcaption>
   </figure>
  </div>
 </section>
 <section id="start" class="upGuide upBound" aria-labelledby="startTitle">
  <h2 id="startTitle">Open the manager</h2>
  <div class="upPlatforms">
-  <article>
+  <article id="mac-start">
    <h3 data-os="mac">Mac</h3>
    <p class="upOS">macOS 12.3 or later · Apple Silicon and Intel</p>
    <p>Unzip the file and open <strong>tripper plugin manager.app</strong>. You can move it to Applications for easy access.</p>
-   <p class="upNote">This free build is not Apple-notarized, so macOS may show a security prompt the first time you open it. Follow the first-run steps below to allow it once.</p>
   </article>
   <article id="manual-update">
    <h3 data-os="windows">Windows</h3>
    <p class="upOS">Windows 10 &amp; 11 (64-bit) · No installer needed</p>
    <p>Save the <strong>single EXE</strong> wherever you want to keep it and double-click it. There is nothing to unzip or install.</p>
-   <p class="upNote">This free EXE is unsigned, so Windows SmartScreen may ask before the first launch. Follow the steps below to allow it once.</p>
   </article>
  </div>
- <div class="safeStack" id="first-run">
-  <details class="safeSteps">
-   <summary>What if Mac or Windows shows a security warning?</summary>
-   <div class="safeSteps__body">
-    <p>Because this is a free independent release without paid code signing, your OS may show a one-time confirmation screen. If you downloaded it from <code>arcadiatripper.com</code> or the official GitHub release, allow it once using the steps below.</p>
-    <div class="safeSteps__cols">
-     <div class="safeSteps__col">
-      <h4>Mac security prompt</h4>
-      <ol>
-       <li>Double-click <strong>tripper plugin manager.app</strong>; if blocked, click <strong>Done</strong> (or Cancel).</li>
-       <li>Open <strong>System Settings → Privacy &amp; Security</strong> and scroll down.</li>
-       <li>Click <strong>Open Anyway</strong> next to the blocked app notice and enter your Mac password.</li>
-      </ol>
-     </div>
-     <div class="safeSteps__col">
-      <h4>Windows SmartScreen prompt</h4>
-      <ol>
-       <li>Double-click the downloaded <strong>EXE</strong>.</li>
-       <li>In the “Windows protected your PC” window, click <strong>More info</strong>.</li>
-       <li>Click <strong>Run anyway</strong> to open the manager.</li>
-      </ol>
-      <p class="safeWarn">Do not run the file if the download source is unclear or your antivirus flags malware.</p>
-     </div>
-    </div>
-    <div class="safeSteps__links">
-     <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt">Verify file checksums · SHA-256 ↓</a>
-    </div>
-   </div>
-  </details>
-  <details class="safeSteps">
+ <div class="safeStack">
+  <details class="safeSteps" id="first-run">
+ <summary>Seeing a security warning on first launch?</summary>
+ <div class="safeSteps__body"><p><strong>Stop if the source is uncertain or you see a warning about damage or malware. Keep your security protections on.</strong></p>
+ <div class="safeSteps__cols"><div class="safeSteps__col"><h4>Windows blocks the manager</h4>
+  <ol><li>The manager is unsigned. If SmartScreen flags an unrecognized app, choose <b>More info</b> to check its name.</li>
+   <li>The release file is <code>tripper-plugin-manager-0.2.1-Windows-x64.exe</code>. Check the source and checksum under file verification below.</li>
+   <li>Choose <b>Run anyway</b> only if you trust the file and its source and want to proceed.</li></ol>
+  <a href="https://support.microsoft.com/en-us/windows/security/windows-security/app-browser-control-in-the-windows-security-app">Microsoft’s guide to app protection ↗</a></div><div class="safeSteps__col"><h4>Mac blocks a file</h4>
+  <ol><li>If macOS blocks the manager app, close the alert. These files are not notarized by Apple.</li>
+   <li>Check the source and file. Only if you trust them, open <b>System Settings → Privacy &amp; Security</b>.</li>
+   <li>Check the blocked item’s name before choosing <b>Open Anyway</b>. This option appears for about an hour after the attempt.</li></ol>
+  <a href="https://support.apple.com/en-us/102445">Apple’s guide to opening apps ↗</a></div></div></div>
+</details>
+  <details class="safeSteps" id="runtime">
    <summary>Only if the Windows app won’t open (.NET &amp; WebView2)</summary>
    <div class="safeSteps__body">
     <p>Most Windows 10 and 11 PCs already include everything needed. If the window does not open when you double-click the EXE, make sure <strong>.NET Framework 4.8</strong> and Microsoft’s <strong>WebView2 Runtime</strong> are installed.</p>
@@ -190,30 +211,40 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
     </div>
    </div>
   </details>
- </div>
- <div class="upResources">
-  <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1">Release notes (0.2.1) ↗</a>
-  <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt">Checksums · SHA-256 ↓</a>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform" target="_blank" rel="noopener noreferrer">Report a manager bug ↗</a>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform" target="_blank" rel="noopener noreferrer">Report a flipper bug ↗</a>
-  <a href="https://github.com/arcadiatripper/tripper-plugin-manager">GitHub source ↗</a>
+  <details class="safeSteps" id="verify">
+ <summary>Advanced · File verification and releases</summary>
+ <div class="safeSteps__body"><p>Compare the SHA-256 checksum of your download with the entry for that filename in the official list. Do not run the file if the values differ.</p><div class="safeSteps__links"><a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt">Manager SHA-256 ↓</a><a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1">Manager release notes ↗</a><a href="https://github.com/arcadiatripper/tripper-plugin-manager">Manager source code ↗</a></div></div>
+</details>
  </div>
 </section>
 <section id="flipper" class="upWalk upBound" aria-labelledby="walkTitle">
- <div><h2 id="walkTitle">Install or update flipper</h2>
-  <a class="upDirect" href="../flipper/index.html#direct">Get flipper without the manager ↗</a>
+ <div>
+  <h2 id="walkTitle">Install flipper</h2>
+  <a class="upDirect" href="#preview" data-preview-scene="detail">See the install screen ↑</a>
  </div>
- <ol>
-  <li>Save your project and quit your DAW and flipper. Find <b>flipper</b> in <strong>All plugins</strong> and select <strong>Details</strong>.</li>
-  <li>On <strong>both Mac and Windows</strong>, choose <strong>Install</strong>, <strong>Update</strong> or <strong>Reinstall</strong>. After confirmation, the manager verifies the official ZIP size and SHA-256, installs flipper and rescans automatically.</li>
-  <li>On <strong>Mac</strong>, AU, VST3 and the standalone app install to your account, backing up existing bundles under <code>~/Library/Application Support/tripper/Flipper Backups</code> (with automatic restore if replacement fails). On <strong>Windows</strong>, the manager asks for administrator approval if needed and installs the VST3.</li>
-  <li>Need just the ZIP archive? Choose <strong>Manual download</strong>, unzip it, follow <b>README.txt</b> and click <strong>Rescan</strong>.
-   <a href="../flipper/manual/index.html#ch1">Installation, recovery &amp; uninstall guide ↗</a></li>
- </ol>
+ <div>
+  <ol>
+   <li>Save your work and close your music software. Choose <strong>tripper</strong> on the left of the manager to find <strong>flipper</strong>.</li>
+   <li>For your first installation choose <strong>Install options → Install</strong>. The manager checks the files, installs them and rescans. Windows may ask for administrator approval.</li>
+   <li>On an instrument track in your DAW, choose <strong>tripper → flipper</strong>.</li>
+  </ol>
+  <div class="upLinks"><a href="../flipper/manual/index.html#first">Play your first sound →</a><a href="../flipper/manual/index.html#not-showing">Can’t find flipper? →</a></div>
+ </div>
+</section>
+<section id="update" class="upWalk upBound" aria-labelledby="updateTitle">
+ <div>
+  <h2 id="updateTitle">Update flipper</h2>
+  <a class="upDirect" href="#preview" data-preview-scene="update">See the update screen ↑</a>
+ </div>
+ <div>
+  <p>Save your work and close your music software. In the manager, open <strong>Updates</strong>, choose <strong>Review</strong> next to flipper, then choose <strong>Update</strong>. Your existing version is backed up before replacement.</p>
+  <p>On Mac, use <b>Reinstall</b> to install the current version again. On either platform, choose <strong>Manual download</strong> if you want the ZIP instead.</p>
+  <a class="upDirect" href="../flipper/manual/index.html#ch1">Manual installation and removal →</a>
+ </div>
 </section>
 <section id="open-source" class="upWalk upBound" aria-labelledby="openTitle">
  <div>
-  <h2 id="openTitle">Browse 700+ open-source plug-ins</h2>
+  <h2 id="openTitle">Find more instruments and effects</h2>
   <p class="upSource">Find free synths, samplers and effects from independent developers in the same app.</p>
  </div>
  <ol>
@@ -235,8 +266,7 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
    <p>If the manager will not open, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4tjuBjtWJbI-nCVI9LOK0UZ9FFs91m72VPgPtxkXu4mQ-YQ/viewform" target="_blank" rel="noopener noreferrer">manager bug report form ↗</a>. For issues inside <strong>flipper itself</strong>, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform" target="_blank" rel="noopener noreferrer">flipper bug report form ↗</a>. Leave out personal paths, passwords and license keys.</p></details>
   <details><summary>Why is a plug-in missing from the list?</summary>
    <p>For plug-ins outside the standard folders, choose <strong>Add folder</strong> in Settings and select the folder where you installed them. Click <strong>Rescan</strong> to refresh the list.</p></details>
-  <details><summary>Will the manager replace my plug-ins automatically?</summary>
-   <p>No — only when you confirm it. On both Mac and Windows, choose <strong>Install</strong>, <strong>Update</strong> or <strong>Reinstall</strong> in flipper’s details view. The manager verifies file size and SHA-256 first, backs up existing Mac bundles before replacing them, and leaves your existing Windows install intact if administrator approval is cancelled.</p></details>
+  <details><summary>Will the manager replace my plug-ins automatically?</summary><p>No. You choose when to install or update flipper. The manager checks the official ZIP size and SHA-256 before installing.</p></details>
   <details><summary>Do I need release alerts to get the beta?</summary>
    <p>No. You can get flipper 0.9.0 Beta right away. Switch on alerts in the flipper details window only if you want to hear about the first stable release.</p></details>
   <details><summary>Does my plug-in list leave my computer?</summary>
@@ -247,7 +277,7 @@ body.edition .upIntro>p{font-family:IntroBody,Seed,sans-serif}
 <footer class="rFoot"><div><div class="signature"><a aria-label="tripper" href="../../en/index.html"><span class="brandPair tripperMark" role="img" aria-label="tripper"></span></a><small>© tripper / @arcadiatripper</small></div><span class="makerLinks"><a class="youtube" href="https://www.youtube.com/@arcadiatripper" target="_blank" rel="noopener noreferrer">YouTube</a><a class="instagram" href="https://www.instagram.com/arcadiatripper" target="_blank" rel="noopener noreferrer">Instagram</a></span><a href="mailto:contact@arcadiatripper.com">contact@arcadiatripper.com</a><a href="#content">Top ↑</a></div></footer>
 <dialog id="upViewer" aria-label="Enlarged app screenshot">
  <form method="dialog"><button type="submit" aria-label="Close" autofocus>×</button></form>
- <div class="upPan" tabindex="0" role="region" aria-label="Scroll the enlarged screenshot"><img width="1440" height="1008" alt=""></div>
+ <div class="upPan" tabindex="0" role="region" aria-label="Scroll the enlarged screenshot"><img width="1600" height="1120" alt=""></div>
 </dialog>
 </body>
 </html>

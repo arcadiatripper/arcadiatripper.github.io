@@ -10,31 +10,309 @@
  }
  function schedule(){if(!waiting){waiting=true;requestAnimationFrame(progress)}}
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);progress();
+ // A small-screen disclosure keeps the complete outline available without JS.
+ const toc=$('.reader .toc'),outline=toc?.querySelector('ol');
+ if(outline){
+  const compact=matchMedia('(max-width:940px)');
+  const heading=toc.querySelector('h2'),toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.textContent=heading.textContent;
+  outline.id='chapter-list';
+  toggle.setAttribute('aria-controls',outline.id);
+  const open=value=>toggle.setAttribute('aria-expanded',String(value));
+  open(location.hash==='#contents');
+  toggle.addEventListener('click',()=>open(toggle.getAttribute('aria-expanded')!=='true'));
+  heading.after(toggle);
+  toc.classList.add('collapsible');
+  outline.addEventListener('click',e=>{
+   const link=e.target.closest('a');
+   if(!compact.matches||!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   open(false);
+   const chapter=document.getElementById(link.hash.slice(1));
+   if(chapter){chapter.tabIndex=-1;chapter.focus({preventScroll:true})}
+  });
+  addEventListener('hashchange',()=>{if(location.hash==='#contents')open(true)});
+  // The desktop outline stays beside the article. On a phone, give each chapter
+  // a way back to the full list or the manual's search without a floating bar.
+  const search=$('#find');
+  chapters.forEach((chapter,i)=>{
+   const bar=document.createElement('div');
+   bar.className='chapterLinks';
+   const makeLink=(href,label)=>{
+    const a=document.createElement('a');
+    a.href=href;
+    a.textContent=label;
+    bar.append(a);
+    return a;
+   };
+   const back=makeLink('#contents',ko?'차례 ↑':'Contents ↑');
+   back.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    open(true);
+    toggle.focus({preventScroll:true});
+   };
+   if(search){
+    const find=makeLink('#find',ko?'설명서 검색 ↑':'Search the manual ↑');
+    find.onclick=e=>{
+     if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+     search.focus({preventScroll:true});
+    };
+   }else if(chapters[i+1]){
+    const next=links.find(a=>a.hash==='#'+chapters[i+1].id);
+    if(next)makeLink(next.hash,next.querySelector('b').textContent+' ↓');
+   }
+   chapter.append(bar);
+  });
+
+  toc.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&compact.matches){open(false);toggle.focus()}
+  });
+ }
  const q=$('#find');
  if(q){
-  const list=$('.rSearch ol'),count=$('.rSearch [role=status]');
-  const normal=s=>s.normalize('NFC').toLowerCase().replaceAll('♯','#').replace(/[\s·‐‑–—-]+/g,'')
-   .replaceAll('레이지','lazy').replaceAll('클래식','classic').replaceAll('원버튼','onekey').replaceAll('onebutton','onekey').replaceAll('미디','midi');
+  const box=$('.rSearch'),list=$('#matches'),count=box.querySelector('[role=status]');
+  const normal=s=>s.normalize('NFC').toLowerCase().replaceAll('♯','#').replace(/[\s·‐‑–—/.,!?~’'()-]+/g,'')
+   .replaceAll('레이지','lazy').replaceAll('클래식','classic').replaceAll('원버튼','onekey').replaceAll('onebutton','onekey')
+   .replaceAll('미디','midi').replaceAll('윈도우','windows').replaceAll('맥','mac').replaceAll('플리퍼','flipper');
+  // Keep the link labels in the article. These shortcuts only describe likely questions.
+  const topics=[
+   ['report-bug',/버그|제보|문의|bug|report|contact|feedback|crash|튕겨|튕김|강제종료/],
+   ['restore-mac',/(mac|애플).*(복원|이전버전|restore|rollback)|restore.*(mac|backup)/],
+   ['sidechain',/사이드체인|사이드체|sidechain/],
+   ['record-help',/(녹음|입력).*(안|없|않|실패)|noinput|cantrecord|recording.*(no|wont|silent)/],
+   ['grain-help',/(grain|그레인).*(안|멈|끊|silent|cut|stop)/],
+   ['performance',/cpu|지연|레이턴시|버퍼|끊겨|끊김|latency|buffer|audiocutsout|dropouts/],
+   ['ch7',/화면크기|창크기|배율|언어|resize|windowsize|scaleui|language/],
+   ['logic-outputs',/(logic|로직).*(출력|아웃|output)|(출력|아웃|output).*(logic|로직)/],
+   ['launch',/^(logic(pro)?|로직(프로)?|cubase|ableton(live)?|reaper|flstudio)(실행|열기)?$/],
+   ['drum-output',/드럼출력|드럼.*아웃|멀티출력|drumoutputs?|multioutput|out3|별도출력|^출력(16개)?$|^outputs?$/],
+   ['import-kits',/킷가져|킷불러|키트가져|import(ing)?(other)?kits?|loadkit/],
+   ['save-kit',/킷저장|키트저장|savekit|flipkit/],
+   ['scratch-play',/스크래치|scratch/],
+   ['automation',/keysslice|자동화|automation/],
+   ['launch',/실행방법|^daw$|악기트랙|instrumenttrack/],
+   ['zero-crossing',/제로크로싱|제로크로씽|zerocross/],
+   ['install-info',/업데이트|updates?|reinstall|다시설치/],
+   ['midi-help',/(nosound|noaudio|silent).*(midi|keyboard)/],
+   ['midi-help',/(건반|midi|keyboard).*(소리|안|무음|silent|nosound|notworking)/],
+   ['silent',/소리(가|는)?(안|나지|없|안들|작|왜)|안들[리려림]|무음|^소리$|소리가?들리지|nosound|noaudio|silent|canthear|cannothear|notmakingsound|sounddoesnt|audionotworking|soundnotworking|doesntmakeasound|notsounding/],
+   ['not-showing',/안(보|떠|뜨|나타|잡)|보이지|목록에없|없어졌|못찾|인식|악기가?없어요|스캔|notshow|notfound|notappearing|cannotfind|doesnt(appear|show)|cant(find|see)|missing|rescan/],
+   ['cant-load',/(wav|mp3|m4a|flac|aiff|오디오|샘플).*(열|안|없|불러|못|wont|cant|cannot|fail)|불러(오|와|지).*안|파일형식|지원포맷|m4a|cantload|fileformat|wontload|cantimport|cannotimport|wontimport/],
+   ['cant-install',/차단|경고|보안|실행(이)?안|설치(가)?안|열리지|안열|오류|block|warning|cantopen|wontopen|cantinstall|security/],
+   ['uninstall',/삭제|제거|지우|uninstall|removeflipper/],
+   ['install-win',/(windows|윈도|win64).*(zip|직접|수동|manual|폴더|경로|path)|(zip|수동|manual).*windows|^vst3$/],
+   ['install-mac',/(mac|애플).*(zip|직접|수동|manual|폴더|경로|path)|(zip|수동|manual).*mac|installcommand/],
+   ['launch',/^(au|logic|로직|vst3)$|(mac|windows|윈도|logic|로직).*(실행|여는법|열기|열어|쓰는법|open|launch)/],
+   ['launch',/실행|어디서열|열기방법|^daw$|openflipper|launch/],
+   ['manual-install',/수동설치|직접설치|installfromzip|installmanually/],
+   ['manager',/매니저|설치|install|manager|windows|윈도|^win(64|10|11)?$|mac(os)?|애플|applesilicon/],
+   ['first',/처음|연습|루프자르|시작하|사용법|firstloop|getstarted|quickstart|tutorial/],
+   ['folders',/폴더변경|위치변경|changefolder/],
+   ['save-folder',/저장|폴더|파일위치|파일경로|save|folder|filelocation/],
+   ['lazy-help',/^c#3$|c#3.*(안|않|cut)/],
+   ['xypad',/xy패드|xypad/],
+   ['root-key',/원키|루트키|rootkey|rootnote/],
+   ['ch6-s2',/midi지정|midilearn|midimap/],
+   ['ch3-s1',/샘플불러|샘플가져|loadsample|importsample/],
+   ['lazy',/lazy/],['grain-pad',/패드실습|패드만들|padtutorial/],
+   ['ch6',/^midi$|건반배치|notemap/],['knobs',/노브8|8knobs/],
+   ['grain',/^그레인$|^grain$/],['bpm',/^bpm$/],['print',/리샘플링|새기기|resample/],
+   ['ch3-s3',/^녹음|^recording$/],['ch9',/문제해결|troubleshoot|^help$|^도움말$/]
+  ];
+  const compactText=s=>s.trim().replace(/\s+/g,' ');
+  const label=e=>compactText(e.closest('.ch').querySelector('h2').textContent);
   const index=all('.ch h2,.ch h3,.ch h4,.ch p,.ch li,.ch tr,.ch .rNote:not(:has(p)),.ch summary,.ch dd,.ch dt').map((e,i)=>{
    if(!e.id)e.id='entry-'+i;
    const heading=e.matches('.rNote > p')&&e.previousElementSibling?.matches('b')?e.previousElementSibling.textContent:'';
-   const text=((heading?heading+' · ':'')+e.textContent).trim().replace(/\s+/g,' ');
+   const body=e.cells?[...e.cells].map(cell=>cell.textContent).join(' '):e.textContent;
+   const text=compactText((heading?heading+' · ':'')+body);
    const group=e.closest('.rNote')?.previousElementSibling?.id==='lazy'?'lazy':'';
-   return{e,text,key:normal(text),group,label:e.closest('.ch').querySelector('h2').textContent}
+   return{e,text,key:normal(text),group,label:label(e),title:e.matches('h2,h3,h4,summary')}
   });
-  q.oninput=()=>{
-   const key=normal(q.value);list.replaceChildren();count.textContent='';if(!key)return;
-   const results=index.filter(x=>x.key.includes(key)||(x.group&&key.length>4&&(x.group+x.key).includes(key))).sort((a,b)=>Number(b.key===key)-Number(a.key===key));count.textContent=ko?'검색 결과 '+results.length+'건':results.length+' matches';
-   results.forEach(x=>{
-    const a=document.createElement('a'),li=document.createElement('li');a.href='#'+x.e.id;
-    const at=Math.max(0,x.key.indexOf(key)-25);a.textContent=x.label+'　·　'+(at?'…':'')+x.text.slice(at,at+116);
-    a.onclick=()=>{let p=x.e;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}q.value='';q.oninput();x.e.tabIndex=-1;x.e.focus({preventScroll:true});setTimeout(()=>x.e.scrollIntoView({block:'center'}),10)};
-    li.append(a);list.append(li);
-   });
+  const topic=id=>{
+   const e=document.getElementById(id);
+   if(!e)return null;
+   const title=e.querySelector('summary,h2,b')||e;
+   return {e,text:id==='save-folder'?(ko?'파일 저장과 기본 폴더':'Where your files are saved'):compactText(title.textContent),label:label(e)};
   };
-  q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter')list.querySelector('a')?.click();if(e.key==='Escape'){q.value='';q.oninput()}};
-  const openHash=()=>{let t=document.getElementById(location.hash.slice(1));if(t?.closest('details')){t.closest('details').open=true;t.scrollIntoView()}};
-  addEventListener('hashchange',openHash);openHash();
+  function reveal(e){
+   for(let el=e;el;el=el.parentElement)if(el.matches('details'))el.open=true;
+  }
+  const reset=()=>{list.replaceChildren();count.textContent='';list.style.removeProperty('max-height')};
+  // A phone keyboard can cover the results even when the input itself is visible.
+  const viewport=window.visualViewport;
+  let layoutFrame=0;
+  function fitResults(){
+   cancelAnimationFrame(layoutFrame);
+   layoutFrame=requestAnimationFrame(()=>{
+    list.style.removeProperty('max-height');
+    if(document.activeElement!==q||!list.childElementCount)return;
+    const height=viewport?.height||innerHeight;
+    if(innerWidth>940&&height>540)return;
+    const offset=viewport?.offsetTop||0, bottom=offset+height-10;
+    const first=list.querySelector('a');
+    if(!first)return;
+    const rail=$('.rail').getBoundingClientRect().bottom;
+    const top=Math.max(rail,offset)+(height>390?50:12);
+    const need=Math.min(178,Math.ceil(list.scrollHeight));
+    if(bottom-list.getBoundingClientRect().top<need){
+     const delta=q.getBoundingClientRect().top-top;
+     if(delta>1)window.scrollBy({top:delta,behavior:'instant'});
+    }
+    const available=bottom-list.getBoundingClientRect().top;
+    const minimum=first.offsetHeight+14;
+    list.style.maxHeight=Math.max(minimum,Math.min(320,available))+'px';
+   });
+  }
+  viewport?.addEventListener('resize',fitResults);
+  window.addEventListener('resize',fitResults);
+
+  function render(){
+   const key=normal(q.value);
+   reset();
+   if(!key)return;
+   const shortcut=topics.find(([,pattern])=>pattern.test(key));
+   const hit=shortcut&&topic(shortcut[0]);
+   let results=index.filter(x=>x.key.includes(key)||(x.group&&key.length>4&&(x.group+x.key).includes(key)));
+   const score=x=>(x.key===key?4:0)+(x.title?2:0)+(x.key.startsWith(key)?1:0);
+   results.sort((a,b)=>score(b)-score(a));
+   if(hit){
+    // An OS by itself should offer the first run and the direct ZIP too.
+    const extra=[];
+    if(hit.e.id==='manager'){
+     if(/windows|윈도|^win(64|10|11)?$/.test(key))extra.push('launch','install-win');
+     else if(/mac|애플|applesilicon/.test(key))extra.push('launch','install-mac');
+    }
+    const tips=[hit,...extra.map(topic).filter(Boolean)];
+    results=[...tips,...results.filter(x=>!tips.some(t=>t.e===x.e||x.e.matches('summary,h2')&&t.e.contains(x.e)))];
+   }
+   const found=results.length;
+   count.textContent=found?(ko?'검색 결과 '+found+'건':found+(found===1?' result':' results')):
+    (ko?'검색 결과 없음':'No matches');
+   if(!found){
+    const hint=document.createElement('li');
+    hint.className='matchHint';
+    hint.textContent=ko?'다른 단어로 찾거나 아래 도움말을 확인해 보세요.':'Try another word or use these links for help.';
+    list.append(hint);
+    results=['ch9','report-bug'].map(topic).filter(Boolean);
+   }
+   let cursor=0;
+   function more(){
+    const from=cursor;
+    for(const x of results.slice(cursor,cursor+8)){
+     const a=document.createElement('a'),li=document.createElement('li');
+     a.href='#'+x.e.id;
+     const at=x.key?Math.max(0,x.key.indexOf(key)-20):0;
+     const line=(at?'…':'')+x.text.slice(at,at+94)+(x.text.length>at+94?'…':'');
+     if(x.label!==line){const tag=document.createElement('small');tag.textContent=x.label;a.append(tag)}
+     a.append(line);
+     a.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      reveal(x.e);
+      const focus=x.e.matches('details')?x.e.querySelector('summary'):x.e;
+      if(!focus.matches('summary'))focus.tabIndex=-1;
+      q.value='';reset();
+      focus.focus({preventScroll:true});
+      requestAnimationFrame(()=>x.e.scrollIntoView({block:'start'}));
+     });
+     li.append(a);list.append(li);cursor++;
+    }
+    if(cursor<results.length){
+     const li=document.createElement('li'),button=document.createElement('button');
+     button.type='button';button.textContent=ko?'결과 더 보기 ↓':'More results ↓';
+     button.onclick=()=>{li.remove();more()};
+     li.append(button);list.append(li);
+    }
+    if(from)list.children[from]?.querySelector('a').focus();
+    else list.scrollTop=0;
+   }
+   more();
+   fitResults();
+  }
+  q.addEventListener('input',render);
+  q.addEventListener('focus',render);
+  box.addEventListener('keydown',e=>{
+   if(e.isComposing||e.keyCode===229)return;
+   if(e.key==='Escape'){e.preventDefault();q.value='';q.focus();reset();return}
+   if(e.key==='Enter'&&e.target===q){e.preventDefault();list.querySelector('a')?.click();return}
+   if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+   const items=[q,...list.querySelectorAll('a,button')];
+   if(items.length===1)return;
+   e.preventDefault();
+   const at=items.indexOf(e.target);
+   items[Math.max(0,Math.min(items.length-1,at+(e.key==='ArrowDown'?1:-1)))].focus();
+  });
+  for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{if(!box.contains(e.target))reset()});
+  function restoreResult(){
+   if(!location.hash.startsWith('#entry-'))return;
+   const el=document.getElementById(location.hash.slice(1));
+   if(el){reveal(el);el.scrollIntoView({block:'start'})}
+  }
+  addEventListener('hashchange',()=>{
+   if(location.hash!=='#find')reset();
+   restoreResult();
+  });
+  restoreResult();
+ }
+ // Match one instant across the signal, the magnetic pattern and the stored samples.
+ const chart=$('#recording'),instant=$('#instant');
+ if(chart&&instant){
+  const marker=chart.querySelector('.recordPath__cursor'),points=chart.querySelectorAll('.recordPath__marks text');
+  const output=chart.querySelector('output');
+  function indicate(){
+   const n=Number(instant.value);
+   const mark=points[n],reading=mark.textContent;
+   marker.setAttribute('transform','translate('+mark.getAttribute('x')+')');
+   output.value=(ko?'측정값 ':'Reading ')+(n+1)+' / '+points.length+'　'+reading;
+   instant.setAttribute('aria-valuetext',ko?(n+1)+'번째 측정값 '+reading:'Reading '+(n+1)+' of '+points.length+', '+reading);
+  }
+  const diagram=chart.querySelector('svg');
+  function followReading(){
+   const pane=diagram.closest('.diagramPane');
+   if(!pane)return;
+   const region=pane.getBoundingClientRect(),line=marker.getBoundingClientRect();
+   const x=line.left+line.width/2-region.left;
+   if(x<44||x>pane.clientWidth-44)pane.scrollLeft+=x-pane.clientWidth/2;
+  }
+  diagram.addEventListener('detailresize',followReading);
+  instant.oninput=()=>{indicate();followReading()};
+  indicate();
+  marker.removeAttribute('hidden');
+  chart.querySelector('.recordPath__control').hidden=false;
+ }
+ // Keep the original SVG and its IDs, styles and animation when zooming.
+ if(typeof HTMLDialogElement!=='undefined'&&HTMLDialogElement.prototype.showModal){
+  for(const diagram of all('.guide :is(.fig,.recordPath) > svg[role="img"]')){
+   const figure=diagram.closest('figure');
+   if(!figure||!diagram.querySelector('text'))continue;
+   const trigger=document.createElement('button');
+   trigger.type='button';trigger.className='diagramZoom';
+   trigger.setAttribute('aria-haspopup','dialog');
+   trigger.textContent=ko?'그림 확대 ↗':'Enlarge diagram ↗';
+   figure.insertBefore(trigger,figure.querySelector(':scope > figcaption'));
+   const expand=()=>{
+    if(!diagram.isConnected||diagram.closest('dialog'))return;
+    const space=document.createElement('div');
+    space.style.height=diagram.getBoundingClientRect().height+'px';
+    diagram.before(space);
+    const controls=figure.querySelector('.recordPath__control');
+    const slot=controls&&document.createElement('div');
+    if(controls){
+     slot.style.height=controls.offsetHeight+'px';
+     controls.before(slot);
+    }
+    const dialog=openTripperDetail(trigger,diagram,figure,()=>{
+     space.replaceWith(diagram);
+     slot?.replaceWith(controls);
+    });
+    if(controls)dialog.append(controls);
+   };
+   trigger.addEventListener('click',expand);
+   if(!diagram.querySelector('a,[tabindex]')&&!figure.querySelector('input')){
+    diagram.classList.add('canZoom');
+    diagram.addEventListener('click',expand);
+   }
+  }
  }
  const c=$('.waveArt canvas');
  if(!c)return;

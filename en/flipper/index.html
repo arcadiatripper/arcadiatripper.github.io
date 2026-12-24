@@ -5,11 +5,16 @@
 
 
     <meta charset="utf-8">
+    <link rel="preload" href="../../assets/fonts/site-regular.woff2?v=20261219h" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/site-bold.woff2?v=20261219h" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/flipper-ui/site-round.woff2?v=20261219f" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/css/navigation.css?v=20261223x" as="style">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
     <meta name="theme-color" content="#eef3f7">
     <link rel="canonical" href="https://arcadiatripper.com/en/flipper/">
+<link rel="describedby" type="application/json" href="https://arcadiatripper.com/releases/manifest.json">
     <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/flipper/">
     <link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/flipper/">
     <link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/flipper/">
@@ -31,13 +36,11 @@
     <link rel="icon" href="../../assets/images/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="../../assets/images/favicon-32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
-    <link rel="preload" href="../../assets/fonts/site-regular.woff2?v=20261219h" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../assets/fonts/site-bold.woff2?v=20261219h" as="font" type="font/woff2" crossorigin>
 
 
 
     <link rel="stylesheet" href="../../assets/css/global.css">
-    <link rel="stylesheet" href="../../assets/css/flipper.css?v=20261223u">
+    <link rel="stylesheet" href="../../assets/css/flipper.css?v=20261224b">
 
 
 
@@ -46,49 +49,90 @@
 
   <title>flipper 0.9.0 Beta — tripper</title><meta name="description" content="Download flipper 0.9.0 Beta and tripper plugin manager for free on Mac and Windows. Chop a drum break into a beat or play chords from a single guitar note."><meta property="og:title" content="flipper 0.9.0 Beta — tripper"><meta property="og:description" content="Download flipper 0.9.0 Beta and tripper plugin manager for free on Mac and Windows. Chop a drum break into a beat or play chords from a single guitar note.">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "flipper",
-        "softwareVersion": "0.9.0 Beta",
-        "applicationCategory": "MultimediaApplication",
-        "applicationSubCategory": "Audio Sampler Plugin",
-        "operatingSystem": "macOS 11+, Windows 10, Windows 11",
-        "downloadUrl": "https://arcadiatripper.com/en/flipper/#download",
-        "softwareHelp": "https://arcadiatripper.com/en/flipper/manual/",
-        "releaseNotes": "https://github.com/arcadiatripper/flipper-sampler/releases/tag/v0.9.0-beta",
-        "license": "https://opensource.org/license/agpl-3.0",
-        "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "author": { "@type": "Organization", "name": "tripper", "url": "https://arcadiatripper.com/" }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "flipper",
+      "softwareVersion": "0.9.0 Beta",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Audio Sampler Plugin",
+      "softwareRequirements": "Choose tripper → flipper on an instrument track in a DAW that supports AU or VST3 on Mac, or VST3 on Windows.",
+      "sameAs": "https://github.com/arcadiatripper/flipper-sampler",
+      "operatingSystem": "macOS 11+, Windows 10/11 x64",
+      "downloadUrl": "https://arcadiatripper.com/en/flipper/#download",
+      "softwareHelp": "https://arcadiatripper.com/en/flipper/manual/",
+      "releaseNotes": "https://github.com/arcadiatripper/flipper-sampler/releases/tag/v0.9.0-beta",
+      "license": "https://opensource.org/license/agpl-3.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is flipper really free?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. All features are free and require no account. Donations are optional." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which computers and DAWs can I use?",
-            "acceptedAnswer": { "@type": "Answer", "text": "macOS 11 or later (AU, VST3 and Standalone app) and Windows 10/11 64-bit (VST3 instrument plug-in; requires a DAW). Use AU in Logic Pro and VST3 in Ableton Live, FL Studio, Cubase or REAPER." }
-          },
-          {
-            "@type": "Question",
-            "name": "flipper does not show up in my DAW or is blocked by my OS.",
-            "acceptedAnswer": { "@type": "Answer", "text": "This free beta is unsigned and unnotarized, so macOS or Windows may warn on first launch. If downloaded from arcadiatripper.com, allow it via System Settings > Privacy & Security > Open Anyway on Mac, or More info > Run anyway on Windows, then rescan plug-ins in your DAW." }
+      "author": {
+        "@type": "Organization",
+        "name": "tripper",
+        "url": "https://arcadiatripper.com/"
+      },
+      "url": "https://arcadiatripper.com/en/flipper/",
+      "inLanguage": [
+        "ko",
+        "en"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All features are free and require no account. Donations are optional."
           }
-        ]
-      }
-    ]
-  }
-  </script>
- <link rel="stylesheet" href="../../assets/css/edition.css?v=20261223x"><script src="../../assets/js/appearance.js?v=20261219f" data-night="night" data-poster="flipper"></script>
- <script defer src="../../assets/js/edition.js?v=20261223u"></script>
+        },
+        {
+          "@type": "Question",
+          "name": "Which computers and DAWs can I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS 11 or later (AU and VST3), or Windows 10/11 64-bit (VST3 instrument). In Logic Pro, choose AU on a software instrument track. In a VST3 host such as Ableton Live, FL Studio or Cubase, choose the VST3 instrument."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can’t I find flipper in my DAW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check how to open an instrument track . If flipper is missing, check the installation and rescan . If an app is blocked, see first-launch warnings ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are the pads silent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Load an audio file and check that you see a waveform. If clicking a pad is still silent, check the volume and audio output ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I update flipper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Save your work and quit your DAW. Select flipper in the manager and choose Update . For a manual update, download the latest ZIP and install it again."
+          }
+        }
+      ],
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+ <link rel="stylesheet" href="../../assets/css/edition.css?v=20261224b"><script src="../../assets/js/appearance.js?v=20261223z1" data-night="night" data-poster="flipper"></script>
+ <script defer src="../../assets/js/edition.js?v=20261224b"></script>
  <script>if(location.protocol==='https:'&&location.hostname==='arcadiatripper.com'){let el=document.createElement('script');el.src='https://www.googletagmanager.com/gtag/js?id=G-EK4GXNHFLS';document.head.append(el);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EK4GXNHFLS')}</script><link rel="stylesheet" href="../../assets/css/brand.css?v=20261219e">
 <link rel="stylesheet" href="../../assets/css/manager-mark.css?v=20261218c">
 <link rel="stylesheet" href="../../assets/css/platforms.css?v=20261219f">
@@ -110,37 +154,95 @@ body.edition .pitch>p{font-family:IntroBody,Seed,sans-serif}
  </nav>
  <div class="utils"><a data-lang href="../../ko/flipper/index.html" lang="ko">한국어</a><button type="button" data-look aria-label="Switch to dark theme" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M9 1.5a7.5 7.5 0 0 0 0 15Z"/></svg></button><button type="button" data-pause aria-label="Motion" aria-pressed="true">Motion</button></div></div><i id="readline"></i></header><main id="main-content" tabindex="-1"><section class="prod" id="top"><div class="pitch">
 <h1><span aria-hidden="true" class="brandPair flipperMark"></span><span class="sr-only">flipper</span></h1><h2>A free sampler for everyone</h2>
-<p>Chop a drum break into a beat. Turn a single guitar note into a pad and play chords over it.</p>
-<div class="actions releaseActions"><a href="#download">Free download ↓</a><a href="../../en/flipper/manual/index.html">Manual ↗</a><a href="https://github.com/arcadiatripper/flipper-sampler">GitHub ↗</a></div>
-<div class="release"><strong>0.9.0 Beta · Free</strong><span>Mac (Apple Silicon &amp; Intel) — AU / VST3 plug-in + Standalone app</span><span>Windows (64-bit) — VST3 instrument plug-in (requires a DAW)</span></div></div>
+<p>Slice a voice into a beat, or play one guitar note across a keyboard.</p>
+<div class="actions releaseActions">
+ <a href="#download">Free download ↓</a>
+ <a href="manual/index.html">Manual →</a>
+</div>
+<div class="release"><strong>0.9.0 Beta</strong>
+ <span>Use flipper as an instrument in your DAW on Mac or Windows.</span>
+</div></div>
 <!-- Product film poster -->
-<div class="preview"><a aria-label="Enlarge screenshot" class="heroShot" href="../../assets/grain09/skin0-day_en.webp"><img alt="flipper sampler in Grain mode" fetchpriority="high" loading="lazy" class="shot--day" height="958" src="../../assets/grain09/skin0-day_en.webp" width="1440"/><img alt="flipper sampler in Grain mode" fetchpriority="high" loading="lazy" class="shot--night" height="958" src="../../assets/grain09/skin0-night_en.webp" width="1440"/></a></div></section><section aria-labelledby="screens-title" class="band band--screens" data-tabs="" id="screens">
+<div class="preview"><a aria-label="Enlarge screenshot" class="heroShot" href="../../assets/grain09/skin0-day_en.webp"><img alt="flipper sampler in Grain mode" fetchpriority="high" loading="lazy" class="shot--day" height="958" src="../../assets/grain09/skin0-day_en.webp" width="1440"/><img alt="flipper sampler in Grain mode" fetchpriority="high" loading="lazy" class="shot--night" height="958" src="../../assets/grain09/skin0-night_en.webp" width="1440"/></a></div></section>
+<section aria-labelledby="screens-title" class="band band--screens" data-tabs="" id="screens">
 <div class="shell">
-<header class="heading heading--center"><h2 id="screens-title">Chop, drum and fx</h2><p>Chop a sample, lay down the drums and switch to fx while you play.</p></header>
-<div aria-label="Pick a screen" class="seg" role="tablist"><button aria-controls="screen-sampler" aria-selected="true" class="seg__item" id="screen-tab-sampler" role="tab" type="button">sampler</button><button aria-controls="screen-drum" aria-selected="false" class="seg__item" id="screen-tab-drum" role="tab" type="button">drum</button><button aria-controls="screen-fx" aria-selected="false" class="seg__item" id="screen-tab-fx" role="tab" type="button">fx</button></div>
+<header class="heading heading--center"><h2 id="screens-title">Slice, play and shape the sound</h2><p>Explore the three main views in flipper.</p></header>
+<div aria-label="Pick a screen" class="seg" role="tablist"><button aria-controls="screen-sampler" aria-selected="true" class="seg__item" id="screen-tab-sampler" role="tab" type="button">chop</button><button aria-controls="screen-drum" aria-selected="false" class="seg__item" id="screen-tab-drum" role="tab" type="button">drum</button><button aria-controls="screen-fx" aria-selected="false" class="seg__item" id="screen-tab-fx" role="tab" type="button">fx</button></div>
 <div aria-labelledby="screen-tab-sampler" class="screen" id="screen-sampler" role="tabpanel">
 <div class="screen__shot"><img alt="sampler" class="shot shot--day" height="958" loading="lazy" src="../../assets/grain09/chop-day_en.webp" width="1440"/><img alt="sampler" class="shot shot--night" height="958" loading="lazy" src="../../assets/grain09/chop-night_en.webp" width="1440"/></div>
 <div class="screen__body">
-<p class="screen__text">One sample, three ways to play</p>
-<p class="screen__more">Tap out your own cuts or let Auto find the hits. Slow the break down with Repitch, lock it to your track with Stretch or sustain a single note with Grain.</p>
+<p class="screen__text">Start with a single sound</p>
+<p class="screen__more">Slice a recording in chop and play the pieces on pads. Switch to melody to play a single slice at different pitches.</p>
 </div>
 </div>
 <div aria-labelledby="screen-tab-drum" class="screen" hidden="" id="screen-drum" role="tabpanel">
 <div class="screen__shot"><img alt="drum" class="shot shot--day" height="958" loading="lazy" src="../../assets/grain09/drum-day_en.webp" width="1440"/><img alt="Drum" class="shot shot--night" height="958" loading="lazy" src="../../assets/grain09/drum-night_en.webp" width="1440"/></div>
 <div class="screen__body">
-<p class="screen__text">A drum machine, too</p>
-<p class="screen__more">Fill 16 pads with your own chops or import one-shots from a kit. Give the kick and snare different engines and play the beat with your fingers.</p>
+<p class="screen__text">Build a drum kit</p>
+<p class="screen__more">Put a different sound on each of the 16 pads. Try a low kick on one pad and a handclap on another.</p>
 </div>
 </div>
 <div aria-labelledby="screen-tab-fx" class="screen" hidden="" id="screen-fx" role="tabpanel">
 <div class="screen__shot"><img alt="fx" class="shot shot--day" height="958" loading="lazy" src="../../assets/grain09/fx-day_en.webp" width="1440"/><img alt="fx" class="shot shot--night" height="958" loading="lazy" src="../../assets/grain09/fx-night_en.webp" width="1440"/></div>
 <div class="screen__body">
-<p class="screen__text">Scratch, repeat and cut</p>
-<p class="screen__more">Scratch a vocal right on the waveform and cut the beat with the FX pads. Shape your sound in the ten-slot rack, then ride the effects on the XY pad.</p>
+<p class="screen__text">Add effects as you play</p>
+<p class="screen__more">Drag the waveform at the top to scratch. Switch on echo to hear the last sound repeat.</p>
 </div>
 </div>
 </div>
 </section>
+<div class="rTail getArea">
+<section id="install" class="downloads" aria-labelledby="download">
+ <h2 id="download">Download flipper for free</h2>
+ <div class="pcBanner" role="note"><span><b>Desktop instrument.</b> Copy this link to open on your Mac or Windows PC.</span><button type="button" data-copy-link="https://arcadiatripper.com/en/flipper/#download">Copy link</button></div>
+ <div class="osPicker" role="group" aria-label="Computer to install on" hidden>
+  <button type="button" data-select-os="windows" aria-pressed="false">Windows</button>
+  <button type="button" data-select-os="mac" aria-pressed="false">Mac</button>
+ </div>
+ <p class="getLead" data-show-for="windows"><strong>On Windows, choose the VST3 instrument.</strong>
+ <span>Use a DAW that supports VST3, such as Ableton Live, FL Studio or Cubase.</span></p>
+ <p class="getLead" data-show-for="mac"><strong>On Mac, choose AU or VST3.</strong>
+ <span>Use AU in Logic Pro or GarageBand. On macOS 11 to 12.2, choose the direct download.</span></p>
+ <div class="getGrid">
+  <article class="getItem" id="updater" aria-labelledby="getManager">
+   <div class="getRoute"><h3 id="getManager">Install with the manager</h3><b>Recommended</b></div>
+   <p>Open the manager and choose <b>flipper → Install options → Install</b>. Get future updates in the same place.<span class="osRequirement" data-show-for="windows"> On Windows, you’ll need a DAW that supports VST3.</span></p>
+   <div class="getFiles"><a class="getFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.exe"><span><b>Get manager for Windows</b><small>Windows 10/11 (64-bit) · EXE · 2.3 MB</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a><a class="getFile" data-os="mac" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-macOS-universal.zip"><span><b>Get manager for Mac</b><small>macOS 12.3+ · ZIP · 7.4 MB</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></div>
+   <div class="getMore"><a href="../updater/index.html#start">Open the manager →</a><a href="../updater/index.html#flipper">Install steps →</a><button type="button" class="osSwap"></button></div>
+  </article>
+  <article class="getItem" id="direct" aria-labelledby="getFlipper">
+   <div class="getRoute"><h3 id="getFlipper">Install flipper yourself</h3><b>No manager</b></div>
+   <p>Unzip the download and install it yourself. You get every feature. Return here when you want to update.<span class="osRequirement" data-show-for="windows"> On Windows, you’ll need a DAW that supports VST3.</span></p>
+   <div class="getFiles"><a class="getFile" data-os="windows" href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-Windows-x64.zip"><span><b>Get flipper for Windows</b><small>Windows 10/11 (64-bit) · VST3 · 8.2 MB</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a><a class="getFile" data-os="mac" href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-macOS-universal.zip"><span><b>Get flipper for Mac</b><small>macOS 11+ · AU / VST3 · 47.5 MB</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></div>
+   <div class="getMore"><a data-show-for="windows" href="manual/index.html#install-win">Install on Windows →</a><a data-show-for="mac" href="manual/index.html#install-mac">Install on Mac →</a><a href="manual/index.html#uninstall">Uninstall →</a><button type="button" class="osSwap"></button></div>
+  </article>
+ </div>
+ <p class="betaNote">Version 0.9.0 is a beta. Try it on a copy of any important project first.</p>
+ <div class="safeStack">
+ <details class="safeSteps" id="opening">
+ <summary>Where do I open flipper after installation?</summary>
+ <div class="safeSteps__body"><p>On an instrument track in your DAW, choose <b>tripper → flipper</b>.</p></div>
+</details>
+ <details class="safeSteps" id="first-run">
+ <summary>Seeing a security warning on first launch?</summary>
+ <div class="safeSteps__body"><p><strong>Stop if the source is uncertain or you see a warning about damage or malware. Keep your security protections on.</strong> See <a href="manual/index.html#install-win">manual installation</a>.</p>
+ <div class="safeSteps__cols"><div class="safeSteps__col"><h4>Windows blocks the manager</h4>
+  <ol><li>The manager is unsigned. If SmartScreen flags an unrecognized app, choose <b>More info</b> to check its name.</li>
+   <li>The release file is <code>tripper-plugin-manager-0.2.1-Windows-x64.exe</code>. Check the source and checksum under file verification below.</li>
+   <li>Choose <b>Run anyway</b> only if you trust the file and its source and want to proceed.</li></ol>
+  <a href="https://support.microsoft.com/en-us/windows/security/windows-security/app-browser-control-in-the-windows-security-app">Microsoft’s guide to app protection ↗</a></div><div class="safeSteps__col"><h4>Mac blocks a file</h4>
+  <ol><li>If macOS blocks the manager app or <code>install.command</code> from the flipper ZIP, close the alert. These files are not notarized by Apple.</li>
+   <li>Check the source and file. Only if you trust them, open <b>System Settings → Privacy &amp; Security</b>.</li>
+   <li>Check the blocked item’s name before choosing <b>Open Anyway</b>. This option appears for about an hour after the attempt.</li></ol>
+  <a href="https://support.apple.com/en-us/102445">Apple’s guide to opening apps ↗</a></div></div></div>
+</details>
+ <details class="safeSteps" id="verify">
+ <summary>Advanced · File verification and releases</summary>
+ <div class="safeSteps__body"><p>Compare the SHA-256 checksum of your download with the entry for that filename in the official list. Do not run the file if the values differ.</p><div class="safeSteps__links"><a href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/SHA256SUMS.txt">flipper SHA-256 ↓</a><a href="https://github.com/arcadiatripper/flipper-sampler/releases/tag/v0.9.0-beta">flipper release notes ↗</a><a href="https://github.com/arcadiatripper/flipper-sampler">flipper source code ↗</a></div><div class="safeSteps__links"><a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt">Manager SHA-256 ↓</a><a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1">Manager release notes ↗</a><a href="https://github.com/arcadiatripper/tripper-plugin-manager">Manager source code ↗</a></div></div>
+</details>
+ </div>
+</section>
+</div>
 <section aria-labelledby="features-title" class="band" id="features">
 <div class="shell">
 <h2 class="heading heading--center" id="features-title">What it does</h2>
@@ -190,7 +292,7 @@ body.edition .pitch>p{font-family:IntroBody,Seed,sans-serif}
 <div class="slide__body"><p class="slide__n" aria-hidden="true">FX · 01 / 06</p><h3>A ten-slot FX rack</h3><p class="slide__text">Put Distort before Echo to repeat a gritty note. Swap them and the note and its echoes hit the distortion together. Rearrange the first nine slots in any order. Master stays last.</p><p class="slide__how">Filter · Punch · Distort · Crush · Tape · Chorus · Texture · Echo · Space · Master</p></div></li>
 <li class="slide" data-group="fx" id="feature-scratch" aria-label="FX · 02 / 06">
 <div class="slide__shot card"><img alt="flipper · Scratch" class="shot" height="958" loading="lazy" src="../../assets/grain09/fx-night_en.webp" width="1440"/></div>
-<div class="slide__body"><p class="slide__n" aria-hidden="true">FX · 02 / 06</p><h3>Scratch</h3><p class="slide__text">Grab a syllable and drag the waveform back and forth. The faster you move, the higher it sounds.</p><p class="slide__how">Try the same syllable with Baby, Chirp or Crab. There are eight scratch patterns to play with.</p></div></li>
+<div class="slide__body"><p class="slide__n" aria-hidden="true">FX · 02 / 06</p><h3>Scratch</h3><p class="slide__text">Grab a syllable and drag the waveform back and forth. The faster you move, the higher it sounds.</p><p class="slide__how">Try the same syllable with Baby, Chirp or Crab. There are eight scratch patterns to play with. <a class="scratchTry" href="guide/index.html#sdeck">Try scratching →</a></p></div></li>
 <li class="slide" data-group="fx" id="feature-repeat" aria-label="FX · 03 / 06">
 <div class="slide__shot card"><img alt="flipper · Repeat and FX pads" class="shot" height="958" loading="lazy" src="../../assets/grain09/fx-day_en.webp" width="1440"/></div>
 <div class="slide__body"><p class="slide__n" aria-hidden="true">FX · 03 / 06</p><h3>Repeat and FX pads</h3><p class="slide__text">Catch the last snare and slide from eighth-note repeats to thirty-seconds. Hit Cut just before the downbeat to give the next kick room to land.</p><p class="slide__how">Repeat ranges from a full bar to 1/64. Eight pads put Stop, Back, Half, Rev, Echo, Crush, Cut and Gate under your fingers.</p></div></li>
@@ -288,118 +390,30 @@ body.edition .pitch>p{font-family:IntroBody,Seed,sans-serif}
 </div>
 </div>
 </section>
-<section class="band band--deep" id="more" aria-label="Making music with flipper">
-<div class="shell sessions">
-<section class="session" id="first-beat"><h2>Your first beat</h2>
-<h3>Start with a voice memo</h3><p>Record a short phrase on your phone. Drag the audio file into the waveform display.</p>
-<h3>Put a syllable on each pad</h3><p>Auto mode detects the start of each sound and splits the recording across the pads. If a cut lands halfway through a word, drag the marker into place.</p>
-<h3>Play the phrase out of order</h3><p>Tap the last syllable twice, then hold the first one. Try a few different patterns until the rhythm of the words becomes a beat.</p></section>
-<section class="session" id="studio"><h2>In the studio</h2>
+<section class="band band--deep" id="more"><div class="shell sessions"><section class="session" id="studio"><h2>In the studio</h2>
 <h3>Bring in a drum kit</h3><p>Import samples for up to 16 pads from a WAV folder or an SFZ, Maschine, MPC or Ableton Live kit. Multiple layers and instrument effects won’t transfer in full.</p>
 <h3>Map eight knobs in one pass</h3><p>Choose the Chop, Grain or FX layout in MIDI Learn and turn each knob in sequence. Use relative mode for endless encoders and map the X and Y axes independently.</p>
 <h3>Mix on separate tracks</h3><p>Send the kick and snare to their own mixer channels with up to 16 drum outputs. Drag chops into your DAW as a MIDI clip to edit the timing.</p></section>
-</div></section>
-<div class="rTail">
-<section id="opensource">
+<section class="session" id="opensource">
 <h2>Free and open source</h2>
 <p>All features are free. Explore the <a href="https://github.com/arcadiatripper/flipper-sampler">source code on GitHub</a>.</p>
 <p>Rearrange the pads to fit the way you play. Add an effect you wrote to the rack. Or take the sample engine and build an instrument of your own.</p>
-<p class="terms">The code written by tripper is licensed under <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>. The complete plug-in and standalone builds, which include JUCE and Rubber Band, are distributed under <a href="https://opensource.org/license/agpl-3.0" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>.</p>
-</section>
-<section id="install" class="downloads" aria-labelledby="download">
-<h2 id="download">Downloads</h2>
-<p class="getLead">The manager is optional. On <strong>both Mac and Windows</strong>, it installs and updates flipper in one click — or you can download flipper on its own with every feature included.</p>
-<div class="pcBanner" role="note"><span><b>Desktop instrument.</b> Copy this link to open it on your computer.</span><button type="button" data-copy-link="https://arcadiatripper.com/en/flipper/#download">Copy link</button></div>
-<div class="getGrid">
-<article class="getItem" id="updater" aria-labelledby="getManager">
-<div class="getRoute">Use the manager <b>Recommended · Mac &amp; Windows</b></div>
-<div class="getHead"><h3 id="getManager"><span class="managerMark" role="img" aria-label="tripper plugin manager" lang="en"><span class="managerSymbol" aria-hidden="true"></span><span><span>plugin</span> <span>manager</span></span></span></h3><span>0.2.1 · Free</span></div>
-<p>Install and update flipper in one click on both Mac and Windows, with automatic bundle backup on Mac, and browse 700+ free open-source instruments and effects in the same app.</p>
-<div class="getFiles">
-<a class="getFile" data-os="mac" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-macOS-universal.zip"><span><b>Manager for Mac</b><small>macOS 12.3+ · ZIP · 7.4 MB</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
-<a class="getFile" data-os="windows" href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/tripper-plugin-manager-0.2.1-Windows-x64.exe"><span><b>Manager for Windows</b><small>Windows 10/11 (64-bit) · EXE · 2.3 MB</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
-</div>
-<div class="getMore"><a href="../updater/index.html">About the manager</a><a href="../updater/index.html#start">Setup guide</a></div>
-</article>
-<article class="getItem" id="direct" aria-labelledby="getFlipper">
-<div class="getRoute">Get flipper directly <b>No manager · manual updates</b></div>
-<div class="getHead"><h3 id="getFlipper"><span class="brandPair flipperMark" aria-hidden="true"></span><span class="sr-only">flipper</span></h3><span>0.9.0 Beta · Free</span></div>
-<p>You get every feature without the manager. On Windows, flipper runs inside a DAW as a VST3 instrument. Return to this page when a new release arrives.</p>
-<div class="getFiles">
-<a class="getFile" data-os="mac" href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-macOS-universal.zip"><span><b>flipper for Mac</b><small>macOS 11+ · AU / VST3 / App · 47.5 MB</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
-<a class="getFile" data-os="windows" href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/flipper-0.9.0-beta-Windows-x64.zip"><span><b>flipper for Windows</b><small>Windows 10/11 (64-bit) · VST3 · 8.2 MB</small></span><svg class="getArrow" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
-</div>
-<div class="getMore"><a href="../../en/flipper/manual/index.html#ch1">Install &amp; uninstall</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform" target="_blank" rel="noopener noreferrer">Report a bug ↗</a></div>
-</article>
-</div>
-<div class="safeStack">
- <details class="safeSteps">
-  <summary>Seeing a Mac or Windows security warning? (3-step guide)</summary>
-  <div class="safeSteps__body">
-   <p>Because this free indie beta is not yet code-signed or notarized by Apple, your Mac or Windows PC may show an “unverified app” message the first time you open it. If you downloaded it directly from <code>arcadiatripper.com</code>, follow these steps to allow just this app safely.</p>
-   <div class="safeSteps__cols">
-    <div class="safeSteps__col">
-     <h4>Mac (macOS)</h4>
-     <ol>
-      <li>Unzip the download and try opening the app (or <code>install.command</code>) once. Dismiss the warning dialog.</li>
-      <li>Open the <strong>Apple menu → System Settings → Privacy &amp; Security</strong> and scroll down to the <strong>Security</strong> section.</li>
-      <li>Click <strong>Open Anyway</strong> next to the blocked item, then confirm <strong>Open</strong> (and enter your Mac password if asked).</li>
-     </ol>
-     <p class="safeWarn">Do not open the file if macOS warns that it is damaged or will harm your Mac. The “Open Anyway” button remains visible for about one hour after your first attempt.</p>
-    </div>
-    <div class="safeSteps__col">
-     <h4>Windows (SmartScreen)</h4>
-     <ol>
-      <li>On the blue “Windows protected your PC” window, click <strong>More info</strong>.</li>
-      <li>Check that the filename matches the official release (<code>tripper-plugin-manager-0.2.1-Windows-x64.exe</code>).</li>
-      <li>Only if you downloaded it from this official site, click <strong>Run anyway</strong>.</li>
-     </ol>
-     <p class="safeWarn">Stop immediately if your antivirus detects malware or the source is unclear. Never disable system security features.</p>
-    </div>
-   </div>
-  </div>
- </details>
- <details class="safeSteps">
-  <summary>Opening flipper in your DAW · File verification (SHA-256)</summary>
-  <div class="safeSteps__body">
-   <div class="safeSteps__cols">
-    <div class="safeSteps__col">
-     <h4>Finding flipper in your DAW</h4>
-     <ol>
-      <li>Quit and reopen your DAW after installing.</li>
-      <li><strong>Logic Pro (Mac)</strong>: Create a Software Instrument track and pick <strong>AU Instruments → tripper → flipper</strong>.</li>
-      <li><strong>Ableton Live, FL Studio, Cubase, REAPER</strong>: Look under VST3 instruments for <strong>tripper → flipper</strong>.</li>
-     </ol>
-    </div>
-    <div class="safeSteps__col">
-     <h4>Checksum verification (advanced)</h4>
-     <p>Inspect official GitHub releases and SHA-256 checksums before running.</p>
-     <div class="safeSteps__links">
-      <a href="https://github.com/arcadiatripper/flipper-sampler/releases/download/v0.9.0-beta/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">flipper SHA-256 ↗</a>
-      <a href="https://github.com/arcadiatripper/flipper-sampler/releases/tag/v0.9.0-beta" target="_blank" rel="noopener noreferrer">flipper release notes ↗</a>
-      <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/download/v0.2.1/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">Manager SHA-256 ↗</a>
-      <a href="https://github.com/arcadiatripper/tripper-plugin-manager/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer">Manager release notes ↗</a>
-     </div>
-    </div>
-   </div>
-  </div>
- </details>
-</div>
-<div class="getNote"><p>Because this is a beta release, test it on a copy of any important song first.</p></div>
-</section>
+<details class="sourceTerms"><summary>License details</summary><p class="terms">The code written by tripper is licensed under <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>. The complete plug-in, including JUCE and Rubber Band, is distributed under <a href="https://opensource.org/license/agpl-3.0" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>.</p></details></section></div></section>
+<div class="rTail">
 <section id="docs"><a href="../../en/flipper/manual/index.html"><span>flipper manual</span><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 20 20" width="20"><path d="M4 16 16 4M5 4h11v11"></path></svg></a><a href="../../en/flipper/guide/index.html"><span>What is a sampler?</span><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 20 20" width="20"><path d="M4 16 16 4M5 4h11v11"></path></svg></a></section>
-<section id="faq"><h2>FAQ</h2>
-<details><summary>How do I update flipper?</summary><p>Save your work and quit your DAW and flipper first. With <a href="../updater/index.html#flipper">tripper plugin manager (build 27)</a>, both <strong>Mac and Windows</strong> users can select <strong>Update</strong> (or <strong>Reinstall</strong>) in the details view to replace flipper automatically with SHA-256 verification. If you <a href="#direct">download flipper on its own</a>, return to this page to get the latest ZIP.</p></details>
-<details><summary>flipper doesn’t show up in my DAW or is blocked by my OS.</summary><p>First check the <strong>3-step security warning guide</strong> above to make sure macOS or Windows allowed the app. On Windows, confirm the entire <code>flipper.vst3</code> folder is inside <code>C:\Program Files\Common Files\VST3</code>, then rescan plug-ins in your DAW. See <a href="manual/index.html#ch1">Chapter 1</a> and <a href="manual/index.html#ch9">Chapter 9 (Troubleshooting)</a> for details.</p></details>
-<details id="bug-report"><summary>How do I report a flipper bug?</summary><p>If flipper opens normally, use the <strong>report a bug</strong> button at the bottom right of the plug-in window. If flipper doesn’t appear in your DAW or won’t open, submit a report through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform" target="_blank" rel="noopener noreferrer">flipper bug report form ↗</a>. Leave out personal paths, passwords and license keys. (For manager issues, use the <a href="../updater/index.html#report">manager report form</a>.)</p></details>
+<section id="faq"><h2>Frequently asked questions</h2>
 <details><summary>Is it really free?</summary><p>Yes. All features are free and require no account. Donations are optional.</p></details>
+<details><summary>Which computers and DAWs can I use?</summary><p>macOS 11 or later (AU and VST3), or Windows 10/11 64-bit (VST3 instrument). In Logic Pro, choose AU on a software instrument track. In a VST3 host such as Ableton Live, FL Studio or Cubase, choose the VST3 instrument.</p></details>
+<details><summary>Why can’t I find flipper in my DAW?</summary><p>Check <a href="#opening">how to open an instrument track</a>. If flipper is missing, <a href="manual/index.html#not-showing">check the installation and rescan</a>. If an app is blocked, see <a href="#first-run">first-launch warnings</a>.</p></details>
+<details><summary>Why are the pads silent?</summary><p>Load an audio file and check that you see a waveform. If clicking a pad is still silent, <a href="manual/index.html#silent">check the volume and audio output</a>.</p></details>
+<details><summary>How do I update flipper?</summary><p>Save your work and quit your DAW. Select flipper in the <a href="../updater/index.html#flipper">manager</a> and choose <b>Update</b>. For a manual update, download the <a href="#direct">latest ZIP</a> and install it again.</p></details>
+<details id="bug-report"><summary>How do I report a flipper bug?</summary><p>If flipper opens normally, use the <strong>report a bug</strong> button at the bottom right of the plug-in window. If flipper doesn’t appear in your DAW or won’t open, submit a report through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSec1xOv1QwUvnAr4YvhG177gI99oP8VtMgoUAodtxlJw6DrEQ/viewform" target="_blank" rel="noopener noreferrer">flipper bug report form ↗</a>. Leave out personal paths, passwords and license keys. (For manager issues, use the <a href="../updater/index.html#report">manager report form</a>.)</p></details>
 <details><summary>Can I release music I make with flipper?</summary><p>Yes. Using flipper doesn’t put your music under an open-source licence. If you use someone else’s recordings or samples, check the terms for those sounds.</p></details>
-<details><summary>Which computers and DAWs can I use?</summary><p>macOS 11 or later (AU, VST3 and Standalone app), or Windows 10/11 64-bit (VST3 instrument plug-in; requires a DAW). In Logic Pro, choose AU on a software instrument track. In a VST3 host such as Ableton Live, FL Studio or Cubase, choose the VST3 instrument.</p></details>
-<details><summary>What should I check before installing?</summary><p>Save your session and quit your DAW and flipper. With the manager, both Mac and Windows install flipper without manual extraction. See <a href="manual/index.html#ch1">Chapter 1</a> for Mac and Windows install, recovery and uninstall paths.</p></details>
 <details><summary>Can I use my kit in another sampler?</summary><p>Export a WAV for each pad to move the sounds into another sampler. To recall both samples and pad settings in flipper, save a .flipkit file.</p></details>
 <details><summary>Why did a key play a different sound?</summary><p>Check whether Chop or Drum is lit. By default, C3 (MIDI note 60) triggers the first slice in Chop or the first pad in Drum.</p></details>
 <details><summary>Can I build my own instrument with the code?</summary><p>Yes. You can reuse tripper’s code under the <a href="#opensource">MIT licence</a>. Keep the copyright and permission notices with it. If you include third-party libraries, check their licences as well.</p></details>
 </section>
 <section id="support"><h2>Support flipper</h2><p>Your support helps us keep developing flipper and making it available for free.</p>
 <div class="support__keys"><a class="donate donate--kofi" href="https://ko-fi.com/arcadiatripper" target="_blank" rel="noopener noreferrer"><img alt="" width="20" height="20" loading="lazy" src="../../assets/images/support/kofi.webp">Support flipper on Ko-fi</a></div></section>
-</div></main><footer class="rFoot"><div><div class="signature"><a aria-label="tripper" href="../../en/index.html"><span class="brandPair tripperMark" role="img" aria-label="tripper"></span></a><small>© tripper / @arcadiatripper</small></div><span class="makerLinks"><a class="youtube" href="https://www.youtube.com/@arcadiatripper" target="_blank" rel="noopener noreferrer">YouTube</a><a class="instagram" href="https://www.instagram.com/arcadiatripper" target="_blank" rel="noopener noreferrer">Instagram</a></span><a href="mailto:contact@arcadiatripper.com">contact@arcadiatripper.com</a><a href="#content">Top ↑</a></div></footer><script src="../../assets/js/flipper.js?v=20261219e"></script><script src="../../assets/js/flipper-pond.js"></script></body></html>
+</div></main><footer class="rFoot"><div><div class="signature"><a aria-label="tripper" href="../../en/index.html"><span class="brandPair tripperMark" role="img" aria-label="tripper"></span></a><small>© tripper / @arcadiatripper</small></div><span class="makerLinks"><a class="youtube" href="https://www.youtube.com/@arcadiatripper" target="_blank" rel="noopener noreferrer">YouTube</a><a class="instagram" href="https://www.instagram.com/arcadiatripper" target="_blank" rel="noopener noreferrer">Instagram</a></span><a href="mailto:contact@arcadiatripper.com">contact@arcadiatripper.com</a><a href="#content">Top ↑</a></div></footer><script src="../../assets/js/flipper.js?v=20261224b"></script><script src="../../assets/js/flipper-pond.js"></script><script src="../../assets/js/downloads.js?v=20261224b"></script>
+</body></html>

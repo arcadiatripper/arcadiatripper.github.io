@@ -1959,3 +1959,48 @@ h2.heading,
     transition: none;
   }
 }
+
+/* Begin with two recordings, framed like a pair of tracks on the same deck. */
+.edition.product .prod { max-width:var(--hero) }
+.edition.product .band { padding-block:var(--rhythm) }
+.edition.product .shell { max-width:var(--content); padding-inline:var(--gutter) }
+.product #opensource p { margin:14px 0 0; text-wrap:pretty }
+.product .session a,.edition .safeSteps__col a {
+ color:var(--blue); text-underline-offset:.2em; text-decoration-thickness:1px; font-weight:700
+}
+.edition .safeSteps__col>a {
+ display:inline-flex; flex-wrap:wrap; align-items:center; gap:3px 8px; padding:7px 0; margin-top:9px;
+ min-height:44px; font-size:15px; text-decoration:none
+}
+.product .sourceTerms summary:hover { text-decoration:underline }
+.product .sourceTerms { margin-top:20px; border-block:1px solid var(--rule) }
+.product .sourceTerms summary { padding:15px 0; font:700 16px/1.5 Seed,sans-serif; cursor:pointer }
+.product .sessions .sourceTerms p.terms { font-size:15px; margin:0 0 18px; color:var(--soft) }
+.product .rTail .safeSteps__col code { overflow-wrap:anywhere; color:inherit }
+.product .rTail .safeSteps__body a { color:var(--blue); text-decoration:underline; text-underline-offset:.2em }
+.product .safeSteps__body p strong { color:var(--pen) }
+.product .seg__item,.product .pond__key { min-width:44px; min-height:44px }
+.product .slides__dot { min-width:0; flex:1; max-width:44px }
+.product .slides__dots { width:min(352px,100%) }
+@media(max-width:820px) {
+ .product .rTail #install .getLead { max-width:32rem; margin:16px auto 24px; font-size:15px; text-wrap:pretty }
+ .product .rTail #install .betaNote { margin-top:8px; max-width:32rem }
+ .product .getItem { padding-top:16px }
+ .product .rTail #install .getItem p { margin:8px 0 14px }
+ .product .getRoute b { font-size:13px }
+}
+@media(max-width:540px) {
+ .product .rTail #install .getLead,.product .rTail #install .betaNote { text-align:left }
+ .product .pitch .releaseActions a:first-child { padding-inline:16px }
+ .product .pitch .releaseActions a { font-size:14px }
+}
+@media(max-width:370px) {
+ .product .pitch .releaseActions { gap:0 12px }
+ .product .pitch .releaseActions a:first-child { padding-inline:13px }
+ .product .pitch .releaseActions a { font-size:13px }
+}
+@media(forced-colors:active) {
+ .edition .osPicker button[aria-pressed=true] { outline:2px solid Highlight }
+}
+
+.product .slide__how .scratchTry{display:inline-block;min-height:44px;padding-block:9px;color:var(--blue);font-weight:700;text-underline-offset:.22em}

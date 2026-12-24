@@ -24,9 +24,17 @@
  // Start the selected theme's first screenshot while the rest of the document parses.
  const page=document.currentScript.dataset.poster;
  if(page){
+  let platform=/Mac|iPhone|iPad|iPod/.test(navigator.platform || '')?'mac':'windows';
+  const valid=value=>value==='windows'||value==='mac';
+  try{
+   const last=sessionStorage.getItem('tripper-download-os');
+   if(valid(last))platform=last;
+  }catch{}
+  if(valid(query.get('os')))platform=query.get('os');
+  root.dataset.downloadPlatform=platform;
   const file=page==='flipper'
     ? 'grain09/skin0-'+(dark?'night':'day')+'_'+root.lang+'.webp'
-    : 'updater/catalog-'+root.lang+'-'+(dark?'dark':'light')+'.webp';
+    : 'updater/'+(platform==='windows'?'win-':'')+'catalog-'+root.lang+'-'+(dark?'dark':'light')+'.webp?v=27';
   const preload=document.createElement('link');
   preload.rel='preload';preload.as='image';preload.fetchPriority='high';
   preload.href=new URL('../'+file,document.currentScript.src);
@@ -34,7 +42,7 @@
  }
  // The fallback catalog is the light one. Keep it out of the lazy queue
  // during initial dark-theme selection, including when the gallery is slow.
- if(page==='updater'&&dark){
+ if(page==='updater'&&(dark||root.dataset.downloadPlatform==='windows')){
   root.classList.add('selectCatalog');
   document.addEventListener('DOMContentLoaded',()=>root.classList.remove('selectCatalog'),{once:true});
  }

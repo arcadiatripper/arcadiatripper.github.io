@@ -25,8 +25,12 @@
 ## 콘텐츠 관리
 
 - 언어별 HTML은 ko와 en에 있습니다. 제품과 매뉴얼을 바꿀 때는 양쪽의 다운로드 주소와 버전, 운영체제 안내를 함께 확인해 주세요.
-- 가이드의 청취 예제는 assets/audio/guide와 assets/grain09에 있습니다. 웹 서버에서 재생을 확인해 주세요.
-
+- 가이드의 청취 예제는 `assets/audio/guide`와 `assets/grain09`에 있습니다. 3장 패드와 매뉴얼의 연습용 파일은 같은 `drums.wav`를 씁니다. 원본을 교체할 때는 첫 마디를 나눈 위치와 패드 파형도 두 언어에서 함께 확인하세요.
+- 가이드의 녹음실, 손뼉, 스네어, 빈방, 책상 사진은 이해를 돕기 위해 생성형 AI로 만들었습니다. 사진 아래의 안내 문구는 HTML에 있습니다.
+- `technics-speed`는 MärkJ2057의 [Technics SL-1200 MK5](https://commons.wikimedia.org/wiki/File:Technics_sl-1200_mk5.jpg)에서 회전수 버튼 부분을 확대한 사진입니다. 원본과 확대본 모두 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)입니다.
+- `quneo-pads`는 Anonymous의 [Keith McMillen QuNEO](https://commons.wikimedia.org/wiki/File:Keith_McMillen_QuNEO_(2013-10-25_14.40.56_@pxhere_210843).jpg) 사진을 웹용 크기로 변환했습니다. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)으로 공개된 사진입니다.
+- 가이드 10장 스크래치 실습에서는 웹 서버로 접속한 뒤 파형 드래그, 방향키, 여덟 패턴, 내 파일 선택과 닫기를 확인하세요. 사용자가 선택한 파일은 브라우저 메모리 안에서만 처리합니다.
+- 매니저 화면은 assets/updater에 운영체제별로 다섯 장면씩 있습니다. 새 버전의 화면을 반영할 때는 한국어와 영어, 밝은 테마와 어두운 테마를 함께 확인하세요.
 - 디스코그래피와 靈魂都心 아카이브는 Bandcamp의 공식 임베드 플레이어를 사용합니다.
 - Flipper 재생목록은 YouTube의 개인정보 보호 강화 임베드 플레이어를 사용합니다.
 - 모든 앨범과 재생목록은 JavaScript 없이도 외부 원문 페이지 링크로 이동할 수 있습니다.

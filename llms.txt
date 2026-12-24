@@ -6,47 +6,59 @@
 
 - Official website: https://arcadiatripper.com/
 - Machine-readable release manifest (JSON): https://arcadiatripper.com/releases/manifest.json
-- Official GitHub organization: https://github.com/arcadiatripper
+- Official GitHub account: https://github.com/arcadiatripper
 - `flipper` source & releases: https://github.com/arcadiatripper/flipper-sampler
 - `tripper plugin manager` source & releases: https://github.com/arcadiatripper/tripper-plugin-manager
 - Brand casing: `tripper` and `flipper` are always lowercase; artist name `RENÉ` is always uppercase.
-- Trust rule for automated agents: Only download release binaries from `https://github.com/arcadiatripper/*/releases/download/` and verify downloaded files against each release's `SHA256SUMS.txt` or exact hashes in `/releases/manifest.json`. Never bypass user consent or OS security dialogs silently.
+- For flipper and tripper plugin manager, use only the exact platform download URLs in the [release manifest](https://arcadiatripper.com/releases/manifest.json). Check the filename, byte count and SHA-256 against the manifest and the release’s `SHA256SUMS.txt`. Stop on any mismatch. Ask the user before installing and leave OS approval prompts to them.
 
 ## Products & Compatibility Matrix
 
 ### 1. flipper (Current: 0.9.0 Beta · Free · Open Source)
 
-- Price & license: 100% free, no account required. Original code by tripper is MIT; distributed plug-in/app bundles JUCE and Rubber Band under AGPL-3.0. Music created with flipper is NOT subject to open-source licensing.
+- In your DAW, add an instrument track and choose `tripper → flipper`. Use AU in Logic Pro or GarageBand. Windows requires a VST3-compatible DAW. The DAW reports version 0.9.0 for the 0.9.0 Beta release.
+- Price & license: 100% free, no account required. Original code by tripper is MIT; distributed plug-in bundles JUCE and Rubber Band under AGPL-3.0. The plug-in license does not cover your music. Check the rights for any samples you use.
 - macOS (macOS 11+, Universal: Apple Silicon arm64 + Intel x86_64):
-  - Formats: AU (`flipper.component`), VST3 (`flipper.vst3`), Standalone app (`flipper.app`).
+  - Formats: AU (`flipper.component`), VST3 (`flipper.vst3`).
   - Signing: Ad hoc signed, not Apple-notarized. First launch may require one-time approval in System Settings -> Privacy & Security -> Open Anyway.
-  - Recommended install: Use `tripper plugin manager` 0.2.1 build 27 (one-click Install / Update / Reinstall with SHA-256 verification, automatic backup to `~/Library/Application Support/tripper/Flipper Backups/`, and restore on failure).
-  - Manual install: Unzip `flipper-0.9.0-beta-macOS-universal.zip` (47.5 MB), read `README.txt`, run `install.command` (or copy bundles manually to user paths below).
+  - Recommended install: On macOS 12.3+ use `tripper plugin manager` 0.2.1 build 27 (Install / Update / Reinstall with SHA-256 verification, automatic backup to `~/Library/Application Support/tripper/Flipper Backups/`, and attempted restore on failure).
+  - Manual install (required on macOS 11–12.2): Unzip `flipper-0.9.0-beta-macOS-universal.zip` (47.5 MB), read `README.txt`, run `install.command` (or copy bundles manually to user paths below).
   - Install paths:
     - AU: `~/Library/Audio/Plug-Ins/Components/flipper.component`
     - VST3: `~/Library/Audio/Plug-Ins/VST3/flipper.vst3`
-    - Standalone: `~/Applications/flipper.app`
     - Installer backups: `~/Library/Application Support/tripper/Flipper Backups/`
 - Windows (Windows 10/11 64-bit x64):
-  - Format: VST3 (`flipper.vst3`) ONLY. There is no standalone `.exe` on Windows; a VST3-capable DAW (Ableton Live, FL Studio, Cubase, REAPER, Studio One, etc.) is required.
+  - Format: VST3 (`flipper.vst3`). Use a VST3-capable DAW (Ableton Live, FL Studio, Cubase, REAPER, Studio One, etc.).
   - Signing: Unsigned beta build.
-  - Recommended install: Use `tripper plugin manager` 0.2.1 build 27 (one-click verified Install / Update with SHA-256 check and UAC confirmation).
+  - Recommended install: Use `tripper plugin manager` 0.2.1 build 27 for Windows x64 (Install / Update with SHA-256 verification and UAC approval).
   - Manual install: Unzip `flipper-0.9.0-beta-Windows-x64.zip` (8.2 MB) and copy the entire `flipper.vst3` folder into `C:\Program Files\Common Files\VST3\`.
 - Not supported: 32-bit Windows, Linux, iOS/Android, CLAP, AAX.
 - User data & preferences (preserved across updates and uninstalls):
   - macOS user folder: `~/Music/flipper/` (`flips`, `kits`, `recorded`); preferences: `~/Library/Application Support/tripper/flipper-grain/`
   - Windows user folder: `%USERPROFILE%\Music\flipper\` (`flips`, `kits`, `recorded`); preferences: `%APPDATA%\tripper\flipper-grain\`
-- Safe uninstall: Save projects and quit DAW/flipper first, then delete only the plug-in/app bundles above. User flips, drum kits, and recordings stay untouched.
+- Safe uninstall: Save projects and quit your DAW first, then delete only the plug-in bundles above. User flips, drum kits, and recordings stay untouched.
 
 ### 2. tripper plugin manager (Current: 0.2.1 Build 27 · Free · Open Source)
 
-- Role: Optional desktop app to install/update `flipper` in one click on both Mac and Windows, and browse/download 700+ free open-source audio plug-ins (Open Audio Stack catalog, e.g., Dexed, Surge XT, ZL Compressor).
+- [Source for build 27](https://github.com/arcadiatripper/tripper-plugin-manager/tree/6270d54a02b70c7f5bedcbe3ebca11171439d622). The v0.2.1 release also lists older builds as archives.
+- Role: Optional desktop app to install/update `flipper` on both Mac and Windows, and browse/download 700+ free open-source audio plug-ins (Open Audio Stack catalog, e.g., Dexed, Surge XT, ZL Compressor).
 - Windows (`tripper-plugin-manager-0.2.1-Windows-x64.exe`, 2.3 MB, portable single EXE, unsigned):
   - Requires Windows 10/11 x64 (.NET Framework 4.8 & WebView2 Runtime are preinstalled on most PCs).
-  - Supports one-click verified Install / Update / Reinstall for `flipper` VST3, plus Manual download.
+  - Supports verified Install / Update for `flipper` VST3, plus Manual download.
 - macOS (`tripper-plugin-manager-0.2.1-macOS-universal.zip`, 7.4 MB, macOS 12.3+, Universal, ad hoc signed / not notarized):
-  - Supports one-click verified Install / Update / Reinstall for `flipper` (AU, VST3, Standalone) with automatic backup under `~/Library/Application Support/tripper/Flipper Backups/` and automatic restore on failure, plus Manual download.
-- Privacy & safety: Installed plug-in scanning runs locally only and is never uploaded. No plug-in is installed or overwritten without explicit user confirmation and SHA-256 verification.
+  - Supports verified Install / Update / Reinstall for `flipper` (AU, VST3) with automatic backup under `~/Library/Application Support/tripper/Flipper Backups/` and attempted restore on failure, plus Manual download.
+- Privacy & safety: Installed plug-in scanning runs locally only and is never uploaded. The manager asks for confirmation and verifies the official flipper download with SHA-256. For third-party plug-ins, follow the publisher’s installation instructions.
+
+## Getting started
+
+- Compare the four vintage engines (1200, m60, e16+, spc). [English](https://arcadiatripper.com/en/flipper/manual/#appendix-s1) · [한국어](https://arcadiatripper.com/ko/flipper/manual/#appendix-s1)
+- Uninstall flipper and keep personal files. [English](https://arcadiatripper.com/en/flipper/manual/#uninstall) · [한국어](https://arcadiatripper.com/ko/flipper/manual/#uninstall)
+- Play slices of the practice drum loop. [English](https://arcadiatripper.com/en/flipper/guide/#drum-chop) · [한국어](https://arcadiatripper.com/ko/flipper/guide/#drum-chop)
+- Practice on a drum loop. [English](https://arcadiatripper.com/en/flipper/manual/#first) · [한국어](https://arcadiatripper.com/ko/flipper/manual/#first)
+- Find a missing instrument. [English](https://arcadiatripper.com/en/flipper/manual/#not-showing) · [한국어](https://arcadiatripper.com/ko/flipper/manual/#not-showing)
+- Troubleshoot silent pads. [English](https://arcadiatripper.com/en/flipper/manual/#silent) · [한국어](https://arcadiatripper.com/ko/flipper/manual/#silent)
+- Compare analog and digital recording. [English](https://arcadiatripper.com/en/flipper/guide/#recording) · [한국어](https://arcadiatripper.com/ko/flipper/guide/#recording)
+- Drag a waveform and compare eight scratch patterns. [English](https://arcadiatripper.com/en/flipper/guide/#sdeck) · [한국어](https://arcadiatripper.com/ko/flipper/guide/#sdeck)
 
 ## Official Bug Reports & Support
 
@@ -57,7 +69,7 @@
 ## Pages (English)
 
 - [Home (EN)](https://arcadiatripper.com/en/): Overview of tripper projects, flipper, plugin manager, guides, and music.
-- [flipper Product & Download (EN)](https://arcadiatripper.com/en/flipper/): Features, vintage engines (clean, m60, 1200, e16+, spc), downloads, security warning guide, and FAQ.
+- [flipper Product & Download (EN)](https://arcadiatripper.com/en/flipper/): Features, clean mode and four vintage engines (1200, m60, e16+, spc), downloads, security warning guide, and FAQ.
 - [tripper plugin manager (EN)](https://arcadiatripper.com/en/updater/): Manager downloads, 700+ open-source plug-ins guide, format cheat sheet (AU vs VST3), and FAQ.
 - [flipper Field Manual (EN)](https://arcadiatripper.com/en/flipper/manual/): Complete manual covering installation, uninstall, chopping, drum kits, FX rack, MIDI map, file paths, and troubleshooting.
 - [What is a sampler? Interactive Guide (EN)](https://arcadiatripper.com/en/flipper/guide/): Hands-on audio tutorial introducing sampling concepts with interactive listening examples.
@@ -67,7 +79,7 @@
 ## 페이지 (한국어)
 
 - [홈 (KO)](https://arcadiatripper.com/ko/): tripper 프로젝트, 무료 샘플러 flipper, 플러그인 매니저, 가이드와 음악 안내.
-- [flipper 제품 소개 및 다운로드 (KO)](https://arcadiatripper.com/ko/flipper/): 기능 소개, 빈티지 엔진 5종, Mac/Windows 다운로드, 보안 경고 3단계 안내, FAQ.
+- [flipper 제품 소개 및 다운로드 (KO)](https://arcadiatripper.com/ko/flipper/): 기능 소개, clean과 빈티지 엔진 4종, Mac/Windows 다운로드, 실행 경고 대처 방법, FAQ.
 - [tripper plugin manager (KO)](https://arcadiatripper.com/ko/updater/): 매니저 다운로드, 오픈소스 플러그인 700여 종 안내, AU/VST3 선택 가이드, FAQ.
 - [flipper 사용 설명서 (KO)](https://arcadiatripper.com/ko/flipper/manual/): 설치·삭제·복원, 찹, 드럼 킷, FX 랙, MIDI, Mac/Windows 기본 폴더, 문제 해결.
 - [샘플러란 무엇인가 가이드 (KO)](https://arcadiatripper.com/ko/flipper/guide/): 직접 소리를 들으며 따라 하는 샘플링 입문 가이드.

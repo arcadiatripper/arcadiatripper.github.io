@@ -1,0 +1,143 @@
+/* Keep the recording question and its illustration in the same reading order at all widths. */
+.guide .reader .guidePhoto {
+  margin: 0;
+  min-width: 0;
+}
+.guidePhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.guide .reader .guidePhoto figcaption {
+  margin: 7px 0 0;
+  color: var(--soft);
+  font: 400 .8125rem/1.55 Seed, system-ui, sans-serif;
+  text-wrap: pretty;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.guide .reader .guidePhoto figcaption:has(a) { text-wrap: balance }
+.guide .guidePhoto figcaption a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.guide .reader .photoSpread {
+  display: grid;
+  gap: 14px;
+  align-items: center;
+  container-type: inline-size;
+}
+.guide .reader .ch .photoSpread > p {
+  font: 400 var(--reading-size)/var(--leading) Seed, system-ui, sans-serif;
+  margin: 0;
+  min-width: 0;
+  text-wrap: pretty;
+}
+@container (min-width: 39rem) {
+  .photoSpread > .guidePhoto {
+    grid-area: 1 / 2;
+    width: 46cqi;
+    margin-left: 6px;
+  }
+}
+
+.guide .reader .drumStudy {
+  margin: 0;
+  scroll-margin-top: calc(var(--reading-offset) + 12px);
+  padding: clamp(14px, 2vw, 22px);
+  background: var(--well);
+  color: var(--pen);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font: 400 1rem/1.65 Seed, system-ui, sans-serif;
+}
+.guide .reader .drumStudy figcaption {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.drumStudy :is(audio,[data-drum-controls])[hidden], .drumStudy .drumStatus:empty { display: none }
+.drumStudy audio { display: block; width: 100%; margin: 14px 0 }
+.drumStudy button, .drumStudy > a {
+  font: 700 .9375rem/1.45 Seed, system-ui, sans-serif;
+  color: var(--blue);
+  cursor: pointer;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.drumStudy .drumOriginal, .drumStudy > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  text-underline-offset: .22em;
+  margin: 6px 0 1px;
+}
+.drumStudy .drumOriginal span {
+  border-block: 7px solid transparent;
+  border-left: 11px solid currentColor;
+}
+.drumStudy .drumOriginal[aria-pressed=true] span { border: 6px solid }
+.drumStudy .drumPads {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(5px, 1vw, 10px);
+}
+.drumStudy .drumPad {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 5px;
+  padding: 10px 4px 6px;
+  color: var(--pen);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  min-height: 78px;
+  font-size: 1.125rem;
+}
+.guide .drumPad svg {
+  width: 94%;
+  display: block;
+  height: auto;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  color: var(--blue);
+}
+.drumStudy .drumPad:is(:hover,:focus-visible) { border-color: var(--blue) }
+.drumStudy .drumPad:is(.isPlaying,:active) { background: var(--pen); color: var(--sheet) }
+.drumStudy .drumPad:is(.isPlaying,:active) svg { color: inherit }
+@media (forced-colors: active) {
+  .drumStudy .drumPad.isPlaying { outline: 3px solid Highlight; outline-offset: -4px }
+}
+
+/* The checkboxes share a row style with the slider but need their own width. */
+.guide .cutd .nyq__ctl label { min-height: 44px; color: var(--pen) }
+.guide .cutd .nyq__ctl .chk { flex: 0 1 auto; gap: 7px; padding-right: 8px; cursor: pointer }
+.guide .cutd .chk input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--blue); cursor: pointer }
+.guide .cutd input[type="range"] { height: 36px; accent-color: var(--blue) }
+.guide .reader .ch .cutd .nyq__state {
+  font: 400 .9375rem/1.55 Seed, system-ui, sans-serif;
+  color: var(--pen);
+  min-height: 0;
+  margin-top: 12px;
+}
+.guide .reader .ch .cutd .nyq__state[data-bad=true] { color: var(--blue) }
+.guide .cutd .tx.sm { font-size: 17px }
+@media (max-width: 720px) {
+  .guide .cutd .tx.sm { font-size: 23px }
+  .guide .reader .ch .cutd .nyq__state { min-height: 3.1em }
+}
+@media (max-width: 480px) {
+  .guide .cutd .tx.sm { font-size: 30px }
+}

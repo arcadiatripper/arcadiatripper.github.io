@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>샘플러란 무엇인가 · What is a sampler? — tripper</title>
+  <meta name="description" content="마이크부터 샘플러까지 듣고 따라 하는 입문 가이드. An interactive introduction to recording and sampling.">
+  <link rel="canonical" href="https://arcadiatripper.com/flipper/guide/">
+  <link rel="alternate" hreflang="ko" href="https://arcadiatripper.com/ko/flipper/guide/">
+  <link rel="alternate" hreflang="en" href="https://arcadiatripper.com/en/flipper/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://arcadiatripper.com/flipper/guide/">
+  <meta property="og:title" content="샘플러란 무엇인가 · What is a sampler?">
+  <meta property="og:description" content="마이크부터 샘플러까지 듣고 따라 하는 입문 가이드. An interactive introduction to recording and sampling.">
+  <meta property="og:image" content="https://arcadiatripper.com/assets/grain09/share-en.png">
+  <link rel="icon" href="../../assets/images/favicon.ico">
+  <script>
+    (() => {
+      let lang
+      try { lang = localStorage.getItem('lang') } catch {}
+      if (lang !== 'ko' && lang !== 'en') {
+        const languages = navigator.languages || [navigator.language || '']
+        lang = languages.some(l => /^ko\b/i.test(l)) ? 'ko' : 'en'
+      }
+      const name = location.protocol === 'file:' ? 'index.html' : ''
+      location.replace('../../' + lang + '/flipper/guide/' + name + location.search + location.hash)
+    })()
+  </script>
+  <style>
+    body {margin:0;padding:10vh 6vw;font:1rem/1.6 system-ui,sans-serif;color:#111332;background:linear-gradient(#d7ecff,white) no-repeat}
+    main {max-width:36rem;margin:auto}
+    h1 {font-size:1.5rem;line-height:1.3}
+    a {display:block;width:fit-content;min-height:44px;color:#183a8b}
+  </style>
+</head>
+<body>
+  <main>
+    <h1><span lang="ko">샘플러란 무엇인가</span><br>What is a sampler?</h1>
+    <a lang="ko" hreflang="ko" href="../../ko/flipper/guide/index.html">한국어로 읽기 →</a>
+    <a hreflang="en" href="../../en/flipper/guide/index.html">Read in English →</a>
+  </main>
+</body>
+</html>
