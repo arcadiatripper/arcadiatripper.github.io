@@ -2,7 +2,8 @@
 (() => {
   // Existing bookmarks for the first exercise should still reach the lesson.
   if (document.body.classList.contains('product') && location.hash === '#first-beat') {
-    location.replace('manual/index.html#first')
+    const manual = location.protocol === 'file:' ? 'manual/index.html' : 'manual/'
+    location.replace(manual + location.search + '#first')
     return
   }
   const picker = document.querySelector('.osPicker')

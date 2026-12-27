@@ -151,11 +151,19 @@ const pause=$('[data-pause]'),look=$('.utils [data-look]'),lang=$('[data-lang]')
 save('lang',root.lang);
 let stopped=root.classList.contains('still'),night=['night','dark'].includes(root.dataset.theme),skin=0;
 const local=location.protocol==='file:';
-const destinations=all('a[href]').filter(a=>/^(\.\.\/)+.*index\.html/.test(a.getAttribute('href')));
+// file: has no directory index. Only expand local translated page links.
+const siteRoot=local?new URL('../../',document.currentScript.src).href:'';
+const destinations=local?all('a[href]').filter(a=>{
+ const path=a.getAttribute('href').split(/[?#]/,1)[0];
+ if(!path||a.hasAttribute('download')||!a.href.startsWith(siteRoot))return false;
+ const relative=a.href.slice(siteRoot.length).split(/[?#]/,1)[0];
+ return /^(ko|en)\/(?:[\w-]+\/)*(?:index\.html)?$/.test(relative);
+}):[];
 function syncLinks(){
  if(!local)return;
  for(const a of destinations){
   const url=new URL(a.href);
+  if(url.pathname.endsWith('/'))url.pathname+='index.html';
   url.searchParams.set('look',night?'night':'day');
   url.searchParams.set('motion',stopped?'off':'on');
   a.href=url.href;
