@@ -24,6 +24,8 @@ body.edition{margin:0;color:var(--pen);background:var(--sheet);font-family:Seed,
 .edition :focus-visible{outline:3px solid #ed6034;outline-offset:4px}
 .edition :is(.rail,.rFoot,.prod,.rHero,.rFirst,.rTail,.rSearch) :is(a,button){text-decoration:none;color:inherit;font:inherit;cursor:pointer}
 .edition .rail,.edition .rFoot{display:block;width:100%;position:relative;z-index:80;color:var(--pen);background:var(--sheet);font:700 15px/1.25 Seed,sans-serif;text-align:left}
+/* The expanded mobile panel must paint above the later footer (80). */
+.edition .rail[data-menu-open]{z-index:81}
 .edition .rail{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);letter-spacing:-.018em}
 .rail>div,.rFoot>div,.prod,.rTail{max-width:1660px;margin:auto;padding-inline:var(--cut)}
 .rail>div,.rail nav,.utils,.rFoot>div,.support,.matrix{display:flex;align-items:center;gap:clamp(16px,2.6vw,52px)}
